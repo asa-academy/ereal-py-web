@@ -59,69 +59,95 @@ $("#cform").addEventListener("submit", (e) => {
 
 // ===== Secuencia de vídeos del hero (estilo aProperties) =====
 (() => {
-  const V = "https://videos.pexels.com/video-files/";
-  const clips = [
-    { src: V + "5866487/5866487-hd_1280_720_25fps.mp4", word: "Comparte tus logros" },
-    { src: V + "17171751/17171751-hd_1280_720_30fps.mp4", word: "Propiedades que inspiran" },
-    { src: V + "7647259/7647259-hd_1280_720_24fps.mp4", word: "Descubre tu próximo hogar" },
-    { src: V + "36808131/15596990_1280_720_30fps.mp4", word: "Asunción, la ciudad que crece" },
-    { src: V + "3014988/3014988-hd_1280_720_30fps.mp4", word: "Celebra tu inversión" }
+  const PX = "https://videos.pexels.com/video-files/";
+  const PB = "https://cdn.pixabay.com/video/";
+  // Cada escena puede tener varias partes; entre partes hay un fundido lento.
+  const scenes = [
+    { word: "Celebra cada logro", parts: [{ src: PX + "5617275/5617275-hd_1280_720_25fps.mp4", start: 0, dur: 6.5 }] },
+    { word: "Propiedades que inspiran", parts: [{ src: PX + "28448027/12385949_1920_1080_30fps.mp4", start: 0, dur: 7.5 }] },
+    { word: "Descubre tu próximo hogar", parts: [{ src: PX + "7647259/7647259-hd_1280_720_24fps.mp4", start: 0, dur: 6.5 }] },
+    { word: "Asunción nunca se detiene", parts: [
+        { src: PX + "35374624/14988400_1920_1080_30fps.mp4", start: 2, dur: 3.6 },
+        { src: PB + "2022/08/22/128690-742066279_large.mp4", start: 1, dur: 4.2 },
+        { src: PX + "35374624/14988400_1920_1080_30fps.mp4", start: 14, dur: 3.6 } ] },
+    { word: "Tu familia, tu nuevo hogar", parts: [{ src: PX + "7646355/7646355-hd_1280_720_25fps.mp4", start: 0, dur: 7 }] }
   ];
-  const DUR = 6500;
   const vids = [...document.querySelectorAll(".reel__v")];
   const word = document.getElementById("reel-word");
   const bars = document.getElementById("reel-bars");
   const pauseBtn = document.getElementById("reel-pause");
-  let i = 0, cur = 0, timer, raf, start, paused = false, elapsed = 0;
+  let si = 0, pi = 0, cur = 0, timer, raf, t0 = 0, done = 0, pel = 0, paused = false, remain = 0;
+  const total = (s) => s.parts.reduce((a, p) => a + p.dur, 0) * 1000;
 
-  clips.forEach((c, k) => {
+  scenes.forEach((s, k) => {
     const b = document.createElement("button");
-    b.setAttribute("aria-label", "Vídeo " + (k + 1));
+    b.setAttribute("aria-label", "Escena " + (k + 1));
     b.innerHTML = "<i></i>";
-    b.addEventListener("click", () => go(k));
+    b.addEventListener("click", () => { if (k !== si) { si = k; pi = 0; done = 0; play(true); } });
     bars.appendChild(b);
   });
   const barEls = [...bars.children];
 
-  const load = (v, k) => { if (v.dataset.k != k) { v.src = clips[k].src; v.dataset.k = k; v.load(); } };
+  const setSrc = (v, part) => { if (v.dataset.src !== part.src) { v.src = part.src; v.dataset.src = part.src; v.load(); } };
+  const seekPlay = (v, t) => {
+    const go = () => { try { v.currentTime = t; } catch (e) {} v.play().catch(() => {}); };
+    v.readyState >= 1 ? go() : v.addEventListener("loadedmetadata", go, { once: true });
+  };
   const setWord = (t) => {
+    if (word.textContent === t) return;
     word.classList.add("out");
     setTimeout(() => { word.textContent = t; word.classList.remove("out"); word.classList.add("in");
       requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove("in"))); }, 500);
   };
-  const paint = () => {
-    const p = Math.min(1, (elapsed + (paused ? 0 : performance.now() - start)) / DUR);
-    barEls.forEach((b, k) => { b.classList.toggle("done", k < i); b.firstChild.style.transform = k === i ? `scaleX(${p})` : ""; });
+  const nextPart = () => (pi + 1 < scenes[si].parts.length) ? scenes[si].parts[pi + 1] : scenes[(si + 1) % scenes.length].parts[0];
+
+  function paint() {
+    const p = Math.min(1, (done + pel + (paused ? 0 : performance.now() - t0)) / total(scenes[si]));
+    barEls.forEach((b, k) => { b.classList.toggle("done", k < si); b.firstChild.style.transform = k === si ? `scaleX(${p})` : ""; });
     if (!paused) raf = requestAnimationFrame(paint);
-  };
-  function show(k) {
-    i = k;
-    const on = vids[cur], off = vids[1 - cur];
-    load(off, k);
-    off.currentTime = 0;
-    off.play().catch(() => {});
-    off.classList.add("is-on"); on.classList.remove("is-on");
-    setTimeout(() => on.pause(), 1500);
-    cur = 1 - cur;
-    setWord(clips[k].word);
-    // precarga del siguiente
-    setTimeout(() => load(vids[1 - cur], (k + 1) % clips.length), 1600);
-    elapsed = 0; start = performance.now();
-    clearTimeout(timer); cancelAnimationFrame(raf);
-    if (!paused) { timer = setTimeout(() => show((i + 1) % clips.length), DUR); paint(); }
   }
-  function go(k) { if (k !== i) show(k); }
+
+  function play(sceneChange) {
+    const part = scenes[si].parts[pi];
+    const on = vids[cur], off = vids[1 - cur];
+    // fundido lento entre partes de una misma escena (día -> noche -> día)
+    vids.forEach((v) => v.style.transitionDuration = sceneChange ? "" : "2.2s, 8s");
+    setSrc(off, part); seekPlay(off, part.start);
+    off.classList.add("is-on"); on.classList.remove("is-on");
+    setTimeout(() => on.pause(), 2300);
+    cur = 1 - cur;
+    if (sceneChange) setWord(scenes[si].word);
+    setTimeout(() => setSrc(vids[1 - cur], nextPart()), 2400);
+    t0 = performance.now(); pel = 0; remain = part.dur * 1000;
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    if (!paused) { timer = setTimeout(advance, remain); paint(); }
+  }
+  function advance() {
+    done += scenes[si].parts[pi].dur * 1000;
+    if (pi + 1 < scenes[si].parts.length) { pi++; play(false); }
+    else { si = (si + 1) % scenes.length; pi = 0; done = 0; play(true); }
+  }
+
   pauseBtn.addEventListener("click", () => {
     paused = !paused;
     const v = vids[cur];
-    if (paused) { elapsed += performance.now() - start; clearTimeout(timer); cancelAnimationFrame(raf); v.pause(); pauseBtn.textContent = "▶"; pauseBtn.setAttribute("aria-label", "Reproducir vídeo"); }
-    else { start = performance.now(); v.play().catch(() => {}); timer = setTimeout(() => show((i + 1) % clips.length), DUR - elapsed); paint(); pauseBtn.textContent = "❚❚"; pauseBtn.setAttribute("aria-label", "Pausar vídeo"); }
+    if (paused) {
+      const el = performance.now() - t0; pel += el; remain -= el;
+      clearTimeout(timer); cancelAnimationFrame(raf); v.pause();
+      pauseBtn.textContent = "▶"; pauseBtn.setAttribute("aria-label", "Reproducir vídeo");
+    } else {
+      t0 = performance.now(); v.play().catch(() => {});
+      timer = setTimeout(advance, Math.max(0, remain)); paint();
+      pauseBtn.textContent = "❚❚"; pauseBtn.setAttribute("aria-label", "Pausar vídeo");
+    }
   });
-  // primer clip
-  load(vids[0], 0); vids[0].play().catch(() => {});
-  word.textContent = clips[0].word;
-  load(vids[1], 1);
-  start = performance.now();
-  timer = setTimeout(() => show(1), DUR); paint();
+
+  // arranque
+  const first = scenes[0].parts[0];
+  setSrc(vids[0], first); seekPlay(vids[0], first.start);
+  word.textContent = scenes[0].word;
+  setSrc(vids[1], nextPart());
+  t0 = performance.now(); remain = first.dur * 1000;
+  timer = setTimeout(advance, remain); paint();
   vids.forEach((v) => v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); }));
 })();

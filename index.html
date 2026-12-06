@@ -47,13 +47,14 @@
 
 <!-- HERO VIDEO -->
 <section class="topImage">
-  <video class="topImage__video" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=1600">
-    <source src="https://videos.pexels.com/video-files/36808131/15596990_1280_720_30fps.mp4" type="video/mp4" media="(max-width: 900px)">
-    <source src="https://videos.pexels.com/video-files/36808131/15596991_1920_1080_30fps.mp4" type="video/mp4">
-  </video>
+  <div class="reel" id="reel">
+    <video class="reel__v is-on" muted playsinline preload="auto"></video>
+    <video class="reel__v" muted playsinline preload="auto"></video>
+  </div>
   <div class="topImage__shade"></div>
   <div class="topImage__content">
     <h2>Inversiones excepcionales</h2>
+    <p class="reel__word"><span id="reel-word">Vive Paraguay</span></p>
     <div class="tabs"><button class="on" type="button">Ubicación</button><button type="button">Referencia</button></div>
     <form class="finder" id="finder">
       <label class="finder__f finder__f--sel"><span>Quiero</span>
@@ -66,6 +67,8 @@
       <button class="finder__btn" type="submit">Buscar</button>
     </form>
   </div>
+  <div class="reel__bars" id="reel-bars"></div>
+  <button class="reel__sound" id="reel-pause" aria-label="Pausar vídeo">❚❚</button>
 </section>
 
 <main class="paper">

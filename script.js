@@ -56,3 +56,72 @@ $("#cform").addEventListener("submit", (e) => {
   msg.textContent = "Gracias. Se ha abierto WhatsApp con tu mensaje.";
   e.target.reset();
 });
+
+// ===== Secuencia de vídeos del hero (estilo aProperties) =====
+(() => {
+  const V = "https://videos.pexels.com/video-files/";
+  const clips = [
+    { src: V + "5866487/5866487-hd_1280_720_25fps.mp4", word: "Comparte tus logros" },
+    { src: V + "17171751/17171751-hd_1280_720_30fps.mp4", word: "Propiedades que inspiran" },
+    { src: V + "7647259/7647259-hd_1280_720_24fps.mp4", word: "Descubre tu próximo hogar" },
+    { src: V + "36808131/15596990_1280_720_30fps.mp4", word: "Asunción, la ciudad que crece" },
+    { src: V + "5866484/5866484-hd_1280_720_25fps.mp4", word: "Celebra tu inversión" }
+  ];
+  const DUR = 6500;
+  const vids = [...document.querySelectorAll(".reel__v")];
+  const word = document.getElementById("reel-word");
+  const bars = document.getElementById("reel-bars");
+  const pauseBtn = document.getElementById("reel-pause");
+  let i = 0, cur = 0, timer, raf, start, paused = false, elapsed = 0;
+
+  clips.forEach((c, k) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Vídeo " + (k + 1));
+    b.innerHTML = "<i></i>";
+    b.addEventListener("click", () => go(k));
+    bars.appendChild(b);
+  });
+  const barEls = [...bars.children];
+
+  const load = (v, k) => { if (v.dataset.k != k) { v.src = clips[k].src; v.dataset.k = k; v.load(); } };
+  const setWord = (t) => {
+    word.classList.add("out");
+    setTimeout(() => { word.textContent = t; word.classList.remove("out"); word.classList.add("in");
+      requestAnimationFrame(() => requestAnimationFrame(() => word.classList.remove("in"))); }, 500);
+  };
+  const paint = () => {
+    const p = Math.min(1, (elapsed + (paused ? 0 : performance.now() - start)) / DUR);
+    barEls.forEach((b, k) => { b.classList.toggle("done", k < i); b.firstChild.style.transform = k === i ? `scaleX(${p})` : ""; });
+    if (!paused) raf = requestAnimationFrame(paint);
+  };
+  function show(k) {
+    i = k;
+    const on = vids[cur], off = vids[1 - cur];
+    load(off, k);
+    off.currentTime = 0;
+    off.play().catch(() => {});
+    off.classList.add("is-on"); on.classList.remove("is-on");
+    setTimeout(() => on.pause(), 1500);
+    cur = 1 - cur;
+    setWord(clips[k].word);
+    // precarga del siguiente
+    setTimeout(() => load(vids[1 - cur], (k + 1) % clips.length), 1600);
+    elapsed = 0; start = performance.now();
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    if (!paused) { timer = setTimeout(() => show((i + 1) % clips.length), DUR); paint(); }
+  }
+  function go(k) { if (k !== i) show(k); }
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    const v = vids[cur];
+    if (paused) { elapsed += performance.now() - start; clearTimeout(timer); cancelAnimationFrame(raf); v.pause(); pauseBtn.textContent = "▶"; pauseBtn.setAttribute("aria-label", "Reproducir vídeo"); }
+    else { start = performance.now(); v.play().catch(() => {}); timer = setTimeout(() => show((i + 1) % clips.length), DUR - elapsed); paint(); pauseBtn.textContent = "❚❚"; pauseBtn.setAttribute("aria-label", "Pausar vídeo"); }
+  });
+  // primer clip
+  load(vids[0], 0); vids[0].play().catch(() => {});
+  word.textContent = clips[0].word;
+  load(vids[1], 1);
+  start = performance.now();
+  timer = setTimeout(() => show(1), DUR); paint();
+  vids.forEach((v) => v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); }));
+})();

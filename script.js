@@ -67,9 +67,9 @@ $("#cform").addEventListener("submit", (e) => {
     { word: "Propiedades que inspiran", parts: [{ src: PX + "39576513/16868103_1280_720_30fps.mp4", start: 0, dur: 6.8 }] },
     { word: "Descubre tu próximo hogar", parts: [{ src: PX + "7647259/7647259-hd_1280_720_24fps.mp4", start: 0, dur: 6.5 }] },
     { word: "Asunción, de día y de noche", parts: [
-        { src: PB + "2022/08/22/128691-742066284_large.mp4", start: 0.3, dur: 5 },
-        { src: PB + "2022/08/22/128690-742066279_large.mp4", start: 1, dur: 5.5 } ] },
-    { word: "Tu familia, tu nuevo hogar", parts: [{ src: PX + "7646355/7646355-hd_1280_720_25fps.mp4", start: 0, dur: 7 }] }
+        { src: "asuncion-dia.mp4", start: 0.3, dur: 5 },
+        { src: "asuncion-noche.mp4", start: 0.5, dur: 5.5 } ] },
+    { word: "Tu familia, tu nuevo hogar", parts: [{ src: "familia.mp4", start: 0, dur: 7 }] }
   ];
   const vids = [...document.querySelectorAll(".reel__v")];
   const word = document.getElementById("reel-word");

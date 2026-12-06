@@ -64,12 +64,11 @@ $("#cform").addEventListener("submit", (e) => {
   // Cada escena puede tener varias partes; entre partes hay un fundido lento.
   const scenes = [
     { word: "Celebra cada logro", parts: [{ src: PX + "5617275/5617275-hd_1280_720_25fps.mp4", start: 0, dur: 6.5 }] },
-    { word: "Propiedades que inspiran", parts: [{ src: PX + "28448027/12385949_1920_1080_30fps.mp4", start: 0, dur: 7.5 }] },
+    { word: "Propiedades que inspiran", parts: [{ src: PX + "39576513/16868103_1280_720_30fps.mp4", start: 0, dur: 6.8 }] },
     { word: "Descubre tu próximo hogar", parts: [{ src: PX + "7647259/7647259-hd_1280_720_24fps.mp4", start: 0, dur: 6.5 }] },
-    { word: "Asunción nunca se detiene", parts: [
-        { src: PX + "35374624/14988400_1920_1080_30fps.mp4", start: 2, dur: 3.6 },
-        { src: PB + "2022/08/22/128690-742066279_large.mp4", start: 1, dur: 4.2 },
-        { src: PX + "35374624/14988400_1920_1080_30fps.mp4", start: 14, dur: 3.6 } ] },
+    { word: "Asunción, de día y de noche", parts: [
+        { src: PB + "2022/08/22/128691-742066284_large.mp4", start: 0.3, dur: 5 },
+        { src: PB + "2022/08/22/128690-742066279_large.mp4", start: 1, dur: 5.5 } ] },
     { word: "Tu familia, tu nuevo hogar", parts: [{ src: PX + "7646355/7646355-hd_1280_720_25fps.mp4", start: 0, dur: 7 }] }
   ];
   const vids = [...document.querySelectorAll(".reel__v")];

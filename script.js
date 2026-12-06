@@ -2,61 +2,56 @@ const WHATSAPP = "595972900835";
 const $ = (s) => document.querySelector(s);
 $("#y").textContent = new Date().getFullYear();
 
-// Cabecera transparente -> sólida
-const head = $("#head"), menu = $("#menu"), burger = $("#burger");
-const onScroll = () => head.classList.toggle("solid", window.scrollY > 60);
+// Cabecera transparente -> blanca al hacer scroll
+const header = $("#header"), nav = $("#nav"), burger = $("#burger");
+const onScroll = () => header.classList.toggle("solid", window.scrollY > 80 || nav.classList.contains("open"));
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 burger.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
+  const open = nav.classList.toggle("open");
   burger.setAttribute("aria-expanded", open);
+  onScroll();
 });
-menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
-  menu.classList.remove("open");
-  burger.setAttribute("aria-expanded", false);
+nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); onScroll(); }));
+
+// Pestañas del buscador
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.classList.remove("on"));
+  b.classList.add("on");
+  $("#f-zona").placeholder = b.textContent === "Referencia" ? "Referencia del proyecto" : "Barrio, zona de Asunción";
 }));
 
-// Animación de entrada
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach((el, i) => {
-  el.style.transitionDelay = (i % 4) * 70 + "ms";
-  io.observe(el);
+// Slider
+const track = $("#sl-track");
+const step = () => track.querySelector(".pcard").offsetWidth + 30;
+$("#sl-prev").addEventListener("click", () => track.scrollBy({ left: -step() }));
+$("#sl-next").addEventListener("click", () => {
+  if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) track.scrollTo({ left: 0 });
+  else track.scrollBy({ left: step() });
 });
 
-// Carrusel de propiedades
-const track = $("#track");
-const step = () => track.querySelector(".prop").getBoundingClientRect().width + 24;
-$("#prev").addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-$("#next").addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+// Interés preseleccionado
+const cInteres = $("#c-interes");
+const setInteres = (v) => { const o = [...cInteres.options].find((x) => x.text === v); if (o) cInteres.value = o.text; };
+document.querySelectorAll("[data-interes]").forEach((a) => a.addEventListener("click", () => setInteres(a.dataset.interes)));
 
-// Selección de interés
-const fInteres = $("#f-interes");
-const setSelect = (sel, val) => {
-  const opt = [...sel.options].find((o) => o.text === val);
-  if (opt) sel.value = opt.value;
-};
-document.querySelectorAll("[data-interes]").forEach((a) =>
-  a.addEventListener("click", () => setSelect(fInteres, a.dataset.interes)));
-
-// Buscador del hero -> formulario
-$("#search").addEventListener("submit", (e) => {
+// Buscador -> contacto
+$("#finder").addEventListener("submit", (e) => {
   e.preventDefault();
-  setSelect(fInteres, $("#s-interes").value);
-  setSelect($("#f-presu"), $("#s-presu").value);
-  const zona = $("#s-zona").value;
-  if (!zona.startsWith("Cualquier")) $("#form textarea").value = "Zona de interés: " + zona;
+  setInteres($("#f-quiero").value);
+  const z = $("#f-zona").value.trim();
+  if (z) $("#cform textarea").value = "Zona / referencia: " + z;
   $("#contacto").scrollIntoView({ behavior: "smooth" });
 });
 
 // Formulario -> WhatsApp
-$("#form").addEventListener("submit", (e) => {
+$("#cform").addEventListener("submit", (e) => {
   e.preventDefault();
-  const f = new FormData(e.target), msg = $("#form-msg");
+  const f = new FormData(e.target), msg = $("#cform-msg");
   const nombre = (f.get("nombre") || "").trim(), email = (f.get("email") || "").trim();
   if (!nombre || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "Revisa tu nombre y tu email."; return; }
-  const texto = `Hola, soy ${nombre}.\nMe interesa: ${f.get("interes")}\nPresupuesto: ${f.get("presu")}\nEmail: ${email}\nTel: ${f.get("tel") || "-"}\n${f.get("msg") || ""}`;
+  if (!f.get("ok")) { msg.textContent = "Debes aceptar los términos y condiciones."; return; }
+  const texto = `Hola, soy ${nombre} ${f.get("apellidos") || ""}.\nInterés: ${f.get("interes") || "-"}\nEmail: ${email}\nTel: ${f.get("tel") || "-"}\n${f.get("msg") || ""}`;
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
   msg.textContent = "Gracias. Se ha abierto WhatsApp con tu mensaje.";
   e.target.reset();

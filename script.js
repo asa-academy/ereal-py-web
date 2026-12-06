@@ -2,9 +2,9 @@ const WHATSAPP = "595972900835";
 const $ = (s) => document.querySelector(s);
 $("#y").textContent = new Date().getFullYear();
 
-// Nav
-const nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
-const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
+// Cabecera transparente -> sólida
+const head = $("#head"), menu = $("#menu"), burger = $("#burger");
+const onScroll = () => head.classList.toggle("solid", window.scrollY > 60);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 burger.addEventListener("click", () => {
@@ -25,7 +25,13 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
   io.observe(el);
 });
 
-// Selecciona el interés en el formulario al pulsar un botón/tarjeta
+// Carrusel de propiedades
+const track = $("#track");
+const step = () => track.querySelector(".prop").getBoundingClientRect().width + 24;
+$("#prev").addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+$("#next").addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+
+// Selección de interés
 const fInteres = $("#f-interes");
 const setSelect = (sel, val) => {
   const opt = [...sel.options].find((o) => o.text === val);
@@ -34,15 +40,17 @@ const setSelect = (sel, val) => {
 document.querySelectorAll("[data-interes]").forEach((a) =>
   a.addEventListener("click", () => setSelect(fInteres, a.dataset.interes)));
 
-// Buscador del hero -> formulario de contacto
+// Buscador del hero -> formulario
 $("#search").addEventListener("submit", (e) => {
   e.preventDefault();
   setSelect(fInteres, $("#s-interes").value);
   setSelect($("#f-presu"), $("#s-presu").value);
+  const zona = $("#s-zona").value;
+  if (!zona.startsWith("Cualquier")) $("#form textarea").value = "Zona de interés: " + zona;
   $("#contacto").scrollIntoView({ behavior: "smooth" });
 });
 
-// Formulario -> WhatsApp con el mensaje preparado
+// Formulario -> WhatsApp
 $("#form").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target), msg = $("#form-msg");

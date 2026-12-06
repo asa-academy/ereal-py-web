@@ -65,7 +65,7 @@ $("#cform").addEventListener("submit", (e) => {
     { src: V + "17171751/17171751-hd_1280_720_30fps.mp4", word: "Propiedades que inspiran" },
     { src: V + "7647259/7647259-hd_1280_720_24fps.mp4", word: "Descubre tu próximo hogar" },
     { src: V + "36808131/15596990_1280_720_30fps.mp4", word: "Asunción, la ciudad que crece" },
-    { src: V + "5866484/5866484-hd_1280_720_25fps.mp4", word: "Celebra tu inversión" }
+    { src: V + "3014988/3014988-hd_1280_720_30fps.mp4", word: "Celebra tu inversión" }
   ];
   const DUR = 6500;
   const vids = [...document.querySelectorAll(".reel__v")];

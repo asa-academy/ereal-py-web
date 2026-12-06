@@ -1,15 +1,8 @@
-// ====== AJUSTES (rellenar con los datos reales) ======
-const CONFIG = {
-  whatsapp: "",            // ej. "595981123456" (solo números, con prefijo de país)
-  email: "",               // ej. "hola@ereal.py"
-  youtube: ""              // URL del canal de YouTube
-};
-// =====================================================
-
+const WHATSAPP = "595972900835";
 const $ = (s) => document.querySelector(s);
 $("#y").textContent = new Date().getFullYear();
 
-// Nav: fondo al hacer scroll + menú móvil
+// Nav
 const nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
 const onScroll = () => nav.classList.toggle("solid", window.scrollY > 40);
 onScroll();
@@ -32,27 +25,31 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
   io.observe(el);
 });
 
-// Enlaces configurables
-if (CONFIG.whatsapp) $("#wa-link").href = "https://wa.me/" + CONFIG.whatsapp;
-else $("#wa-link").closest("li").style.display = "none";
-if (CONFIG.youtube) $("#yt-link").href = CONFIG.youtube;
+// Selecciona el interés en el formulario al pulsar un botón/tarjeta
+const fInteres = $("#f-interes");
+const setSelect = (sel, val) => {
+  const opt = [...sel.options].find((o) => o.text === val);
+  if (opt) sel.value = opt.value;
+};
+document.querySelectorAll("[data-interes]").forEach((a) =>
+  a.addEventListener("click", () => setSelect(fInteres, a.dataset.interes)));
 
-// Formulario: abre WhatsApp o correo con el mensaje preparado
+// Buscador del hero -> formulario de contacto
+$("#search").addEventListener("submit", (e) => {
+  e.preventDefault();
+  setSelect(fInteres, $("#s-interes").value);
+  setSelect($("#f-presu"), $("#s-presu").value);
+  $("#contacto").scrollIntoView({ behavior: "smooth" });
+});
+
+// Formulario -> WhatsApp con el mensaje preparado
 $("#form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const f = new FormData(e.target);
+  const f = new FormData(e.target), msg = $("#form-msg");
   const nombre = (f.get("nombre") || "").trim(), email = (f.get("email") || "").trim();
-  const msg = $("#form-msg");
   if (!nombre || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "Revisa tu nombre y tu email."; return; }
-  const texto = `Hola, soy ${nombre}. Me interesa: ${f.get("interes")}.\nEmail: ${email}\nTel: ${f.get("tel") || "-"}\n${f.get("msg") || ""}`;
-  if (CONFIG.whatsapp) {
-    window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto), "_blank");
-    msg.textContent = "Gracias. Se ha abierto WhatsApp con tu mensaje.";
-  } else if (CONFIG.email) {
-    location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Consulta web E-REAL PY") + "&body=" + encodeURIComponent(texto);
-    msg.textContent = "Gracias. Se ha abierto tu correo con el mensaje.";
-  } else {
-    msg.textContent = "Gracias. Hemos recibido tu consulta.";
-  }
+  const texto = `Hola, soy ${nombre}.\nMe interesa: ${f.get("interes")}\nPresupuesto: ${f.get("presu")}\nEmail: ${email}\nTel: ${f.get("tel") || "-"}\n${f.get("msg") || ""}`;
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
+  msg.textContent = "Gracias. Se ha abierto WhatsApp con tu mensaje.";
   e.target.reset();
 });

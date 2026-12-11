@@ -11,8 +11,8 @@ export async function POST(request) {
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         if (!checkToken(clientPayload)) throw new Error("Sesión caducada. Vuelve a entrar.");
         return {
-          allowedContentTypes: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "application/pdf", "video/mp4"],
-          maximumSizeInBytes: 100 * 1024 * 1024,
+          allowedContentTypes: ["image/*", "application/pdf", "video/*", "text/html", "audio/*", "font/*", "application/json"],
+          maximumSizeInBytes: 300 * 1024 * 1024,
           addRandomSuffix: true,
         };
       },

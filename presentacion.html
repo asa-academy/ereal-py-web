@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentación del proyecto | EReal PY</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  html,body{margin:0;height:100%;background:#f3efe8;font-family:Lato,Helvetica,Arial,sans-serif;color:#333}
+  .ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px}
+  .ld img{width:64px;height:64px;border-radius:50%;animation:p 1.4s ease-in-out infinite}
+  .ld p{margin:0;font-size:15px;color:#7e6a4c;letter-spacing:.04em}
+  .ld a{color:#3f5666}
+  .bar{width:180px;height:2px;background:#e0d7cb;overflow:hidden;position:relative}
+  .bar::after{content:"";position:absolute;inset:0;width:40%;background:#7e6a4c;animation:b 1.1s ease-in-out infinite}
+  @keyframes p{50%{opacity:.55;transform:scale(.94)}}
+  @keyframes b{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+</style>
+</head>
+<body>
+<div class="ld" id="ld">
+  <img src="mark.png" alt="EReal PY">
+  <p id="ld-msg">Cargando presentación…</p>
+  <div class="bar"></div>
+</div>
+<script src="presentacion.js"></script>
+</body>
+</html>

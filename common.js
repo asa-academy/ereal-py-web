@@ -16,7 +16,7 @@
     return { pre: p.precioPrefijo || "", val: m };
   };
 
-  const url = (p) => "/propiedad?p=" + encodeURIComponent(p.id);
+  const url = (p) => (p.presentacion ? "/presentacion?p=" : "/propiedad?p=") + encodeURIComponent(p.id);
   const cover = (p, w) => {
     const f = (p.fotos && p.fotos[0]) || "/linen.jpg";
     return w && f.includes("images.pexels.com") ? f.replace(/w=\d+/, "w=" + w) : f;

@@ -89,6 +89,7 @@ async function compress(file) {
 async function sendFile(file, folder, onProgress) {
   if (!storageOk) throw new Error("Falta conectar el almacenamiento de archivos (Vercel Blob).");
   const f = folder === "fotos" ? await compress(file) : file;
+  if (!f.type && /\.html?$/i.test(f.name)) return sendFile(new File([f], f.name, { type: "text/html" }), folder, onProgress);
   const name = folder + "/" + slug(f.name.replace(/\.\w+$/, "")) + (f.name.match(/\.\w+$/) || [".bin"])[0].toLowerCase();
   const res = await upload(name, f, {
     access: "public", handleUploadUrl: "/api/upload", clientPayload: token,
@@ -124,113 +125,236 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    destacada: false, obraNueva: true, publicada: false,
+    destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
-  toast("Propiedad creada como oculta. Rellénala y marca «Publicada» cuando esté lista.");
+  toast("Proyecto creado como oculto. Sube la presentación y el brochure, y marca «Publicado» cuando esté listo.", "", 6000);
 });
 
 /* ---------- editor de propiedad ---------- */
-const FIELDS = [
-  ["Datos principales", [
-    ["titulo", "Título del anuncio", "text", "s4", "Ej.: Departamentos en preventa en Villa Morra"],
-    ["ref", "Referencia", "text", "", "Ej.: ER-004"],
-    ["estado", "Estado", "select:Preventa,En venta,Nuevo,Reservado,Vendido", ""],
-    ["tipo", "Tipo", "select:Departamento,Monoambiente,Dúplex,Casa,Terreno,Oficina,Local comercial,Edificio", ""],
-    ["ciudad", "Ciudad", "text", "", "Ej.: Asunción"],
-    ["zona", "Barrio / zona", "text", "s2", "Ej.: Villa Morra"],
-    ["direccion", "Dirección para el mapa", "text", "s2", "Calle y barrio. Si lo dejas vacío se usa la zona."],
-  ]],
-  ["Precio y datos del proyecto", [
-    ["precio", "Precio en euros (solo números)", "number", "", "Vacío = «Consultar precio»"],
-    ["precioPrefijo", "Delante del precio", "select:desde,,a partir de", "", ""],
-    ["entrega", "Entrega / finalización", "text", "", "Ej.: Q4 2027"],
-    ["unidades", "Unidades", "text", "", "Ej.: 48"],
-    ["superficie", "Superficie (m²)", "text", "", "Ej.: 45 – 120"],
-    ["dormitorios", "Dormitorios", "text", "", "Ej.: 1 a 3"],
-    ["banos", "Baños", "text", "", "Ej.: 2"],
-    ["tipologias", "Tipologías", "text", "", "Ej.: 1, 2 y 3 dormitorios"],
-  ]],
-  ["Textos", [
-    ["resumen", "Resumen corto (sale en la tarjeta del listado)", "textarea", "s4", "1 o 2 frases"],
-    ["descripcion", "Descripción completa (presentación del proyecto)", "textarea-big", "s4", "Deja una línea en blanco entre párrafos. Escribe **así** para poner negrita."],
-    ["caracteristicas", "Características (una por línea)", "textarea", "s2", "Piscina\nGimnasio\nSeguridad 24 h"],
-    ["video", "Vídeo de YouTube (enlace)", "text", "s2", "https://youtu.be/…"],
-  ]],
+const CARD = [
+  ["titulo", "Título del proyecto", "text", "s4", "Ej.: Skyline · departamentos frente al río Paraná"],
+  ["estado", "Estado", "select:Preventa,En venta,Nuevo,Reservado,Vendido", ""],
+  ["tipo", "Tipo", "select:Departamento,Monoambiente,Dúplex,Casa,Terreno,Oficina,Local comercial,Edificio", ""],
+  ["ciudad", "Ciudad", "text", "", "Ej.: Encarnación"],
+  ["zona", "Barrio / zona", "text", "", "Ej.: Costanera"],
+  ["precio", "Precio desde, en euros (solo números)", "number", "", "Vacío = «Consultar precio»"],
+  ["precioPrefijo", "Delante del precio", "select:desde,,a partir de", ""],
+  ["entrega", "Entrega", "text", "", "Ej.: Q4 2027"],
+  ["unidades", "Unidades", "text", "", "Ej.: 48"],
+  ["ref", "Referencia", "text", "", ""],
+  ["superficie", "Superficie (m²)", "text", "", "Ej.: 45 – 120"],
+  ["dormitorios", "Dormitorios", "text", "", "Ej.: 1 a 3"],
+  ["banos", "Baños", "text", "", ""],
+  ["resumen", "Resumen corto (sale en la tarjeta del listado)", "textarea", "s4", "1 o 2 frases"],
+];
+const SIMPLE = [
+  ["descripcion", "Descripción", "textarea-big", "s4", "Deja una línea en blanco entre párrafos. Escribe **así** para poner negrita."],
+  ["caracteristicas", "Características (una por línea)", "textarea", "s2", ""],
+  ["tipologias", "Tipologías", "text", "s2", "Ej.: 1, 2 y 3 dormitorios"],
+  ["video", "Vídeo de YouTube (enlace)", "text", "s2", "https://youtu.be/…"],
+  ["direccion", "Dirección para el mapa", "text", "s2", ""],
 ];
 
 function fieldHTML(p, [k, label, type, span, ph]) {
   let v = p[k];
   if (k === "caracteristicas") v = (Array.isArray(v) ? v : String(v || "").split(/,|\n/)).map((s) => s.trim()).filter(Boolean).join("\n");
   v = v ?? "";
-  let input;
+  let input, help = "";
   if (type.startsWith("select:")) {
     const opts = type.slice(7).split(",");
     if (v && !opts.includes(v)) opts.push(v);
     input = `<select data-f="${k}">${opts.map((o) => `<option value="${esc(o)}" ${o === v ? "selected" : ""}>${esc(o || "(nada)")}</option>`).join("")}</select>`;
   } else if (type.startsWith("textarea")) {
-    input = `<textarea data-f="${k}" rows="${type === "textarea-big" ? 12 : 4}" placeholder="${esc(ph || "")}">${esc(v)}</textarea>`;
-    ph = type === "textarea-big" ? ph : "";
+    input = `<textarea data-f="${k}" rows="${type === "textarea-big" ? 10 : 3}" placeholder="${type === "textarea-big" ? "" : esc(ph || "")}">${esc(v)}</textarea>`;
+    if (type === "textarea-big") help = ph;
   } else {
-    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${esc(ph || "")}" ${type === "number" ? 'min="0" step="1"' : ""}>`;
-    ph = k === "precio" || k === "direccion" ? ph : "";
+    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${k === "precio" ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="1"' : ""}>`;
+    if (k === "precio") help = ph;
   }
-  return `<label class="f ${span}">${esc(label)}${input}${ph ? `<small>${esc(ph)}</small>` : ""}</label>`;
+  return `<label class="f ${span}">${esc(label)}${input}${help ? `<small>${esc(help)}</small>` : ""}</label>`;
+}
+
+// Archivos a los que la presentación hace referencia por nombre (vídeos, imágenes…)
+function requiredFiles(html) {
+  const out = new Set();
+  const ext = "(?:mp4|webm|mov|m4v|ogg|mp3|jpe?g|png|webp|gif|svg|avif|pdf|woff2?|ttf|otf|json)";
+  const re = new RegExp("[\"'(=]\\s*(?:\\./)?([^\"'()\\s<>=]+\\." + ext + ")(?=[\"')\\s?#])", "gi");
+  let m;
+  while ((m = re.exec(html))) {
+    const n = m[1];
+    if (/^(https?:|data:|blob:|\/\/|#)/i.test(n) || n.length > 140) continue;
+    out.add(n.replace(/^\.\//, ""));
+  }
+  return [...out];
+}
+// Portada automática: la imagen más grande incrustada en la presentación
+function biggestEmbeddedImage(html) {
+  const re = /data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=\s]{20000,})/g;
+  let best = null, m;
+  while ((m = re.exec(html))) if (!best || m[2].length > best[2].length) best = m;
+  if (!best) return null;
+  const bin = atob(best[2].replace(/\s+/g, "")), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const type = "image/" + (best[1] === "jpg" ? "jpeg" : best[1]);
+  return new File([arr], "portada." + (best[1] === "png" ? "png" : best[1] === "webp" ? "webp" : "jpg"), { type });
 }
 
 function open(id) {
   current = id;
   const p = data.properties.find((x) => x.id === id);
-  if (!p) { $("#editor").innerHTML = `<div class="empty">Elige una propiedad de la lista o crea una nueva.</div>`; return; }
+  if (!p) { $("#editor").innerHTML = `<div class="empty">Elige un proyecto de la lista o crea uno nuevo.</div>`; return; }
+  p.presentacionArchivos = p.presentacionArchivos || [];
+  p.fotos = p.fotos || [];
   const ed = $("#editor");
+  const link = p.presentacion ? `/presentacion?p=${encodeURIComponent(p.id)}` : `/propiedad?p=${encodeURIComponent(p.id)}`;
   ed.innerHTML = `
-    <div class="ed__head"><h2>${esc(p.titulo || "Nueva propiedad")}</h2>
+    <div class="ed__head"><h2>${esc(p.titulo || "Nuevo proyecto")}</h2>
       <div class="ed__acts">
-        <a class="ghost" href="/propiedad?p=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Ver ficha ↗</a>
+        <a class="ghost" href="${link}" target="_blank" rel="noopener">Ver en la web ↗</a>
         <button class="ghost" id="dup">Duplicar</button>
         <button class="ghost danger" id="del">Eliminar</button>
       </div></div>
     <div class="card"><h3>Visibilidad</h3><div class="checks">
-      <label class="chk"><input type="checkbox" data-b="publicada" ${p.publicada !== false ? "checked" : ""}> Publicada en la web</label>
-      <label class="chk"><input type="checkbox" data-b="destacada" ${p.destacada ? "checked" : ""}> Destacada en la portada (carrusel)</label>
-      <label class="chk"><input type="checkbox" data-b="obraNueva" ${p.obraNueva ? "checked" : ""}> Obra nueva / preventa (sección de portada)</label>
+      <label class="chk"><input type="checkbox" data-b="publicada" ${p.publicada !== false ? "checked" : ""}> Publicado en la web</label>
+      <label class="chk"><input type="checkbox" data-b="destacada" ${p.destacada ? "checked" : ""}> Destacado en la portada (carrusel)</label>
+      <label class="chk"><input type="checkbox" data-b="obraNueva" ${p.obraNueva ? "checked" : ""}> Obra nueva / en pozo (sección de portada)</label>
     </div></div>
-    <div class="card"><h3>Fotos</h3>
-      <p class="hint">La primera foto es la portada. Usa las flechas para ordenar. Puedes arrastrar varias fotos a la vez.</p>
-      <div class="photos" id="photos"></div><div class="prog" id="ph-prog"></div>
-      <input type="file" id="ph-in" accept="image/*" multiple hidden>
+
+    <div class="card"><h3>1 · Presentación del proyecto (archivo .html)</h3>
+      <p class="hint">Es lo que se abre al hacer clic en el proyecto. Sube el archivo <b>index.html</b> de la presentación.</p>
+      <div class="filebox" id="pres"></div>
+      <div class="prog" id="pres-prog"></div>
+      <div id="pres-req"></div>
+      <input type="file" id="pres-in" accept=".html,.htm,text/html" hidden>
+      <input type="file" id="asset-in" multiple hidden>
     </div>
-    <div class="card"><h3>Brochure descargable (PDF)</h3>
+
+    <div class="card"><h3>2 · Brochure descargable (PDF)</h3>
+      <p class="hint">Aparece como botón «Descargar brochure» sobre la presentación.</p>
       <div class="filebox" id="brochure"></div>
-      <label class="f" style="margin-top:12px">Nombre del archivo al descargar<input data-f="brochureNombre" value="${esc(p.brochureNombre || "")}" placeholder="Ej.: Brochure Torre Iberá"></label>
+      <label class="f" style="margin-top:12px">Nombre del archivo al descargar<input data-f="brochureNombre" value="${esc(p.brochureNombre || "")}" placeholder="Ej.: Brochure Skyline Encarnación"></label>
       <div class="prog" id="br-prog"></div>
       <input type="file" id="br-in" accept="application/pdf" hidden>
     </div>
-    ${FIELDS.map(([t, fs]) => `<div class="card"><h3>${t}</h3><div class="grid">${fs.map((f) => fieldHTML(p, f)).join("")}</div></div>`).join("")}
+
+    <div class="card"><h3>3 · Tarjeta del listado</h3>
+      <p class="hint">Así aparece el proyecto en la página Comprar y en la portada.</p>
+      <div class="cover" id="cover"></div><div class="prog" id="cv-prog"></div>
+      <input type="file" id="cv-in" accept="image/*" hidden>
+      <div class="grid" style="margin-top:16px">${CARD.map((f) => fieldHTML(p, f)).join("")}</div>
+    </div>
+
+    <details class="card more" ${p.presentacion ? "" : "open"}><summary><h3>Ficha sencilla (solo si este proyecto no tiene presentación)</h3></summary>
+      <p class="hint">Si no subes presentación, al hacer clic se abre una ficha con estas fotos y textos.</p>
+      <div class="photos" id="photos"></div><div class="prog" id="ph-prog"></div>
+      <input type="file" id="ph-in" accept="image/*" multiple hidden>
+      <div class="grid" style="margin-top:16px">${SIMPLE.map((f) => fieldHTML(p, f)).join("")}</div>
+    </details>
   `;
-  // campos de texto
   $$("[data-f]", ed).forEach((el) => el.addEventListener("input", () => {
     const k = el.dataset.f; let v = el.value;
     if (k === "precio") v = v === "" ? null : Number(v);
     if (k === "caracteristicas") v = v.split("\n").map((s) => s.trim()).filter(Boolean);
     p[k] = v; setDirty();
-    if (k === "titulo") { $(".ed__head h2", ed).textContent = v || "Nueva propiedad"; renderList(); }
+    if (k === "titulo") {
+      if (v && p.id.startsWith("nueva-propiedad")) { p.id = uniqueId(v); current = p.id; }
+      $(".ed__head h2", ed).textContent = v || "Nuevo proyecto"; renderList();
+    }
   }));
   $$("[data-b]", ed).forEach((el) => el.addEventListener("change", () => { p[el.dataset.b] = el.checked; setDirty(); renderList(); }));
   $("#del").onclick = () => {
-    if (!confirm(`¿Eliminar «${p.titulo || "esta propiedad"}»? Se quitará de la web al guardar.`)) return;
+    if (!confirm(`¿Eliminar «${p.titulo || "este proyecto"}»? Se quitará de la web al guardar.`)) return;
     data.properties = data.properties.filter((x) => x.id !== p.id); current = null; setDirty(); renderList(); open(null);
   };
   $("#dup").onclick = () => {
     const c = JSON.parse(JSON.stringify(p)); c.id = uniqueId(p.titulo + "-copia"); c.ref = nextRef(); c.titulo = (p.titulo || "") + " (copia)"; c.publicada = false;
     data.properties.splice(data.properties.indexOf(p) + 1, 0, c); setDirty(); renderList(); open(c.id);
   };
-  renderPhotos(p); renderBrochure(p);
+  renderPres(p); renderBrochure(p); renderCover(p); renderPhotos(p);
 }
 
+/* presentación */
+function renderPres(p) {
+  const box = $("#pres");
+  box.innerHTML = p.presentacion
+    ? `✅ <a href="/presentacion?p=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(p.presentacionNombre || "Presentación subida")} · ver ↗</a><button class="ghost" id="pres-ch">Cambiar presentación</button><button class="ghost danger" id="pres-x">Quitar</button>`
+    : `<span>Sin presentación.</span><button class="save" id="pres-ch">Subir presentación (.html)</button>`;
+  $("#pres-ch").onclick = () => $("#pres-in").click();
+  if ($("#pres-x")) $("#pres-x").onclick = () => { if (!confirm("¿Quitar la presentación de este proyecto?")) return; p.presentacion = ""; p.presentacionRequiere = []; setDirty(); open(p.id); };
+  $("#pres-in").onchange = async () => {
+    let f = $("#pres-in").files[0]; if (!f) return;
+    if (!f.type) f = new File([f], f.name, { type: "text/html" });
+    const prog = $("#pres-prog");
+    try {
+      const text = await f.text();
+      p.presentacion = await sendFile(f, "presentaciones", (pc) => prog.textContent = `Subiendo presentación… ${pc}%`);
+      p.presentacionNombre = f.name;
+      p.presentacionRequiere = requiredFiles(text);
+      // título automático
+      const t = (text.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1];
+      if (t && !p.titulo) p.titulo = t.trim().replace(/\s+/g, " ");
+      if (p.titulo && p.id.startsWith("nueva-propiedad")) { p.id = uniqueId(p.titulo); current = p.id; }
+      // portada automática
+      if (!p.fotos.length) {
+        const img = biggestEmbeddedImage(text);
+        if (img) { prog.textContent = "Creando la foto de la tarjeta…"; try { p.fotos.unshift(await sendFile(img, "fotos")); } catch (e) {} }
+      }
+      prog.textContent = "Presentación subida. Recuerda pulsar «Guardar cambios».";
+      setDirty(); renderList(); open(p.id);
+    } catch (err) { toast("No se pudo subir la presentación: " + err.message, "bad", 7000); prog.textContent = ""; }
+  };
+  renderReq(p);
+}
+function renderReq(p) {
+  const box = $("#pres-req");
+  const req = p.presentacionRequiere || [];
+  const have = new Map((p.presentacionArchivos || []).map((f) => [f.name, f]));
+  const extra = (p.presentacionArchivos || []).filter((f) => !req.includes(f.name));
+  if (!p.presentacion && !extra.length) { box.innerHTML = ""; return; }
+  const rows = req.map((n) => have.has(n)
+    ? `<li class="ok">✅ ${esc(n)} <button data-rm="${esc(n)}" title="Quitar">✕</button></li>`
+    : `<li class="miss">⚠️ ${esc(n)} <span>falta: súbelo con el botón de abajo</span></li>`)
+    .concat(extra.map((f) => `<li class="ok">📎 ${esc(f.name)} <button data-rm="${esc(f.name)}" title="Quitar">✕</button></li>`)).join("");
+  box.innerHTML = `<div class="req"><b>Archivos que usa la presentación</b>${req.length || extra.length ? `<ul>${rows}</ul>` : `<p class="hint">Esta presentación lo lleva todo dentro. No necesita archivos aparte.</p>`}
+    <button class="ghost" id="asset-add">+ Subir archivos de la presentación (vídeos, imágenes…)</button>
+    <p class="hint">Súbelos con el <b>mismo nombre</b> que tienen en la carpeta de la presentación (por ejemplo, <i>sunset_atardecer.mp4</i>).</p><div class="prog" id="as-prog"></div></div>`;
+  $("#asset-add").onclick = () => $("#asset-in").click();
+  $$("[data-rm]", box).forEach((b) => b.onclick = () => { p.presentacionArchivos = p.presentacionArchivos.filter((f) => f.name !== b.dataset.rm); setDirty(); renderReq(p); });
+  $("#asset-in").onchange = async () => {
+    const files = [...$("#asset-in").files], prog = $("#as-prog");
+    for (let n = 0; n < files.length; n++) {
+      try {
+        const url = await sendFile(files[n], "presentaciones/archivos", (pc) => prog.textContent = `Subiendo ${files[n].name} (${n + 1} de ${files.length})… ${pc}%`);
+        p.presentacionArchivos = p.presentacionArchivos.filter((f) => f.name !== files[n].name).concat({ name: files[n].name, url });
+        setDirty(); renderReq(p);
+      } catch (err) { toast("No se pudo subir " + files[n].name + ": " + err.message, "bad", 7000); }
+    }
+    $("#asset-in").value = "";
+    const pg = $("#as-prog"); if (pg) pg.textContent = files.length ? "Archivos subidos. Recuerda pulsar «Guardar cambios»." : "";
+  };
+}
+
+/* portada de la tarjeta */
+function renderCover(p) {
+  const box = $("#cover");
+  box.innerHTML = p.fotos[0]
+    ? `<img src="${esc(p.fotos[0])}" alt=""><div><b>Foto de la tarjeta</b><button class="ghost" id="cv-ch">Cambiar foto</button></div>`
+    : `<div class="cover__empty">Sin foto</div><div><b>Foto de la tarjeta</b><p class="hint">Se crea sola al subir la presentación, o súbela tú.</p><button class="ghost" id="cv-ch">Subir foto</button></div>`;
+  $("#cv-ch").onclick = () => $("#cv-in").click();
+  $("#cv-in").onchange = async () => {
+    const f = $("#cv-in").files[0]; if (!f) return;
+    try {
+      const url = await sendFile(f, "fotos", (pc) => $("#cv-prog").textContent = `Subiendo… ${pc}%`);
+      if (p.fotos.length) p.fotos[0] = url; else p.fotos.push(url);
+      $("#cv-prog").textContent = ""; setDirty(); renderCover(p); renderPhotos(p); renderList();
+    } catch (err) { toast("No se pudo subir la foto: " + err.message, "bad", 7000); }
+  };
+}
+
+/* galería de la ficha sencilla */
 function renderPhotos(p) {
   const box = $("#photos");
-  p.fotos = p.fotos || [];
   box.innerHTML = p.fotos.map((f, i) => `<div class="ph ${i ? "" : "cover"}"><img src="${esc(f)}" alt="">${i ? "" : `<span class="ph__tag">PORTADA</span>`}
     <div class="ph__bar"><button data-a="l" data-i="${i}" title="Mover a la izquierda">◀</button><button data-a="c" data-i="${i}" title="Usar como portada">★</button><button data-a="x" data-i="${i}" title="Quitar">✕</button><button data-a="r" data-i="${i}" title="Mover a la derecha">▶</button></div></div>`).join("")
     + `<div class="drop" id="ph-drop">＋ Añadir fotos<small>Haz clic o arrastra aquí</small></div>`;
@@ -240,7 +364,7 @@ function renderPhotos(p) {
     if (a === "c") F.unshift(F.splice(i, 1)[0]);
     if (a === "l" && i > 0) [F[i - 1], F[i]] = [F[i], F[i - 1]];
     if (a === "r" && i < F.length - 1) [F[i + 1], F[i]] = [F[i], F[i + 1]];
-    setDirty(); renderPhotos(p); renderList();
+    setDirty(); renderPhotos(p); renderCover(p); renderList();
   });
   const drop = $("#ph-drop"), inp = $("#ph-in");
   drop.onclick = () => inp.click();
@@ -255,17 +379,19 @@ async function addPhotos(p, files) {
     try {
       const url = await sendFile(files[n], "fotos", (pc) => prog.textContent = `Subiendo foto ${n + 1} de ${files.length}… ${pc}%`);
       p.fotos.push(url); setDirty();
-      if (current === p.id) renderPhotos(p);
+      if (current === p.id) { renderPhotos(p); renderCover(p); }
       renderList();
     } catch (err) { toast("No se pudo subir " + files[n].name + ": " + err.message, "bad", 7000); }
   }
   prog.textContent = files.length ? "Fotos subidas. Recuerda pulsar «Guardar cambios»." : "";
 }
+
+/* brochure */
 function renderBrochure(p) {
   const box = $("#brochure");
   box.innerHTML = p.brochure
     ? `📄 <a href="${esc(p.brochure)}" target="_blank" rel="noopener">${esc(p.brochureNombre || "Ver brochure actual")}</a><button class="ghost" id="br-ch">Cambiar PDF</button><button class="ghost danger" id="br-x">Quitar</button>`
-    : `<span>Sin brochure. </span><button class="ghost" id="br-ch">Subir PDF</button>`;
+    : `<span>Sin brochure.</span><button class="save" id="br-ch">Subir brochure (PDF)</button>`;
   $("#br-ch").onclick = () => $("#br-in").click();
   if ($("#br-x")) $("#br-x").onclick = () => { p.brochure = ""; setDirty(); renderBrochure(p); };
   $("#br-in").onchange = async () => {

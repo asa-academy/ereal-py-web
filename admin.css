@@ -114,3 +114,19 @@ button{cursor:pointer}
   .editor{padding:18px 14px 80px}
   .top__l b{display:none}
 }
+
+.req{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.req ul{list-style:none;margin:10px 0 12px;display:flex;flex-direction:column;gap:6px}
+.req li{display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 10px;background:var(--cream)}
+.req li.miss{background:#fff4d6}.req li span{color:#8a6d1d;font-size:13px}
+.req li button{margin-left:auto;border:0;background:none;color:var(--muted)}
+.req .hint{margin-top:8px}
+.cover{display:flex;gap:16px;align-items:center}
+.cover img,.cover__empty{width:220px;aspect-ratio:310/186;object-fit:cover;background:#eee;flex:none}
+.cover__empty{display:grid;place-items:center;color:var(--muted);font-size:13px}
+.cover b{display:block;margin-bottom:8px}
+details.more summary{list-style:none;cursor:pointer}
+details.more summary h3{display:inline;margin:0}
+details.more summary::after{content:" +";color:var(--gold);font-weight:700}
+details.more[open] summary::after{content:" –"}
+details.more[open] summary{margin-bottom:14px}

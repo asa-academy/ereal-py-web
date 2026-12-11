@@ -1,0 +1,116 @@
+{
+ "site": {},
+ "properties": [
+  {
+   "id": "ejemplo-villa-morra",
+   "ref": "ER-001",
+   "titulo": "Departamentos en preventa en Villa Morra",
+   "estado": "Preventa",
+   "tipo": "Departamento",
+   "zona": "Villa Morra",
+   "ciudad": "Asunción",
+   "precio": null,
+   "precioPrefijo": "desde",
+   "entrega": "",
+   "unidades": "",
+   "superficie": "45 – 120",
+   "dormitorios": "1 a 3",
+   "banos": "",
+   "tipologias": "Monoambientes, 1, 2 y 3 dormitorios",
+   "resumen": "Proyecto de ejemplo en Villa Morra. Sustituye este texto desde la intranet con la descripción corta de tu propiedad.",
+   "descripcion": "**Este es un proyecto de ejemplo.** Entra en la intranet (tuweb/admin) para cambiar el título, las fotos, el precio y este texto por los de una propiedad real de tu cartera.\n\nAquí puedes contar todo lo que hace especial al proyecto: la ubicación en Villa Morra, la calidad de los acabados, las zonas comunes y por qué es una buena oportunidad de inversión.\n\nCada párrafo separado por una línea en blanco aparece como un párrafo nuevo, y lo que escribas entre dos asteriscos sale en **negrita**.",
+   "caracteristicas": [
+    "Piscina",
+    "Gimnasio",
+    "Seguridad 24 h",
+    "Cochera",
+    "Amenities en azotea"
+   ],
+   "fotos": [
+    "https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "https://images.pexels.com/photos/11631278/pexels-photo-11631278.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "https://images.pexels.com/photos/8135492/pexels-photo-8135492.jpeg?auto=compress&cs=tinysrgb&w=1600"
+   ],
+   "brochure": "",
+   "brochureNombre": "",
+   "video": "",
+   "direccion": "Villa Morra, Asunción, Paraguay",
+   "destacada": true,
+   "obraNueva": true,
+   "publicada": true
+  },
+  {
+   "id": "ejemplo-carmelitas",
+   "ref": "ER-002",
+   "titulo": "Torre residencial en Carmelitas",
+   "estado": "Preventa",
+   "tipo": "Departamento",
+   "zona": "Carmelitas",
+   "ciudad": "Asunción",
+   "precio": null,
+   "precioPrefijo": "desde",
+   "entrega": "",
+   "unidades": "",
+   "superficie": "80 – 150",
+   "dormitorios": "2 y 3",
+   "banos": "",
+   "tipologias": "2 y 3 dormitorios",
+   "resumen": "Proyecto de ejemplo en Carmelitas. Sustituye este texto desde la intranet con la descripción corta de tu propiedad.",
+   "descripcion": "**Este es un proyecto de ejemplo.** Entra en la intranet (tuweb/admin) para cambiar el título, las fotos, el precio y este texto por los de una propiedad real de tu cartera.\n\nAquí puedes contar todo lo que hace especial al proyecto: la ubicación en Carmelitas, la calidad de los acabados, las zonas comunes y por qué es una buena oportunidad de inversión.\n\nCada párrafo separado por una línea en blanco aparece como un párrafo nuevo, y lo que escribas entre dos asteriscos sale en **negrita**.",
+   "caracteristicas": [
+    "Piscina",
+    "Quincho",
+    "Seguridad 24 h",
+    "Cochera"
+   ],
+   "fotos": [
+    "https://images.pexels.com/photos/6920439/pexels-photo-6920439.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "https://images.pexels.com/photos/31656143/pexels-photo-31656143.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "https://images.pexels.com/photos/8135496/pexels-photo-8135496.jpeg?auto=compress&cs=tinysrgb&w=1600"
+   ],
+   "brochure": "",
+   "brochureNombre": "",
+   "video": "",
+   "direccion": "Carmelitas, Asunción, Paraguay",
+   "destacada": true,
+   "obraNueva": true,
+   "publicada": true
+  },
+  {
+   "id": "ejemplo-recoleta",
+   "ref": "ER-003",
+   "titulo": "Departamento en venta en Recoleta",
+   "estado": "En venta",
+   "tipo": "Departamento",
+   "zona": "Recoleta",
+   "ciudad": "Asunción",
+   "precio": null,
+   "precioPrefijo": "desde",
+   "entrega": "",
+   "unidades": "",
+   "superficie": "85",
+   "dormitorios": "2",
+   "banos": "",
+   "tipologias": "2 dormitorios",
+   "resumen": "Proyecto de ejemplo en Recoleta. Sustituye este texto desde la intranet con la descripción corta de tu propiedad.",
+   "descripcion": "**Este es un proyecto de ejemplo.** Entra en la intranet (tuweb/admin) para cambiar el título, las fotos, el precio y este texto por los de una propiedad real de tu cartera.\n\nAquí puedes contar todo lo que hace especial al proyecto: la ubicación en Recoleta, la calidad de los acabados, las zonas comunes y por qué es una buena oportunidad de inversión.\n\nCada párrafo separado por una línea en blanco aparece como un párrafo nuevo, y lo que escribas entre dos asteriscos sale en **negrita**.",
+   "caracteristicas": [
+    "Balcón",
+    "Cochera",
+    "Ascensor"
+   ],
+   "fotos": [
+    "https://images.pexels.com/photos/7174113/pexels-photo-7174113.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "https://images.pexels.com/photos/28295552/pexels-photo-28295552.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "https://images.pexels.com/photos/2030037/pexels-photo-2030037.jpeg?auto=compress&cs=tinysrgb&w=1600"
+   ],
+   "brochure": "",
+   "brochureNombre": "",
+   "video": "",
+   "direccion": "Recoleta, Asunción, Paraguay",
+   "destacada": true,
+   "obraNueva": false,
+   "publicada": true
+  }
+ ]
+}

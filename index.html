@@ -32,10 +32,10 @@
       <span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#destacadas">Comprar</a>
-      <a href="#obra-nueva">Preventa</a>
+      <a href="/comprar">Comprar</a>
+      <a href="/comprar?estado=Preventa">Preventa</a>
       <a href="#vender">Propietarios</a>
-      <a href="#obra-nueva">EReal Obra Nueva</a>
+      <a href="/comprar?obra=1">EReal Obra Nueva</a>
       <a href="#servicios">Residencia</a>
       <a href="#servicios">Empresas</a>
       <a href="#empresa">Empresa</a>
@@ -53,7 +53,7 @@
   </div>
   <div class="topImage__shade"></div>
   <div class="topImage__content">
-    <h2>Inversiones excepcionales</h2>
+    <h2 data-k="hero.title" data-label="Portada · titular principal">Inversiones excepcionales</h2>
     <p class="reel__word"><span id="reel-word">Vive Paraguay</span></p>
     <div class="tabs"><button class="on" type="button">Ubicación</button><button type="button">Referencia</button></div>
     <form class="finder" id="finder">
@@ -67,6 +67,7 @@
       <button class="finder__btn" type="submit">Buscar</button>
     </form>
   </div>
+  <div hidden><span data-k="hero.w1" data-label="Portada · frase del vídeo 1">Celebra cada logro</span><span data-k="hero.w2" data-label="Portada · frase del vídeo 2">Propiedades que inspiran</span><span data-k="hero.w3" data-label="Portada · frase del vídeo 3">Descubre tu próximo hogar</span><span data-k="hero.w4" data-label="Portada · frase del vídeo 4">Asunción, de día y de noche</span><span data-k="hero.w5" data-label="Portada · frase del vídeo 5">Tu familia, tu nuevo hogar</span></div>
   <div class="reel__bars" id="reel-bars"></div>
   <button class="reel__sound" id="reel-pause" aria-label="Pausar vídeo">❚❚</button>
 </section>
@@ -76,7 +77,7 @@
 <section class="sec sec--med" id="destacadas">
   <div class="deco"></div>
   <div class="container">
-    <h1 class="title">Las propiedades de inversión más exclusivas<br>de Asunción y Gran Asunción</h1>
+    <h1 class="title" data-k="dest.title" data-label="Destacadas · título">Las propiedades de inversión más exclusivas de Asunción y Gran Asunción</h1>
     <div class="slider">
       <button class="slider__arrow slider__arrow--l" id="sl-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="slider__track" id="sl-track">
@@ -87,7 +88,7 @@
       </div>
       <button class="slider__arrow slider__arrow--r" id="sl-next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <p class="center"><a href="#contacto" class="more" data-interes="Comprar">Ver las propiedades más exclusivas en nuestra EReal Collection</a></p>
+    <p class="center"><a href="/comprar" class="more" data-k="dest.more" data-label="Destacadas · enlace inferior">Ver todas las propiedades de inversión</a></p>
   </div>
 </section>
 
@@ -96,31 +97,31 @@
   <div class="sell__band"></div>
   <div class="container sell__in">
     <div class="sell__txt">
-      <p class="pre">Los mejores expertos a tu disposición</p>
-      <h2 class="title title--dark">¿Deseas vender o alquilar tu propiedad?</h2>
-      <p class="sell__p">Contarás con un asesor inmobiliario experto en tu zona que te acompañará durante todo el proceso de venta de tu propiedad, desde la valoración hasta acompañarte a la firma ante el escribano.</p>
-      <a href="#contacto" class="more" data-interes="Valoración gratuita">Solicita una valoración gratuita</a>
+      <p class="pre" data-k="sell.pre" data-label="Propietarios · antetítulo">Los mejores expertos a tu disposición</p>
+      <h2 class="title title--dark" data-k="sell.title" data-label="Propietarios · título">¿Deseas vender o alquilar tu propiedad?</h2>
+      <p class="sell__p" data-k="sell.text" data-label="Propietarios · texto">Contarás con un asesor inmobiliario experto en tu zona que te acompañará durante todo el proceso de venta de tu propiedad, desde la valoración hasta acompañarte a la firma ante el escribano.</p>
+      <a href="#contacto" class="more" data-interes="Valoración gratuita" data-k="sell.link" data-label="Propietarios · enlace">Solicita una valoración gratuita</a>
     </div>
-    <div class="sell__img"><img src="owners.jpg" alt="Eduardo Castilla, asesor inmobiliario de EReal PY" loading="lazy"></div>
+    <div class="sell__img"><img src="owners.jpg" data-k="sell.img" data-label="Propietarios · foto" alt="Eduardo Castilla, asesor inmobiliario de EReal PY" loading="lazy"></div>
   </div>
 </section>
 
 <!-- ZONAS -->
 <section class="sec sec--big cities" id="zonas">
-  <div class="container"><h2 class="title center">EReal PY dispone de una extensa cartera de propiedades en las mejores ubicaciones de Asunción, Luque y San Bernardino.</h2></div>
+  <div class="container"><h2 class="title center" data-k="zonas.title" data-label="Zonas · título">EReal PY dispone de una extensa cartera de propiedades en las mejores ubicaciones de Asunción, Luque y San Bernardino.</h2></div>
   <div class="cities__row">
-    <a href="#contacto" class="city" data-interes="Comprar"><img src="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Asunción" loading="lazy"><span><small>Propiedades en</small>Asunción</span></a>
-    <a href="#contacto" class="city" data-interes="Comprar"><img src="https://images.pexels.com/photos/33244441/pexels-photo-33244441.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Villa Morra" loading="lazy"><span><small>Propiedades en</small>Villa Morra</span></a>
-    <a href="#contacto" class="city" data-interes="Comprar"><img src="https://images.pexels.com/photos/16110999/pexels-photo-16110999.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Carmelitas" loading="lazy"><span><small>Propiedades en</small>Carmelitas</span></a>
-    <a href="#contacto" class="city" data-interes="Comprar"><img src="https://images.pexels.com/photos/27459248/pexels-photo-27459248.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Luque" loading="lazy"><span><small>Propiedades en</small>Luque</span></a>
+    <a href="/comprar?zona=Asunción" class="city" data-zona-link="zona1.name"><img src="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Asunción" loading="lazy" data-k="zona1.img" data-label="Zonas · foto 1"><span><small>Propiedades en</small><span data-k="zona1.name" data-label="Zonas · nombre 1">Asunción</span></span></a>
+    <a href="/comprar?zona=Villa Morra" class="city" data-zona-link="zona2.name"><img src="https://images.pexels.com/photos/33244441/pexels-photo-33244441.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Villa Morra" loading="lazy" data-k="zona2.img" data-label="Zonas · foto 2"><span><small>Propiedades en</small><span data-k="zona2.name" data-label="Zonas · nombre 2">Villa Morra</span></span></a>
+    <a href="/comprar?zona=Carmelitas" class="city" data-zona-link="zona3.name"><img src="https://images.pexels.com/photos/16110999/pexels-photo-16110999.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Carmelitas" loading="lazy" data-k="zona3.img" data-label="Zonas · foto 3"><span><small>Propiedades en</small><span data-k="zona3.name" data-label="Zonas · nombre 3">Carmelitas</span></span></a>
+    <a href="/comprar?zona=Luque" class="city" data-zona-link="zona4.name"><img src="https://images.pexels.com/photos/27459248/pexels-photo-27459248.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Luque" loading="lazy" data-k="zona4.img" data-label="Zonas · foto 4"><span><small>Propiedades en</small><span data-k="zona4.name" data-label="Zonas · nombre 4">Luque</span></span></a>
   </div>
 </section>
 
 <!-- OBRA NUEVA -->
 <section class="sec sec--big white" id="obra-nueva">
   <div class="container">
-    <h2 class="title title--dark center">Promociones de obra nueva destacadas</h2>
-    <div class="grid3">
+    <h2 class="title title--dark center" data-k="obra.title" data-label="Obra nueva · título">Promociones de obra nueva destacadas</h2>
+    <div class="grid3" id="obra-grid">
       <a href="#contacto" class="ncard" data-interes="Invertir en preventa"><div class="ncard__img"><img src="https://images.pexels.com/photos/11631278/pexels-photo-11631278.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><span class="pcard__wm"><img src="mark.png" alt=""></span><span class="ncard__price"><small>desde</small>A consultar</span></div><div class="ncard__body"><span class="ncard__zone">Asunción, Villa Morra</span><h3>Promoción de obra nueva en Villa Morra</h3><div class="ncard__meta"><span><small>Finalización</small>Consultar</span><span><small>Unidades</small>Consultar</span></div></div></a>
       <a href="#contacto" class="ncard" data-interes="Invertir en preventa"><div class="ncard__img"><img src="https://images.pexels.com/photos/28295552/pexels-photo-28295552.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><span class="pcard__wm"><img src="mark.png" alt=""></span><span class="ncard__price"><small>desde</small>A consultar</span></div><div class="ncard__body"><span class="ncard__zone">Asunción, Recoleta</span><h3>Promoción de obra nueva en Recoleta</h3><div class="ncard__meta"><span><small>Finalización</small>Consultar</span><span><small>Unidades</small>Consultar</span></div></div></a>
       <a href="#contacto" class="ncard" data-interes="Invertir en preventa"><div class="ncard__img"><img src="https://images.pexels.com/photos/31656143/pexels-photo-31656143.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><span class="pcard__wm"><img src="mark.png" alt=""></span><span class="ncard__price"><small>desde</small>A consultar</span></div><div class="ncard__body"><span class="ncard__zone">Asunción, Carmelitas</span><h3>Promoción de obra nueva en Carmelitas</h3><div class="ncard__meta"><span><small>Finalización</small>Consultar</span><span><small>Unidades</small>Consultar</span></div></div></a>
@@ -128,15 +129,15 @@
       <a href="#contacto" class="ncard" data-interes="Invertir en preventa"><div class="ncard__img"><img src="https://images.pexels.com/photos/18153132/pexels-photo-18153132.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><span class="pcard__wm"><img src="mark.png" alt=""></span><span class="ncard__price"><small>desde</small>A consultar</span></div><div class="ncard__body"><span class="ncard__zone">Asunción, Las Mercedes</span><h3>Promoción de obra nueva en Las Mercedes</h3><div class="ncard__meta"><span><small>Finalización</small>Consultar</span><span><small>Unidades</small>Consultar</span></div></div></a>
       <a href="#contacto" class="ncard" data-interes="Invertir en preventa"><div class="ncard__img"><img src="https://images.pexels.com/photos/39796876/pexels-photo-39796876.jpeg?auto=compress&cs=tinysrgb&w=800" alt="" loading="lazy"><span class="pcard__wm"><img src="mark.png" alt=""></span><span class="ncard__price"><small>desde</small>A consultar</span></div><div class="ncard__body"><span class="ncard__zone">Gran Asunción, Luque</span><h3>Promoción de obra nueva en Luque</h3><div class="ncard__meta"><span><small>Finalización</small>Consultar</span><span><small>Unidades</small>Consultar</span></div></div></a>
     </div>
-    <p class="center"><a href="#contacto" class="more" data-interes="Invertir en preventa">Ver todas las promociones de obra nueva</a></p>
+    <p class="center"><a href="/comprar?obra=1" class="more" data-k="obra.more" data-label="Obra nueva · enlace inferior">Ver todas las promociones de obra nueva</a></p>
   </div>
 </section>
 
 <!-- EMPRESA -->
 <section class="home-content" id="empresa">
   <div class="container home-content__in">
-    <h2 class="title home-content__h">EReal PY es una inmobiliaria especializada en la inversión inmobiliaria en las mejores zonas de Asunción y Gran Asunción.</h2>
-    <div class="home-content__txt" id="servicios">
+    <h2 class="title home-content__h" data-k="emp.title" data-label="Empresa · título">EReal PY es una inmobiliaria especializada en la inversión inmobiliaria en las mejores zonas de Asunción y Gran Asunción.</h2>
+    <div class="home-content__txt" id="servicios" data-k="emp.text" data-type="rich" data-label="Empresa · texto">
       <p>EReal PY es una <b>inmobiliaria</b> especializada en la comercialización de <b>proyectos de inversión</b> en las mejores zonas de <b>Asunción</b>, <b>Luque</b> y <b>San Bernardino</b>. La marca cuenta además con una división especializada en <a href="#contacto" data-interes="Residencia">residencia y creación de empresa</a> para inversores extranjeros.</p>
       <p>Como consultora experta, la firma dispone de una amplia cartera de <b>departamentos en preventa</b> y cuenta con un equipo comercial especializado en la <b>compra en pozo</b> y en la negociación del mejor precio por m² de cada zona.</p>
       <p>EReal PY ofrece un servicio cercano y de calidad, donde sus clientes pueden seguir paso a paso todo el proceso que requiere la compra, la <b>residencia</b> o la <b>constitución de su empresa</b> en Paraguay, acompañados siempre de un consultor especializado.</p>
@@ -144,7 +145,7 @@
     </div>
   </div>
   <div class="home-content__bottom">
-    <div class="home-content__img"><img src="https://images.pexels.com/photos/8135496/pexels-photo-8135496.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy"></div>
+    <div class="home-content__img"><img data-k="emp.img" data-label="Empresa · foto" src="https://images.pexels.com/photos/8135496/pexels-photo-8135496.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy"></div>
     <div class="home-content__brand">
       <span class="logo logo--dark"><img src="mark.png" width="54" height="54" alt=""><span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span></span>
       <div class="social">
@@ -161,19 +162,19 @@
   <div class="container">
     <div class="duo__a">
       <div class="duo__box">
-        <h2 class="title">¿Conoces EReal PY TV?</h2>
-        <p>EReal PY TV es nuestro canal de YouTube con toda la actualidad de Paraguay, análisis del mercado inmobiliario, entrevistas y visitas a proyectos reales.</p>
-        <a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener" class="more">Descubre EReal PY TV</a>
+        <h2 class="title" data-k="tv.title" data-label="Canal YouTube · título">¿Conoces EReal PY TV?</h2>
+        <p data-k="tv.text" data-label="Canal YouTube · texto">EReal PY TV es nuestro canal de YouTube con toda la actualidad de Paraguay, análisis del mercado inmobiliario, entrevistas y visitas a proyectos reales.</p>
+        <a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener" class="more" data-k="tv.link" data-label="Canal YouTube · enlace">Descubre EReal PY TV</a>
       </div>
-      <a class="duo__img duo__img--r" href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener"><img src="tv.jpg" alt="Eduardo Castilla en EReal PY TV" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
+      <a class="duo__img duo__img--r" href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener"><img src="tv.jpg" data-k="tv.img" data-label="Canal YouTube · foto" alt="Eduardo Castilla en EReal PY TV" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></a>
     </div>
     <div class="duo__b" id="forma-parte">
-      <div class="duo__img duo__img--l"><img src="about.jpg" alt="Eduardo Castilla, fundador de EReal PY" loading="lazy"></div>
+      <div class="duo__img duo__img--l"><img src="about.jpg" data-k="join.img" data-label="Trabaja con nosotros · foto" alt="Eduardo Castilla, fundador de EReal PY" loading="lazy"></div>
       <div class="duo__box">
-        <h2 class="title">¡Forma parte de EReal PY!</h2>
-        <p>¿Te apasiona el sector inmobiliario? ¿Buscas un entorno donde puedas desarrollar tu potencial y lograr grandes resultados?</p>
+        <h2 class="title" data-k="join.title" data-label="Trabaja con nosotros · título">¡Forma parte de EReal PY!</h2>
+        <div data-k="join.text" data-type="rich" data-label="Trabaja con nosotros · texto"><p>¿Te apasiona el sector inmobiliario? ¿Buscas un entorno donde puedas desarrollar tu potencial y lograr grandes resultados?</p>
         <p>Estamos en búsqueda de personas dinámicas, con experiencia comercial y orientación al cliente, para incorporarse a nuestro equipo de colaboradores en Paraguay y en España.</p>
-        <p>Si te gustan los retos, tienes espíritu emprendedor y quieres crecer con inversores internacionales…</p>
+        <p>Si te gustan los retos, tienes espíritu emprendedor y quieres crecer con inversores internacionales…</p></div>
         <a href="#contacto" class="more" data-interes="Trabajar con vosotros">¡Queremos conocerte!</a>
       </div>
     </div>
@@ -183,12 +184,12 @@
 <!-- FUNDADOR -->
 <section class="sec sec--med founder">
   <div class="container founder__in">
-    <div class="founder__img"><img src="eduardo-fundador.jpg" alt="Eduardo Castilla" loading="lazy"></div>
+    <div class="founder__img"><img src="eduardo-fundador.jpg" data-k="founder.img" data-label="Fundador · foto" alt="Eduardo Castilla" loading="lazy"></div>
     <div>
-      <p class="pre">Fundador y CEO</p>
-      <h2 class="title title--dark">Eduardo Castilla</h2>
-      <p>Empecé a los 18 años en venta directa en Barcelona y durante años formé equipos comerciales. Después pasé por la venta inmobiliaria, nueve años como vendedor en Amazon y la dirección de un negocio con cuatro tiendas.</p>
-      <p>Hoy vivo en Asunción y me dedico a lo que mejor sé hacer: <b>estrategia inmobiliaria y venta de desarrollos en pozo</b>. Trabajo con inversores de España y del resto del mundo, en español y en catalán.</p>
+      <p class="pre" data-k="founder.pre" data-label="Fundador · cargo">Fundador y CEO</p>
+      <h2 class="title title--dark" data-k="founder.name" data-label="Fundador · nombre">Eduardo Castilla</h2>
+      <div data-k="founder.text" data-type="rich" data-label="Fundador · texto"><p>Empecé a los 18 años en venta directa en Barcelona y durante años formé equipos comerciales. Después pasé por la venta inmobiliaria, nueve años como vendedor en Amazon y la dirección de un negocio con cuatro tiendas.</p>
+      <p>Hoy vivo en Asunción y me dedico a lo que mejor sé hacer: <b>estrategia inmobiliaria y venta de desarrollos en pozo</b>. Trabajo con inversores de España y del resto del mundo, en español y en catalán.</p></div>
       <a href="#contacto" class="more" data-interes="Comprar">Habla conmigo</a>
     </div>
   </div>
@@ -254,6 +255,7 @@
 
 <a class="wa" href="https://wa.me/595972900835" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
+<script src="common.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Intranet · EReal PY</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Merriweather:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- ACCESO -->
+<section class="login" id="login">
+  <form class="login__box" id="login-form">
+    <img src="mark.png" alt="" width="64" height="64">
+    <h1>Intranet EReal PY</h1>
+    <p>Gestiona tus propiedades, fotos y textos de la web.</p>
+    <label>Contraseña<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button type="submit">Entrar</button>
+    <p class="login__err" id="login-err" role="alert"></p>
+  </form>
+</section>
+
+<!-- PANEL -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="top__l"><img src="mark.png" alt="" width="36" height="36"><b>Intranet EReal PY</b></div>
+    <nav class="tabs">
+      <button class="on" data-tab="props">Propiedades</button>
+      <button data-tab="site">Textos e imágenes de la web</button>
+    </nav>
+    <div class="top__r">
+      <a href="/" target="_blank" rel="noopener" class="ghost">Ver web ↗</a>
+      <button class="save" id="save" disabled>Guardar cambios</button>
+      <button class="ghost" id="logout">Salir</button>
+    </div>
+  </header>
+  <div class="notice" id="notice" hidden></div>
+
+  <!-- PROPIEDADES -->
+  <main class="pane" id="pane-props">
+    <aside class="plist">
+      <button class="add" id="add">+ Nueva propiedad</button>
+      <p class="hint">Usa las flechas ▲▼ para cambiar el orden en la web. Las ocultas no se ven en la web.</p>
+      <div id="plist"></div>
+    </aside>
+    <section class="editor" id="editor">
+      <div class="empty">Elige una propiedad de la lista o crea una nueva.</div>
+    </section>
+  </main>
+
+  <!-- TEXTOS -->
+  <main class="pane" id="pane-site" hidden>
+    <div class="sitewrap">
+      <p class="hint big">Cambia cualquier texto o foto y pulsa <b>Guardar cambios</b>. Para volver al original, pulsa <i>Restaurar</i>.</p>
+      <div id="sitefields"><p class="hint">Cargando campos…</p></div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script>window.process = window.process || { env: {} };</script>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

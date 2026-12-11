@@ -35,13 +35,39 @@ const cInteres = $("#c-interes");
 const setInteres = (v) => { const o = [...cInteres.options].find((x) => x.text === v); if (o) cInteres.value = o.text; };
 document.querySelectorAll("[data-interes]").forEach((a) => a.addEventListener("click", () => setInteres(a.dataset.interes)));
 
-// Buscador -> contacto
+// Buscador: comprar/invertir -> página de propiedades; resto -> contacto
 $("#finder").addEventListener("submit", (e) => {
   e.preventDefault();
-  setInteres($("#f-quiero").value);
-  const z = $("#f-zona").value.trim();
+  const q = $("#f-quiero").value, z = $("#f-zona").value.trim();
+  const ref = document.querySelector(".tabs .on")?.textContent === "Referencia";
+  if (q === "Comprar" || q === "Invertir en preventa") {
+    const p = new URLSearchParams();
+    if (z) p.set(ref ? "q" : "zona", z);
+    if (q === "Invertir en preventa") p.set("estado", "Preventa");
+    location.href = "/comprar" + (p.toString() ? "?" + p : "");
+    return;
+  }
+  setInteres(q);
   if (z) $("#cform textarea").value = "Zona / referencia: " + z;
   $("#contacto").scrollIntoView({ behavior: "smooth" });
+});
+
+// Propiedades reales desde la intranet (carrusel destacadas + obra nueva)
+document.addEventListener("ereal:content", (ev) => {
+  const E = window.EREAL, c = ev.detail, pub = E.published(c.properties);
+  const dest = pub.filter((p) => p.destacada);
+  const list = (dest.length ? dest : pub).slice(0, 8);
+  if (list.length) track.innerHTML = list.map(E.slideCard).join("");
+  const obra = pub.filter((p) => p.obraNueva).slice(0, 6);
+  const grid = $("#obra-grid");
+  if (grid) { if (obra.length) grid.innerHTML = obra.map(E.newCard).join(""); else grid.closest("section").style.display = "none"; }
+  document.querySelectorAll("[data-zona-link]").forEach((a) => {
+    const n = a.querySelector("[data-k]") && a.querySelector('[data-k$=".name"]');
+    if (n) a.href = "/comprar?zona=" + encodeURIComponent(n.textContent.trim());
+  });
+  // frases del vídeo de portada
+  const s = c.site || {};
+  if (window.EREAL_REEL) window.EREAL_REEL.forEach((sc, i) => { if (s["hero.w" + (i + 1)]) sc.word = s["hero.w" + (i + 1)]; });
 });
 
 // Formulario -> WhatsApp
@@ -62,7 +88,7 @@ $("#cform").addEventListener("submit", (e) => {
   const PX = "https://videos.pexels.com/video-files/";
   const PB = "https://cdn.pixabay.com/video/";
   // Cada escena puede tener varias partes; entre partes hay un fundido lento.
-  const scenes = [
+  const scenes = window.EREAL_REEL = [
     { word: "Celebra cada logro", parts: [{ src: PX + "5617275/5617275-hd_1280_720_25fps.mp4", start: 0, dur: 6.5 }] },
     { word: "Propiedades que inspiran", parts: [{ src: PX + "39576513/16868103_1280_720_30fps.mp4", start: 0, dur: 6.8 }] },
     { word: "Descubre tu próximo hogar", parts: [{ src: PX + "7647259/7647259-hd_1280_720_24fps.mp4", start: 0, dur: 6.5 }] },

@@ -8,13 +8,13 @@
 <meta property="og:title" content="EReal PY | Inmobiliaria de inversión en Paraguay">
 <meta property="og:description" content="Propiedades de inversión, obra nueva en preventa, residencia y creación de empresa en Paraguay.">
 <meta property="og:image" content="og.jpg">
-<meta name="theme-color" content="#7e6a4c">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="mark.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -27,19 +27,16 @@
     <span class="langs"><b>ES</b><span>CA</span><span>EN</span></span>
   </div>
   <div class="header__bot">
-    <a href="#" class="logo" aria-label="EReal PY">
-      <img src="mark.png" width="46" height="46" alt="">
-      <span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span>
+    <a href="/" class="logo" aria-label="EReal PY, ir a la portada">
+      <img class="logo__l logo__l--w" src="logo-oscuro.png" alt="EReal PY" width="194" height="46">
+      <img class="logo__l logo__l--c" src="logo-claro.png" alt="EReal PY" width="194" height="46">
     </a>
     <nav class="nav" id="nav">
-      <a href="/comprar">Comprar</a>
-      <a href="/comprar?estado=Preventa">Preventa</a>
-      <a href="#vender">Propietarios</a>
-      <a href="/comprar?obra=1">EReal Obra Nueva</a>
-      <a href="#servicios">Residencia</a>
-      <a href="#servicios">Empresas</a>
-      <a href="#empresa">Empresa</a>
-      <a href="#contacto">Contacto</a>
+      <a href="/comprar" class="nav__cta">Inversiones Inmobiliarias</a>
+      <a href="/comparar">Comparar</a>
+      <a href="/#servicios">Residencia</a>
+      <a href="/#empresa">Empresa</a>
+      <a href="/#contacto">Contacto</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -55,19 +52,15 @@
   <div class="topImage__content">
     <h2 data-k="hero.title" data-label="Portada · titular principal">Inversiones excepcionales</h2>
     <p class="reel__word"><span id="reel-word">Vive Paraguay</span></p>
-    <div class="tabs"><button class="on" type="button">Ubicación</button><button type="button">Referencia</button></div>
     <form class="finder" id="finder">
-      <label class="finder__f finder__f--sel"><span>Quiero</span>
-        <select id="f-quiero"><option>Comprar</option><option>Invertir en preventa</option><option>Alquilar</option><option>Residencia</option><option>Crear empresa</option></select>
-      </label>
-      <label class="finder__f finder__f--loc"><span>Ubicación</span>
-        <input id="f-zona" list="zonas" placeholder="Barrio, zona de Asunción">
-        <datalist id="zonas"><option value="Villa Morra"><option value="Recoleta"><option value="Carmelitas"><option value="Mburucuyá"><option value="Las Mercedes"><option value="Santísima Trinidad"><option value="Luque"></datalist>
-      </label>
+      <div class="finder__f finder__f--loc"><span>Ubicación</span>
+        <div class="loc" id="f-loc"></div>
+      </div>
       <button class="finder__btn" type="submit">Buscar</button>
+      <button class="finder__btn finder__btn--map" type="button" id="f-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Ver en el mapa</button>
     </form>
   </div>
-  <div hidden><span data-k="hero.w1" data-label="Portada · frase del vídeo 1">Celebra cada logro</span><span data-k="hero.w2" data-label="Portada · frase del vídeo 2">Propiedades que inspiran</span><span data-k="hero.w3" data-label="Portada · frase del vídeo 3">Descubre tu próximo hogar</span><span data-k="hero.w4" data-label="Portada · frase del vídeo 4">Asunción, de día y de noche</span><span data-k="hero.w5" data-label="Portada · frase del vídeo 5">Tu familia, tu nuevo hogar</span></div>
+  <div hidden><span data-k="hero.w1" data-label="Portada · frase del vídeo 1">Celebra cada logro</span><span data-k="hero.w2" data-label="Portada · frase del vídeo 2">Propiedades que inspiran</span><span data-k="hero.w3" data-label="Portada · frase del vídeo 3">Descubre tu próximo hogar</span><span data-k="hero.w4" data-label="Portada · frase del vídeo 4">Asunción, ciudad de oportunidades</span><span data-k="hero.w5" data-label="Portada · frase del vídeo 5">Tu familia, tu nuevo hogar</span></div>
   <div class="reel__bars" id="reel-bars"></div>
   <button class="reel__sound" id="reel-pause" aria-label="Pausar vídeo">❚❚</button>
 </section>
@@ -147,7 +140,7 @@
   <div class="home-content__bottom">
     <div class="home-content__img"><img data-k="emp.img" data-label="Empresa · foto" src="https://images.pexels.com/photos/8135496/pexels-photo-8135496.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="" loading="lazy"></div>
     <div class="home-content__brand">
-      <span class="logo logo--dark"><img src="mark.png" width="54" height="54" alt=""><span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span></span>
+      <span class="logo logo--dark"><img class="logo__l" src="logo-claro.png" alt="EReal PY" width="228" height="54"></span>
       <div class="social">
         <a href="https://www.instagram.com/erealpy/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
         <a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg></a>
@@ -236,7 +229,7 @@
       <div><h4>Gran Asunción</h4><a href="#contacto">Casas en venta en Luque</a><a href="#contacto">Casas en venta en San Bernardino</a><a href="#contacto">Terrenos en venta en Luque</a><h4>Servicios</h4><a href="#contacto" data-interes="Residencia">Residencia en Paraguay</a><a href="#contacto" data-interes="Crear empresa">Creación de empresa</a><a href="#contacto" data-interes="Alquilar">Gestión de alquiler</a></div>
     </div>
     <div class="footer__brand">
-      <span class="logo logo--dark"><img src="mark.png" width="54" height="54" alt=""><span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span></span>
+      <span class="logo logo--dark"><img class="logo__l" src="logo-claro.png" alt="EReal PY" width="228" height="54"></span>
       <nav><a href="#vender">Propietarios</a><a href="#empresa">Paso a paso</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Actualidad</a><a href="#forma-parte">Trabaja con nosotros</a><a href="#contacto">FAQ</a><a href="#contacto">Oficinas</a><a href="#contacto">Contacto</a></nav>
     </div>
   </div>
@@ -248,7 +241,7 @@
     </div>
     <div class="container footer__legal">
       <p>Copyright <span id="y"></span> © EReal PY Inmobiliaria de inversión · Aviso legal · Política de privacidad · Política de cookies</p>
-      <p class="tiny">La información de esta web es orientativa y no constituye asesoramiento legal, fiscal ni financiero. Fotografías y vídeo de ambiente: Pexels.</p>
+      <p class="tiny">La información de esta web es orientativa y no constituye asesoramiento legal, fiscal ni financiero. Fotografías y vídeos de ambiente: Pexels y Pixabay.</p>
     </div>
   </div>
 </footer>

@@ -85,7 +85,7 @@
     return `<a href="${url(p)}" class="lcard">
       <div class="lcard__img"><img src="${esc(cover(p, 800))}" alt="${esc(p.titulo)}" loading="lazy">${p.estado ? `<span class="pcard__badge">${esc(p.estado)}</span>` : ""}</div>
       <div class="lcard__body">
-        <div class="lcard__top"><span>${esc(p.ref || "")}</span><b>${pr.pre ? `<small>${esc(pr.pre)}</small> ` : ""}${esc(pr.val)}</b></div>
+        <div class="lcard__top"><span>${esc(p.tipo || "")}</span><b>${pr.pre ? `<small>${esc(pr.pre)}</small> ` : ""}${esc(pr.val)}</b></div>
         <h3>${esc(p.titulo)}</h3>
         <span class="lcard__zone">${esc([p.zona, p.ciudad].filter(Boolean).join(", "))}</span>
         <p>${esc(p.resumen || "")}</p>
@@ -94,6 +94,146 @@
   };
 
   window.EREAL = { load, applySite, rich, esc, money, priceLabel, url, cover, wa, published, slideCard, newCard, listCard, WA };
+
+
+  /* ---------- Ubicaciones: ciudad (negrita) y sus zonas, en orden alfabético ---------- */
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+  const cmp = (a, b) => a.localeCompare(b, "es", { sensitivity: "base" });
+  function locations(list) {
+    const map = new Map();
+    list.forEach((p) => {
+      const c = String(p.ciudad || "").trim() || "Otras ubicaciones", z = String(p.zona || "").trim();
+      if (!map.has(norm(c))) map.set(norm(c), { name: c, zones: new Map() });
+      if (z && norm(z) !== norm(c)) map.get(norm(c)).zones.set(norm(z), z);
+    });
+    return [...map.values()].sort((a, b) => cmp(a.name, b.name))
+      .map((g) => ({ name: g.name, zones: [...g.zones.values()].sort(cmp) }));
+  }
+  // Interpreta un texto suelto (enlaces antiguos ?zona=…) como ciudad o zona
+  function resolveLoc(list, text) {
+    const t = norm(text); if (!t) return { ciudad: "", zona: "" };
+    for (const g of locations(list)) {
+      if (norm(g.name) === t) return { ciudad: g.name, zona: "" };
+      const z = g.zones.find((x) => norm(x) === t); if (z) return { ciudad: g.name, zona: z };
+    }
+    return { ciudad: "", zona: text };
+  }
+  const matchLoc = (p, sel) => (!sel.ciudad || norm(p.ciudad || "Otras ubicaciones") === norm(sel.ciudad)) && (!sel.zona || norm(p.zona) === norm(sel.zona));
+  const locLabel = (sel) => sel.zona ? sel.zona + (sel.ciudad ? ", " + sel.ciudad : "") : sel.ciudad || "";
+
+  // Desplegable propio: «Todas las ubicaciones», ciudades en negrita y zonas debajo
+  function locPicker(root, list, sel, onChange) {
+    const state = { ciudad: sel.ciudad || "", zona: sel.zona || "" };
+    const groups = locations(list);
+    const isOn = (c, z) => norm(state.ciudad) === norm(c) && norm(state.zona) === norm(z || "");
+    root.innerHTML = `<button type="button" class="loc__btn" aria-haspopup="listbox" aria-expanded="false"><span class="loc__val"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="loc__panel" role="listbox">
+        <button type="button" class="loc__all" data-c="" data-z="">Todas las ubicaciones</button>
+        ${groups.length ? groups.map((g) => `<button type="button" class="loc__city" role="option" data-c="${esc(g.name)}" data-z="">${esc(g.name)}</button>` +
+          g.zones.map((z) => `<button type="button" class="loc__zone" role="option" data-c="${esc(g.name)}" data-z="${esc(z)}">${esc(z)}</button>`).join("")).join("")
+          : `<p class="loc__empty">Aún no hay proyectos publicados.</p>`}
+      </div>`;
+    const btn = root.querySelector(".loc__btn"), val = root.querySelector(".loc__val");
+    const paint = () => {
+      val.textContent = locLabel(state) || "Todas las ubicaciones";
+      val.classList.toggle("ph", !state.ciudad && !state.zona);
+      root.querySelectorAll(".loc__panel button").forEach((b) => b.classList.toggle("on", isOn(b.dataset.c, b.dataset.z)));
+    };
+    const close = () => { root.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", () => { const o = root.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+    root.querySelectorAll(".loc__panel button").forEach((b) => b.addEventListener("click", () => {
+      state.ciudad = b.dataset.c; state.zona = b.dataset.z; paint(); close(); btn.focus();
+      onChange && onChange({ ...state });
+    }));
+    document.addEventListener("click", (e) => { if (!root.contains(e.target)) close(); });
+    root.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
+    paint();
+    return { get: () => ({ ...state }) };
+  }
+  const locQuery = (sel) => { const q = new URLSearchParams(); if (sel.ciudad) q.set("ciudad", sel.ciudad); if (sel.zona) q.set("zona", sel.zona); return q; };
+
+  /* ---------- Mapa de proyectos (Leaflet + OpenStreetMap) ---------- */
+  let leaflet = null;
+  function loadLeaflet() {
+    if (window.L) return Promise.resolve(window.L);
+    if (leaflet) return leaflet;
+    leaflet = new Promise((ok, ko) => {
+      const css = document.createElement("link"); css.rel = "stylesheet";
+      css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+      const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+      s.onload = () => ok(window.L); s.onerror = ko; document.head.appendChild(s);
+    });
+    return leaflet;
+  }
+  const hasPos = (p) => isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng)) && !(Number(p.lat) === 0 && Number(p.lng) === 0);
+  async function projectMap(el, list) {
+    const L = await loadLeaflet();
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([-25.2867, -57.6], 12);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      maxZoom: 19, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+    }).addTo(map);
+    el.addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
+    const touch = matchMedia("(hover: none)").matches;
+    const icon = L.divIcon({ className: "", html: '<span class="mk"><img src="/mark.png" alt=""></span>', iconSize: [46, 54], iconAnchor: [23, 54], popupAnchor: [0, -52] });
+    const layer = L.layerGroup().addTo(map);
+    function update(items) {
+      layer.clearLayers();
+      const pts = items.filter(hasPos);
+      pts.forEach((p) => {
+        const href = url(p), pr = priceLabel(p);
+        const card = `<a class="mcard" href="${href}"><img src="${esc(cover(p, 600))}" alt=""><span><b>${esc(p.titulo || "Proyecto")}</b><small>${esc(locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><em>${pr.pre ? esc(pr.pre) + " " : ""}${esc(pr.val)}</em></span></a>`;
+        const m = L.marker([parseFloat(p.lat), parseFloat(p.lng)], { icon, title: p.titulo, keyboard: true, riseOnHover: true }).addTo(layer);
+        m.bindPopup(card, { className: "mpop", closeButton: false, autoPan: true, offset: [0, 0] });
+        let t;
+        const keep = () => clearTimeout(t), later = () => { clearTimeout(t); t = setTimeout(() => m.closePopup(), 280); };
+        if (!touch) {
+          m.on("mouseover", () => { keep(); m.openPopup(); });
+          m.on("mouseout", later);
+          m.on("popupopen", (e) => { const n = e.popup.getElement(); n.addEventListener("mouseenter", keep); n.addEventListener("mouseleave", later); });
+          m.on("click", () => { location.href = href; });
+        } // en móvil: el primer toque abre la tarjeta y tocar la tarjeta abre la presentación
+        m.on("keypress", (e) => { if (e.originalEvent.key === "Enter") location.href = href; });
+      });
+      if (pts.length === 1) map.setView([parseFloat(pts[0].lat), parseFloat(pts[0].lng)], 15);
+      else if (pts.length > 1) map.fitBounds(L.latLngBounds(pts.map((p) => [parseFloat(p.lat), parseFloat(p.lng)])), { padding: [60, 60], maxZoom: 15 });
+      setTimeout(() => map.invalidateSize(), 50);
+      return pts.length;
+    }
+    update(list);
+    return { map, update };
+  }
+
+  /* ---------- Métricas del comparador (se rellenan en la intranet) ---------- */
+  const METRICS = [
+    { k: "precio", label: "Precio desde", unit: "€", type: "money", better: "low" },
+    { k: "precioM2", label: "Precio por m²", unit: "€/m²", type: "money", better: "low", calc: true },
+    { k: "superficie", label: "Superficie", unit: "m²", type: "text" },
+    { k: "tipologias", label: "Tipologías", type: "text" },
+    { k: "entrega", label: "Entrega estimada", type: "text" },
+    { k: "avance", label: "Avance de obra", unit: "%", type: "pct", better: "high" },
+    { k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
+    { k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
+    { k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },
+    { k: "alquiler", label: "Alquiler estimado", unit: "€/mes", type: "money", better: "high" },
+    { k: "rentabilidad", label: "Rentabilidad bruta estimada", unit: "% anual", type: "pct", better: "high" },
+    { k: "revalorizacion", label: "Revalorización estimada a la entrega", unit: "%", type: "pct", better: "high" },
+    { k: "expensas", label: "Expensas estimadas", unit: "€/mes", type: "money", better: "low" },
+    { k: "unidades", label: "Unidades totales", type: "text" },
+    { k: "disponibles", label: "Unidades disponibles", type: "num" },
+    { k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
+    { k: "desarrolladora", label: "Desarrolladora", type: "text" },
+    { k: "caracteristicas", label: "Amenities", type: "list" },
+  ];
+  const firstNum = (s) => { const m = String(s ?? "").replace(/\./g, "").replace(",", ".").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
+  // €/m² calculado si no se ha escrito: precio desde ÷ superficie mínima
+  const metricValue = (p, m) => {
+    let v = p[m.k], calc = false;
+    if (m.k === "precioM2" && (v === "" || v == null) && Number(p.precio) > 0 && firstNum(p.superficie) > 0) { v = Math.round(Number(p.precio) / firstNum(p.superficie)); calc = true; }
+    return { v, calc };
+  };
+
+  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum });
 
   // Aplica automáticamente los textos al cargar cualquier página
   load().then((c) => {

@@ -37,7 +37,9 @@
    "direccion": "Villa Morra, Asunción, Paraguay",
    "destacada": true,
    "obraNueva": true,
-   "publicada": true
+   "publicada": true,
+   "lat": -25.2925,
+   "lng": -57.577
   },
   {
    "id": "ejemplo-carmelitas",
@@ -74,7 +76,9 @@
    "direccion": "Carmelitas, Asunción, Paraguay",
    "destacada": true,
    "obraNueva": true,
-   "publicada": true
+   "publicada": true,
+   "lat": -25.2838,
+   "lng": -57.5675
   },
   {
    "id": "ejemplo-recoleta",
@@ -110,7 +114,9 @@
    "direccion": "Recoleta, Asunción, Paraguay",
    "destacada": true,
    "obraNueva": false,
-   "publicada": true
+   "publicada": true,
+   "lat": -25.2975,
+   "lng": -57.5965
   }
  ]
 }

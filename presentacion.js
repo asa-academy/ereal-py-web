@@ -26,11 +26,11 @@
   const name = (p.brochureNombre || p.titulo || "Brochure").replace(/[\\/:*?"<>|]+/g, "") + ".pdf";
   const ui = `
 <style>
-#ereal-fab{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;gap:8px;font-family:Lato,Helvetica,Arial,sans-serif}
+#ereal-fab{position:fixed;left:16px;bottom:16px;z-index:2147483000;display:flex;gap:8px;font-family:Inter,Helvetica,Arial,sans-serif}
 #ereal-fab a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
 #ereal-fab a:hover{transform:translateY(-2px)}
-#ereal-fab .er-back{background:#fff;color:#3f5666;padding:12px 14px}
-#ereal-fab .er-br{background:#7e6a4c;color:#fff}
+#ereal-fab .er-back{background:#fff;color:#0B1F3A;padding:12px 14px}
+#ereal-fab .er-br{background:#FF4D3D;color:#fff}
 #ereal-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 @media (max-width:600px){#ereal-fab{left:10px;bottom:10px}#ereal-fab a{font-size:13px;padding:11px 13px}#ereal-fab .er-t{display:none}}
 </style>

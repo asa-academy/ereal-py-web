@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propiedades de inversión en venta en Asunción | EReal PY</title>
+<title>Inversiones inmobiliarias en Paraguay | EReal PY</title>
 <meta name="description" content="Proyectos en preventa y propiedades de inversión en venta en Asunción y Gran Asunción, Paraguay.">
 <meta property="og:title" content="EReal PY | Inmobiliaria de inversión en Paraguay">
 <meta property="og:description" content="Propiedades de inversión, obra nueva en preventa, residencia y creación de empresa en Paraguay.">
 <meta property="og:image" content="og.jpg">
-<meta name="theme-color" content="#7e6a4c">
+<meta name="theme-color" content="#0B1F3A">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="mark.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="inner">
@@ -27,17 +27,14 @@
     <span class="langs"><b>ES</b><span>CA</span><span>EN</span></span>
   </div>
   <div class="header__bot">
-    <a href="/" class="logo" aria-label="EReal PY">
-      <img src="mark.png" width="46" height="46" alt="">
-      <span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span>
+    <a href="/" class="logo" aria-label="EReal PY, ir a la portada">
+      <img class="logo__l logo__l--w" src="logo-oscuro.png" alt="EReal PY" width="194" height="46">
+      <img class="logo__l logo__l--c" src="logo-claro.png" alt="EReal PY" width="194" height="46">
     </a>
     <nav class="nav" id="nav">
-      <a href="/comprar">Comprar</a>
-      <a href="/comprar?estado=Preventa">Preventa</a>
-      <a href="/#vender">Propietarios</a>
-      <a href="/comprar?obra=1">EReal Obra Nueva</a>
+      <a href="/comprar" class="nav__cta is-on">Inversiones Inmobiliarias</a>
+      <a href="/comparar">Comparar</a>
       <a href="/#servicios">Residencia</a>
-      <a href="/#servicios">Empresas</a>
       <a href="/#empresa">Empresa</a>
       <a href="/#contacto">Contacto</a>
     </nav>
@@ -47,15 +44,13 @@
 
 <main class="paper">
 <section class="listHero">
-  <img class="listHero__bg" data-k="comprar.img" data-label="Página Comprar · foto de cabecera" src="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="">
+  <img class="listHero__bg" data-k="comprar.img" data-label="foto de cabecera" src="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="">
   <div class="listHero__shade"></div>
   <div class="listHero__in">
-    <h1 data-k="comprar.title" data-label="Página Comprar · título">Propiedades de inversión en venta</h1>
-    <p data-k="comprar.sub" data-label="Página Comprar · subtítulo">EReal PY dispone de una selección de proyectos en preventa y propiedades exclusivas en las mejores zonas de Asunción y Gran Asunción.</p>
+    <h1 data-k="comprar.title" data-label="título">Inversiones inmobiliarias</h1>
+    <p data-k="comprar.sub" data-label="subtítulo">EReal PY dispone de una selección de proyectos en preventa y propiedades exclusivas en las mejores zonas de Asunción y Gran Asunción.</p>
     <form class="finder finder--list" id="lfinder">
-      <label class="finder__f finder__f--loc"><span>Ubicación o referencia</span><input id="lf-q" list="lzonas" placeholder="Barrio, zona o referencia"><datalist id="lzonas"></datalist></label>
-      <label class="finder__f finder__f--sel"><span>Estado</span><select id="lf-estado"><option value="">Todos</option></select></label>
-      <label class="finder__f finder__f--sel"><span>Tipo</span><select id="lf-tipo"><option value="">Todos</option></select></label>
+      <div class="finder__f finder__f--loc"><span>Ubicación</span><div class="loc" id="lf-loc"></div></div>
       <button class="finder__btn" type="submit">Buscar</button>
     </form>
   </div>
@@ -66,17 +61,19 @@
     <div class="listing__head">
       <h2 class="listing__title" id="l-title">Propiedades en venta en Asunción</h2>
       <div class="listing__tools"><span id="l-count"></span>
+        <div class="vswitch" role="group" aria-label="Vista"><button type="button" class="on" data-v="lista"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Lista</button><button type="button" data-v="mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</button></div>
         <select id="l-sort" aria-label="Ordenar"><option value="">Destacadas primero</option><option value="asc">Precio: de menor a mayor</option><option value="desc">Precio: de mayor a menor</option></select>
       </div>
     </div>
-    <div class="lgrid" id="l-grid"><p class="lempty">Cargando propiedades…</p></div>
+    <div class="lgrid" id="l-grid"><p class="lempty">Cargando proyectos…</p></div>
+    <div id="l-mapwrap" hidden><div class="lmap" id="l-map" role="region" aria-label="Mapa de proyectos"></div><p class="lmap__note" id="l-mapnote"></p></div>
   </div>
 </section>
 
 <section class="ctaBand">
   <div class="container ctaBand__in">
-    <div><h2 class="title" data-k="comprar.cta" data-label="Página Comprar · franja de contacto">¿No encuentras lo que buscas?</h2>
-    <p data-k="comprar.ctaText" data-label="Página Comprar · texto franja contacto">Cuéntanos qué tipo de inversión buscas y te enviamos las oportunidades que no publicamos.</p></div>
+    <div><h2 class="title" data-k="comprar.cta" data-label="franja de contacto">¿No encuentras lo que buscas?</h2>
+    <p data-k="comprar.ctaText" data-label="texto franja contacto">Cuéntanos qué tipo de inversión buscas y te enviamos las oportunidades que no publicamos.</p></div>
     <a class="btn-gold" href="https://wa.me/595972900835?text=Hola%2C%20busco%20una%20propiedad%20de%20inversi%C3%B3n%20en%20Paraguay" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
   </div>
 </section>
@@ -92,7 +89,7 @@
       <div><h4>Gran Asunción</h4><a href="/#contacto">Casas en venta en Luque</a><a href="/#contacto">Casas en venta en San Bernardino</a><a href="/#contacto">Terrenos en venta en Luque</a><h4>Servicios</h4><a href="/#contacto" data-interes="Residencia">Residencia en Paraguay</a><a href="/#contacto" data-interes="Crear empresa">Creación de empresa</a><a href="/#contacto" data-interes="Alquilar">Gestión de alquiler</a></div>
     </div>
     <div class="footer__brand">
-      <span class="logo logo--dark"><img src="mark.png" width="54" height="54" alt=""><span class="logo__t"><span>EREAL PY</span><small>Real Estate</small></span></span>
+      <span class="logo logo--dark"><img class="logo__l" src="logo-claro.png" alt="EReal PY" width="228" height="54"></span>
       <nav><a href="/#vender">Propietarios</a><a href="/#empresa">Paso a paso</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Actualidad</a><a href="/#forma-parte">Trabaja con nosotros</a><a href="/#contacto">FAQ</a><a href="/#contacto">Oficinas</a><a href="/#contacto">Contacto</a></nav>
     </div>
   </div>
@@ -104,7 +101,7 @@
     </div>
     <div class="container footer__legal">
       <p>Copyright <span id="y"></span> © EReal PY Inmobiliaria de inversión · Aviso legal · Política de privacidad · Política de cookies</p>
-      <p class="tiny">La información de esta web es orientativa y no constituye asesoramiento legal, fiscal ni financiero. Fotografías y vídeo de ambiente: Pexels.</p>
+      <p class="tiny">La información de esta web es orientativa y no constituye asesoramiento legal, fiscal ni financiero. Fotografías y vídeos de ambiente: Pexels y Pixabay.</p>
     </div>
   </div>
 </footer>

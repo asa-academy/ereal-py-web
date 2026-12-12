@@ -125,6 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
+    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", desarrolladora: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -136,24 +137,40 @@ const CARD = [
   ["titulo", "Título del proyecto", "text", "s4", "Ej.: Skyline · departamentos frente al río Paraná"],
   ["estado", "Estado", "select:Preventa,En venta,Nuevo,Reservado,Vendido", ""],
   ["tipo", "Tipo", "select:Departamento,Monoambiente,Dúplex,Casa,Terreno,Oficina,Local comercial,Edificio", ""],
-  ["ciudad", "Ciudad", "text", "", "Ej.: Encarnación"],
-  ["zona", "Barrio / zona", "text", "", "Ej.: Costanera"],
   ["precio", "Precio desde, en euros (solo números)", "number", "", "Vacío = «Consultar precio»"],
   ["precioPrefijo", "Delante del precio", "select:desde,,a partir de", ""],
   ["entrega", "Entrega", "text", "", "Ej.: Q4 2027"],
-  ["unidades", "Unidades", "text", "", "Ej.: 48"],
-  ["ref", "Referencia", "text", "", ""],
+  ["unidades", "Unidades totales", "text", "", "Ej.: 48"],
   ["superficie", "Superficie (m²)", "text", "", "Ej.: 45 – 120"],
   ["dormitorios", "Dormitorios", "text", "", "Ej.: 1 a 3"],
-  ["banos", "Baños", "text", "", ""],
   ["resumen", "Resumen corto (sale en la tarjeta del listado)", "textarea", "s4", "1 o 2 frases"],
+];
+const LOC = [
+  ["ciudad", "1º Ciudad", "text", "", "Ej.: Asunción"],
+  ["zona", "2º Barrio / zona", "text", "", "Ej.: Villa Morra"],
+  ["direccion", "Dirección (opcional)", "text", "s2", "Calle y número"],
+];
+// Datos que usa la página Comparar (los vacíos salen como «Sin dato»)
+const CMP = [
+  ["precioM2", "Precio por m² (€)", "number", "", "Vacío = se calcula con precio ÷ m²"],
+  ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
+  ["entrada", "Entrada para reservar (% del precio)", "number", "", "Ej.: 20"],
+  ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
+  ["contraEntrega", "Pago a la entrega (% del precio)", "number", "", "Ej.: 30"],
+  ["alquiler", "Alquiler estimado (€/mes)", "number", "", "Ej.: 450"],
+  ["rentabilidad", "Rentabilidad bruta estimada (% anual)", "number", "", "Ej.: 8,5"],
+  ["revalorizacion", "Revalorización estimada a la entrega (%)", "number", "", "Ej.: 15"],
+  ["expensas", "Expensas estimadas (€/mes)", "number", "", "Ej.: 60"],
+  ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
+  ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
+  ["desarrolladora", "Desarrolladora", "text", "", "Nombre de la constructora"],
+  ["tipologias", "Tipologías", "text", "s2", "Ej.: Monoambientes, 1 y 2 dormitorios"],
+  ["caracteristicas", "Amenities (uno por línea)", "textarea", "s2", "Piscina\nGimnasio\nCowork"],
 ];
 const SIMPLE = [
   ["descripcion", "Descripción", "textarea-big", "s4", "Deja una línea en blanco entre párrafos. Escribe **así** para poner negrita."],
-  ["caracteristicas", "Características (una por línea)", "textarea", "s2", ""],
-  ["tipologias", "Tipologías", "text", "s2", "Ej.: 1, 2 y 3 dormitorios"],
+  ["banos", "Baños", "text", "", ""],
   ["video", "Vídeo de YouTube (enlace)", "text", "s2", "https://youtu.be/…"],
-  ["direccion", "Dirección para el mapa", "text", "s2", ""],
 ];
 
 function fieldHTML(p, [k, label, type, span, ph]) {
@@ -169,8 +186,9 @@ function fieldHTML(p, [k, label, type, span, ph]) {
     input = `<textarea data-f="${k}" rows="${type === "textarea-big" ? 10 : 3}" placeholder="${type === "textarea-big" ? "" : esc(ph || "")}">${esc(v)}</textarea>`;
     if (type === "textarea-big") help = ph;
   } else {
-    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${k === "precio" ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="1"' : ""}>`;
-    if (k === "precio") help = ph;
+    const list = k === "ciudad" ? ' list="dl-ciudades"' : k === "zona" ? ' list="dl-zonas"' : "";
+    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${k === "precio" || k === "precioM2" ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="any"' : ""}${list} autocomplete="off">`;
+    if (k === "precio" || k === "precioM2") help = ph;
   }
   return `<label class="f ${span}">${esc(label)}${input}${help ? `<small>${esc(help)}</small>` : ""}</label>`;
 }
@@ -239,10 +257,24 @@ function open(id) {
     </div>
 
     <div class="card"><h3>3 · Tarjeta del listado</h3>
-      <p class="hint">Así aparece el proyecto en la página Comprar y en la portada.</p>
+      <p class="hint">Así aparece el proyecto en la página Inversiones inmobiliarias y en la portada.</p>
       <div class="cover" id="cover"></div><div class="prog" id="cv-prog"></div>
       <input type="file" id="cv-in" accept="image/*" hidden>
       <div class="grid" style="margin-top:16px">${CARD.map((f) => fieldHTML(p, f)).join("")}</div>
+    </div>
+
+    <div class="card"><h3>4 · Ubicación</h3>
+      <p class="hint">Escribe primero la <b>ciudad</b> y después la <b>zona</b>. El buscador de la web las ordena así: la ciudad en negrita y debajo sus zonas, en orden alfabético.</p>
+      <div class="grid">${LOC.map((f) => fieldHTML(p, f)).join("")}</div>
+      <datalist id="dl-ciudades"></datalist><datalist id="dl-zonas"></datalist>
+      <div class="amap__bar"><input id="amap-q" placeholder="Busca una dirección o pega un enlace de Google Maps"><button class="ghost" id="amap-go">Buscar</button></div>
+      <div class="amap" id="amap"></div>
+      <div class="amap__pos" id="amap-pos"></div>
+    </div>
+
+    <div class="card"><h3>5 · Datos para comparar</h3>
+      <p class="cmpinfo">Estos datos salen en la página <b>Comparar</b>. Rellena los que tengas: los vacíos aparecen como «Sin dato». Las cifras de alquiler, rentabilidad y revalorización se muestran como estimaciones.</p>
+      <div class="grid">${CMP.map((f) => fieldHTML(p, f)).join("")}</div>
     </div>
 
     <details class="card more" ${p.presentacion ? "" : "open"}><summary><h3>Ficha sencilla (solo si este proyecto no tiene presentación)</h3></summary>
@@ -255,8 +287,10 @@ function open(id) {
   $$("[data-f]", ed).forEach((el) => el.addEventListener("input", () => {
     const k = el.dataset.f; let v = el.value;
     if (k === "precio") v = v === "" ? null : Number(v);
+    else if (el.type === "number") v = v === "" ? "" : Number(v);
     if (k === "caracteristicas") v = v.split("\n").map((s) => s.trim()).filter(Boolean);
     p[k] = v; setDirty();
+    if (k === "ciudad") fillDatalists(p);
     if (k === "titulo") {
       if (v && p.id.startsWith("nueva-propiedad")) { p.id = uniqueId(v); current = p.id; }
       $(".ed__head h2", ed).textContent = v || "Nuevo proyecto"; renderList();
@@ -272,6 +306,60 @@ function open(id) {
     data.properties.splice(data.properties.indexOf(p) + 1, 0, c); setDirty(); renderList(); open(c.id);
   };
   renderPres(p); renderBrochure(p); renderCover(p); renderPhotos(p);
+  fillDatalists(p); renderMap(p);
+}
+
+/* ---------- ubicación: sugerencias y mapa ---------- */
+const cmpEs = (x, y) => x.localeCompare(y, "es", { sensitivity: "base" });
+function fillDatalists(p) {
+  const uniq = (arr) => [...new Map(arr.filter(Boolean).map((s) => [s.trim().toLowerCase(), s.trim()])).values()].sort(cmpEs);
+  const dc = $("#dl-ciudades"), dz = $("#dl-zonas");
+  if (dc) dc.innerHTML = uniq(data.properties.map((x) => x.ciudad)).map((s) => `<option value="${esc(s)}">`).join("");
+  const c = String(p.ciudad || "").trim().toLowerCase();
+  if (dz) dz.innerHTML = uniq(data.properties.filter((x) => !c || String(x.ciudad || "").trim().toLowerCase() === c).map((x) => x.zona)).map((s) => `<option value="${esc(s)}">`).join("");
+}
+let amap = null;
+function renderMap(p) {
+  const el = $("#amap"); if (!el) return;
+  if (amap) { amap.remove(); amap = null; }
+  const pos = $("#amap-pos");
+  if (!window.L) { pos.textContent = "Cargando mapa…"; setTimeout(() => current === p.id && renderMap(p), 600); return; }
+  const L = window.L, has = isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng));
+  amap = L.map(el).setView(has ? [p.lat, p.lng] : [-25.2867, -57.6], has ? 16 : 12);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(amap);
+  const icon = L.divIcon({ className: "", html: '<span class="mk"><img src="/mark.png" alt=""></span>', iconSize: [40, 47], iconAnchor: [20, 47] });
+  let mk = null;
+  const paint = () => {
+    pos.innerHTML = has2() ? `📍 <b>Ubicación marcada</b> (${Number(p.lat).toFixed(5)}, ${Number(p.lng).toFixed(5)}). Arrastra el logo para ajustarla. <button class="ghost danger" id="amap-x">Quitar del mapa</button>`
+      : `Sin ubicación: <b>haz clic en el mapa</b> donde está el proyecto, o búscalo arriba. Sin ubicación no saldrá en la vista de mapa.`;
+    const x = $("#amap-x"); if (x) x.onclick = () => { delete p.lat; delete p.lng; if (mk) { mk.remove(); mk = null; } setDirty(); paint(); };
+  };
+  const has2 = () => isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng));
+  const place = (lat, lng, zoom) => {
+    p.lat = Math.round(lat * 1e6) / 1e6; p.lng = Math.round(lng * 1e6) / 1e6; setDirty();
+    if (!mk) { mk = L.marker([p.lat, p.lng], { icon, draggable: true }).addTo(amap); mk.on("dragend", () => { const ll = mk.getLatLng(); place(ll.lat, ll.lng); }); }
+    else mk.setLatLng([p.lat, p.lng]);
+    if (zoom) amap.setView([p.lat, p.lng], zoom);
+    paint();
+  };
+  if (has) { mk = L.marker([p.lat, p.lng], { icon, draggable: true }).addTo(amap); mk.on("dragend", () => { const ll = mk.getLatLng(); place(ll.lat, ll.lng); }); }
+  amap.on("click", (e) => place(e.latlng.lat, e.latlng.lng));
+  const go = async () => {
+    const q = $("#amap-q").value.trim(); if (!q) return;
+    const m = q.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || q.match(/[?&](?:q|ll|query)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || q.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/) || q.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+    if (m) return place(Number(m[1]), Number(m[2]), 16);
+    if (/^https?:/i.test(q)) return toast("Ese enlace no trae coordenadas. En Google Maps, haz clic derecho en el sitio y copia los números (ej.: -25.28, -57.58).", "bad", 8000);
+    try {
+      const r = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=py&q=" + encodeURIComponent(q));
+      const j = await r.json();
+      if (!j.length) return toast("No encontré esa dirección. Prueba con otra o haz clic en el mapa.", "bad", 6000);
+      place(Number(j[0].lat), Number(j[0].lon), 16);
+    } catch (e) { toast("No se pudo buscar ahora. Haz clic directamente en el mapa.", "bad", 6000); }
+  };
+  $("#amap-go").onclick = go;
+  $("#amap-q").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } };
+  setTimeout(() => amap && amap.invalidateSize(), 80);
+  paint();
 }
 
 /* presentación */
@@ -414,7 +502,7 @@ const htmlToRich = (el) => {
   return parts.join("\n\n");
 };
 async function buildSite() {
-  const pages = [["/", "Portada"], ["/comprar", "Página de propiedades (Comprar)"], ["/propiedad", "Ficha de cada propiedad"]];
+  const pages = [["/", "Portada"], ["/comprar", "Página Inversiones inmobiliarias"], ["/comparar", "Página Comparar"], ["/propiedad", "Ficha de cada propiedad"]];
   const groups = [];
   for (const [path, pageName] of pages) {
     const html = await fetch(path, { cache: "no-store" }).then((r) => r.text());

@@ -14,53 +14,59 @@
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const params = new URLSearchParams(location.search);
 
-  /* ---------------- LISTADO ---------------- */
+  /* ---------------- LISTADO (lista o mapa) ---------------- */
   if ($("#l-grid")) {
-    let all = [];
-    const fill = (sel, values) => {
-      const cur = sel.value;
-      [...new Set(values.filter(Boolean))].sort().forEach((v) => {
-        if (![...sel.options].some((o) => o.value === v)) sel.add(new Option(v, v));
-      });
-      sel.value = cur;
-    };
-    const render = () => {
-      const q = norm($("#lf-q").value), est = $("#lf-estado").value, tipo = $("#lf-tipo").value;
-      const obra = params.get("obra") === "1";
-      let list = all.filter((p) =>
-        (!q || norm([p.titulo, p.zona, p.ciudad, p.ref, p.tipo].join(" ")).includes(q)) &&
-        (!est || p.estado === est) && (!tipo || p.tipo === tipo) && (!obra || p.obraNueva));
+    let all = [], sel = { ciudad: params.get("ciudad") || "", zona: params.get("zona") || "" }, view = params.get("vista") === "mapa" ? "mapa" : "lista", pmap = null;
+    const obra = params.get("obra") === "1", est = params.get("estado") || "";
+    const filtered = () => {
+      let list = all.filter((p) => E.matchLoc(p, sel) && (!obra || p.obraNueva) && (!est || p.estado === est));
       const sort = $("#l-sort").value;
       if (sort) list = list.slice().sort((a, b) => {
         const pa = Number(a.precio) || (sort === "asc" ? Infinity : -1), pb = Number(b.precio) || (sort === "asc" ? Infinity : -1);
         return sort === "asc" ? pa - pb : pb - pa;
       });
       else list = list.slice().sort((a, b) => (b.destacada ? 1 : 0) - (a.destacada ? 1 : 0));
-      $("#l-grid").innerHTML = list.length ? list.map(E.listCard).join("")
-        : `<p class="lempty">No hay propiedades con estos filtros. <a href="/comprar">Ver todas</a> o <a href="${E.wa("Hola, busco una propiedad de inversión en Paraguay")}" target="_blank" rel="noopener">pídenos opciones por WhatsApp</a>.</p>`;
-      $("#l-count").textContent = list.length + (list.length === 1 ? " propiedad" : " propiedades");
-      const zona = $("#lf-q").value.trim();
-      $("#l-title").textContent = (obra ? "Obra nueva" : est === "Preventa" ? "Proyectos en preventa" : "Propiedades en venta") + " en " + (zona || "Asunción");
+      return list;
+    };
+    const syncUrl = () => {
+      const q = E.locQuery(sel);
+      if (obra) q.set("obra", "1"); if (est) q.set("estado", est); if (view === "mapa") q.set("vista", "mapa");
+      history.replaceState(null, "", "/comprar" + (q.toString() ? "?" + q : ""));
+    };
+    const render = async () => {
+      const list = filtered();
+      $("#l-count").textContent = list.length + (list.length === 1 ? " proyecto" : " proyectos");
+      $("#l-title").textContent = (obra ? "Obra nueva" : "Inversiones inmobiliarias") + " en " + (E.locLabel(sel) || "Paraguay");
+      document.querySelectorAll(".vswitch button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
+      $("#l-grid").hidden = view === "mapa";
+      $("#l-mapwrap").hidden = view !== "mapa";
+      $("#l-sort").hidden = view === "mapa";
+      if (view === "lista") {
+        $("#l-grid").innerHTML = list.length ? list.map(E.listCard).join("")
+          : `<p class="lempty">No hay proyectos en esta ubicación. <a href="/comprar">Ver todos</a> o <a href="${E.wa("Hola, busco una inversión inmobiliaria en Paraguay")}" target="_blank" rel="noopener">pídenos opciones por WhatsApp</a>.</p>`;
+        return;
+      }
+      try {
+        if (!pmap) pmap = await E.projectMap($("#l-map"), list);
+        const shown = pmap.update(list), sin = list.length - shown;
+        $("#l-mapnote").textContent = !list.length ? "No hay proyectos en esta ubicación."
+          : sin ? `${sin} ${sin === 1 ? "proyecto aún no tiene" : "proyectos aún no tienen"} ubicación en el mapa. Puedes verlos en la vista de lista.` : "Pasa el cursor por el logo para ver el proyecto. Haz clic para abrir su presentación.";
+      } catch (e) { $("#l-mapnote").textContent = "No se pudo cargar el mapa. Revisa tu conexión y vuelve a intentarlo."; }
     };
     document.addEventListener("ereal:content", (ev) => {
       all = E.published(ev.detail.properties);
-      fill($("#lf-estado"), all.map((p) => p.estado));
-      fill($("#lf-tipo"), all.map((p) => p.tipo));
-      $("#lzonas").innerHTML = [...new Set(all.flatMap((p) => [p.zona, p.ciudad]).filter(Boolean))].map((z) => `<option value="${E.esc(z)}">`).join("");
-      $("#lf-q").value = params.get("zona") || params.get("q") || "";
-      if (params.get("estado")) $("#lf-estado").value = params.get("estado");
+      if (!params.get("ciudad") && params.get("zona")) sel = E.resolveLoc(all, params.get("zona"));
+      if (params.get("q")) sel = E.resolveLoc(all, params.get("q"));
+      E.locPicker($("#lf-loc"), all, sel, (s) => { sel = s; });
       render();
     });
+    E.locPicker($("#lf-loc"), [], sel, null);
     $("#lfinder").addEventListener("submit", (e) => {
-      e.preventDefault(); render();
-      const p = new URLSearchParams();
-      if ($("#lf-q").value.trim()) p.set("zona", $("#lf-q").value.trim());
-      if ($("#lf-estado").value) p.set("estado", $("#lf-estado").value);
-      if (params.get("obra")) p.set("obra", "1");
-      history.replaceState(null, "", "/comprar" + (p.toString() ? "?" + p : ""));
-      $("#l-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+      e.preventDefault(); syncUrl(); render();
+      $(".listing").scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    ["#lf-estado", "#lf-tipo", "#l-sort"].forEach((s) => $(s).addEventListener("change", render));
+    document.querySelectorAll(".vswitch button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; syncUrl(); render(); }));
+    $("#l-sort").addEventListener("change", render);
   }
 
   /* ---------------- FICHA DE PROPIEDAD ---------------- */
@@ -76,7 +82,7 @@
       }
       document.title = p.titulo + " | EReal PY";
       const pr = E.priceLabel(p);
-      $("#pd-crumbs").innerHTML = `<a href="/comprar">Comprar</a><span>›</span>${p.zona ? `<a href="/comprar?zona=${encodeURIComponent(p.zona)}">${E.esc(p.zona)}</a><span>›</span>` : ""}<em>${E.esc(p.titulo)}</em>`;
+      $("#pd-crumbs").innerHTML = `<a href="/comprar">Inversiones inmobiliarias</a><span>›</span>${p.zona ? `<a href="/comprar?zona=${encodeURIComponent(p.zona)}">${E.esc(p.zona)}</a><span>›</span>` : ""}<em>${E.esc(p.titulo)}</em>`;
       $("#pd-title").textContent = p.titulo;
       $("#pd-stats").innerHTML = [["Superficie", p.superficie ? p.superficie + " m²" : ""], ["Dormitorios", p.dormitorios], ["Baños", p.banos], ["Entrega", p.entrega], ["Unidades", p.unidades]]
         .filter((s) => s[1]).map((s) => `<span><small>${s[0]}</small><b>${E.esc(s[1])}</b></span>`).join("");
@@ -104,7 +110,7 @@
       const yt = String(p.video || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
       if (yt) blocks += `<h3 class="pd__sub">Vídeo del proyecto</h3><div class="pd__video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo" allowfullscreen loading="lazy"></iframe></div>`;
       const addr = p.direccion || [p.zona, p.ciudad, "Paraguay"].filter(Boolean).join(", ");
-      if (addr) blocks += `<h3 class="pd__sub">Ubicación</h3><p class="pd__addr">${E.esc(addr)}</p><div class="pd__map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=${encodeURIComponent(addr)}&z=14&output=embed"></iframe></div>`;
+      if (addr) blocks += `<h3 class="pd__sub">Ubicación</h3><p class="pd__addr">${E.esc(addr)}</p><div class="pd__map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=${encodeURIComponent(E.hasPos(p) ? p.lat + "," + p.lng : addr)}&z=15&output=embed"></iframe></div>`;
       $("#pd-blocks").innerHTML = blocks;
 
       // Galería

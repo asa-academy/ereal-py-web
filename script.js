@@ -14,13 +14,6 @@ burger.addEventListener("click", () => {
 });
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); onScroll(); }));
 
-// Pestañas del buscador
-document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
-  document.querySelectorAll(".tabs button").forEach((x) => x.classList.remove("on"));
-  b.classList.add("on");
-  $("#f-zona").placeholder = b.textContent === "Referencia" ? "Referencia del proyecto" : "Barrio, zona de Asunción";
-}));
-
 // Slider
 const track = $("#sl-track");
 const step = () => track.querySelector(".pcard").offsetWidth + 30;
@@ -35,26 +28,20 @@ const cInteres = $("#c-interes");
 const setInteres = (v) => { const o = [...cInteres.options].find((x) => x.text === v); if (o) cInteres.value = o.text; };
 document.querySelectorAll("[data-interes]").forEach((a) => a.addEventListener("click", () => setInteres(a.dataset.interes)));
 
-// Buscador: comprar/invertir -> página de propiedades; resto -> contacto
-$("#finder").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const q = $("#f-quiero").value, z = $("#f-zona").value.trim();
-  const ref = document.querySelector(".tabs .on")?.textContent === "Referencia";
-  if (q === "Comprar" || q === "Invertir en preventa") {
-    const p = new URLSearchParams();
-    if (z) p.set(ref ? "q" : "zona", z);
-    if (q === "Invertir en preventa") p.set("estado", "Preventa");
-    location.href = "/comprar" + (p.toString() ? "?" + p : "");
-    return;
-  }
-  setInteres(q);
-  if (z) $("#cform textarea").value = "Zona / referencia: " + z;
-  $("#contacto").scrollIntoView({ behavior: "smooth" });
-});
+// Buscador: una sola opción, la ubicación (ciudad en negrita y sus zonas)
+let locSel = window.EREAL.locPicker($("#f-loc"), [], {}, null);
+const goList = (mapa) => {
+  const q = window.EREAL.locQuery(locSel.get());
+  if (mapa) q.set("vista", "mapa");
+  location.href = "/comprar" + (q.toString() ? "?" + q : "");
+};
+$("#finder").addEventListener("submit", (e) => { e.preventDefault(); goList(false); });
+$("#f-map").addEventListener("click", () => goList(true));
 
 // Propiedades reales desde la intranet (carrusel destacadas + obra nueva)
 document.addEventListener("ereal:content", (ev) => {
   const E = window.EREAL, c = ev.detail, pub = E.published(c.properties);
+  locSel = E.locPicker($("#f-loc"), pub, {}, null);
   const dest = pub.filter((p) => p.destacada);
   const list = (dest.length ? dest : pub).slice(0, 8);
   if (list.length) track.innerHTML = list.map(E.slideCard).join("");
@@ -63,7 +50,7 @@ document.addEventListener("ereal:content", (ev) => {
   if (grid) { if (obra.length) grid.innerHTML = obra.map(E.newCard).join(""); else grid.closest("section").style.display = "none"; }
   document.querySelectorAll("[data-zona-link]").forEach((a) => {
     const n = a.querySelector("[data-k]") && a.querySelector('[data-k$=".name"]');
-    if (n) a.href = "/comprar?zona=" + encodeURIComponent(n.textContent.trim());
+    if (n) { const q = E.locQuery(E.resolveLoc(pub, n.textContent.trim())); a.href = "/comprar" + (q.toString() ? "?" + q : ""); }
   });
   // frases del vídeo de portada
   const s = c.site || {};
@@ -90,11 +77,9 @@ $("#cform").addEventListener("submit", (e) => {
   // Cada escena puede tener varias partes; entre partes hay un fundido lento.
   const scenes = window.EREAL_REEL = [
     { word: "Celebra cada logro", parts: [{ src: PX + "5617275/5617275-hd_1280_720_25fps.mp4", start: 0, dur: 6.5 }] },
-    { word: "Propiedades que inspiran", parts: [{ src: PX + "39576513/16868103_1280_720_30fps.mp4", start: 0, dur: 6.8 }] },
+    { word: "Propiedades que inspiran", parts: [{ src: PX + "40808151/17436666_1280_720_30fps.mp4", start: 0, dur: 6.8 }] },
     { word: "Descubre tu próximo hogar", parts: [{ src: PX + "7647259/7647259-hd_1280_720_24fps.mp4", start: 0, dur: 6.5 }] },
-    { word: "Asunción, de día y de noche", parts: [
-        { src: "asuncion-dia.mp4", start: 0.3, dur: 5 },
-        { src: "asuncion-noche.mp4", start: 0.5, dur: 5.5 } ] },
+    { word: "Asunción, ciudad de oportunidades", parts: [{ src: PX + "36808131/15596990_1280_720_30fps.mp4", start: 0.5, dur: 7 }] },
     { word: "Tu familia, tu nuevo hogar", parts: [{ src: "familia.mp4", start: 0, dur: 7 }] }
   ];
   const vids = [...document.querySelectorAll(".reel__v")];
@@ -136,7 +121,7 @@ $("#cform").addEventListener("submit", (e) => {
     const part = scenes[si].parts[pi];
     const on = vids[cur], off = vids[1 - cur];
     // fundido lento entre partes de una misma escena (día -> noche -> día)
-    vids.forEach((v) => v.style.transitionDuration = sceneChange ? "" : "2.2s, 8s");
+    vids.forEach((v) => v.style.transitionDuration = sceneChange ? "" : "2.2s");
     setSrc(off, part); seekPlay(off, part.start);
     off.classList.add("is-on"); on.classList.remove("is-on");
     setTimeout(() => on.pause(), 2300);

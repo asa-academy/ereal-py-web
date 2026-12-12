@@ -326,7 +326,7 @@ function renderMap(p) {
   if (!window.L) { pos.textContent = "Cargando mapa…"; setTimeout(() => current === p.id && renderMap(p), 600); return; }
   const L = window.L, has = isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng));
   amap = L.map(el).setView(has ? [p.lat, p.lng] : [-25.2867, -57.6], has ? 16 : 12);
-  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { maxZoom: 19, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }).addTo(amap);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap © CARTO" }).addTo(amap);
   const icon = L.divIcon({ className: "", html: '<span class="mk"><img src="/mark.png" alt=""></span>', iconSize: [40, 47], iconAnchor: [20, 47] });
   let mk = null;
   const paint = () => {

@@ -169,9 +169,9 @@
   async function projectMap(el, list) {
     const L = await loadLeaflet();
     const map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([-25.2867, -57.6], 12);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19, subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
     }).addTo(map);
     el.addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
     const touch = matchMedia("(hover: none)").matches;

@@ -26,7 +26,10 @@
       const vals = sel.map((p) => E.metricValue(p, m));
       if (vals.every((x) => fmt(m, x.v) === null)) return "";
       let best = -1;
-      if (m.better) {
+      if (m.better === "rank") {
+        const sc = vals.map((x) => m.rank[x.v] ?? null), ok = sc.filter((n) => n !== null), top = Math.max(...ok);
+        if (ok.length >= 2 && sc.filter((n) => n === top).length === 1) best = sc.indexOf(top);
+      } else if (m.better) {
         const nums = vals.map((x) => Number(x.v)).map((n, i) => (vals[i].v === "" || vals[i].v == null || isNaN(n)) ? null : n);
         const ok = nums.filter((n) => n !== null);
         if (ok.length >= 2 && new Set(ok).size > 1) { const target = m.better === "low" ? Math.min(...ok) : Math.max(...ok); best = nums.indexOf(target); }

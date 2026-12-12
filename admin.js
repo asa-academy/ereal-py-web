@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", desarrolladora: "",
+    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -163,6 +163,7 @@ const CMP = [
   ["expensas", "Expensas estimadas (€/mes)", "number", "", "Ej.: 60"],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
   ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
+  ["fideicomiso", "Fideicomiso", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
   ["desarrolladora", "Desarrolladora", "text", "", "Nombre de la constructora"],
   ["tipologias", "Tipologías", "text", "s2", "Ej.: Monoambientes, 1 y 2 dormitorios"],
   ["caracteristicas", "Amenities (uno por línea)", "textarea", "s2", "Piscina\nGimnasio\nCowork"],

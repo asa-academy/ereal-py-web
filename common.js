@@ -222,6 +222,7 @@
     { k: "unidades", label: "Unidades totales", type: "text" },
     { k: "disponibles", label: "Unidades disponibles", type: "num" },
     { k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
+    { k: "fideicomiso", label: "Fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },
     { k: "desarrolladora", label: "Desarrolladora", type: "text" },
     { k: "caracteristicas", label: "Amenities", type: "list" },
   ];

@@ -137,7 +137,7 @@ const CARD = [
   ["titulo", "Título del proyecto", "text", "s4", "Ej.: Skyline · departamentos frente al río Paraná"],
   ["estado", "Estado", "select:Preventa,En venta,Nuevo,Reservado,Vendido", ""],
   ["tipo", "Tipo", "select:Departamento,Monoambiente,Dúplex,Casa,Terreno,Oficina,Local comercial,Edificio", ""],
-  ["precio", "Precio desde, en euros (solo números)", "number", "", "Vacío = «Consultar precio»"],
+  ["precio", "Precio desde, en dólares US$ (solo números)", "number", "", "Vacío = «Consultar precio»"],
   ["precioPrefijo", "Delante del precio", "select:desde,,a partir de", ""],
   ["entrega", "Entrega", "text", "", "Ej.: Q4 2027"],
   ["unidades", "Unidades totales", "text", "", "Ej.: 48"],
@@ -152,15 +152,15 @@ const LOC = [
 ];
 // Datos que usa la página Comparar (los vacíos salen como «Sin dato»)
 const CMP = [
-  ["precioM2", "Precio por m² (€)", "number", "", "Vacío = se calcula con precio ÷ m²"],
+  ["precioM2", "Precio por m² (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
   ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
   ["entrada", "Entrada para reservar (% del precio)", "number", "", "Ej.: 20"],
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
   ["contraEntrega", "Pago a la entrega (% del precio)", "number", "", "Ej.: 30"],
-  ["alquiler", "Alquiler estimado (€/mes)", "number", "", "Ej.: 450"],
+  ["alquiler", "Alquiler estimado (US$/mes)", "number", "", "Ej.: 450"],
   ["rentabilidad", "Rentabilidad bruta estimada (% anual)", "number", "", "Ej.: 8,5"],
   ["revalorizacion", "Revalorización estimada a la entrega (%)", "number", "", "Ej.: 15"],
-  ["expensas", "Expensas estimadas (€/mes)", "number", "", "Ej.: 60"],
+  ["expensas", "Expensas estimadas (US$ por m² al mes)", "number", "", "Ej.: 1,5"],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
   ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
   ["fideicomiso", "Fideicomiso", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],

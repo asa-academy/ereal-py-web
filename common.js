@@ -7,8 +7,9 @@
   const rich = (t) => String(t ?? "").trim().split(/\n\s*\n/).map((p) =>
     "<p>" + esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") + "</p>").join("");
 
-  const money = (n) => (n === null || n === undefined || n === "" || isNaN(Number(n))) ? "" :
-    Number(n).toLocaleString("es-ES", { maximumFractionDigits: 0 }) + " €";
+  // Importes en dólares estadounidenses: «US$ 90.000»
+  const money = (n, dec = 0) => (n === null || n === undefined || n === "" || isNaN(Number(n))) ? "" :
+    "US$ " + Number(n).toLocaleString("es-ES", { maximumFractionDigits: dec, minimumFractionDigits: 0, useGrouping: "always" });
 
   const priceLabel = (p) => {
     const m = money(p.precio);
@@ -206,8 +207,8 @@
 
   /* ---------- Métricas del comparador (se rellenan en la intranet) ---------- */
   const METRICS = [
-    { k: "precio", label: "Precio desde", unit: "€", type: "money", better: "low" },
-    { k: "precioM2", label: "Precio por m²", unit: "€/m²", type: "money", better: "low", calc: true },
+    { k: "precio", label: "Precio desde", unit: "US$", type: "money", better: "low" },
+    { k: "precioM2", label: "Precio por m²", unit: "US$/m²", type: "money", better: "low", calc: true },
     { k: "superficie", label: "Superficie", unit: "m²", type: "text" },
     { k: "tipologias", label: "Tipologías", type: "text" },
     { k: "entrega", label: "Entrega estimada", type: "text" },
@@ -215,10 +216,10 @@
     { k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
     { k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
     { k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },
-    { k: "alquiler", label: "Alquiler estimado", unit: "€/mes", type: "money", better: "high" },
+    { k: "alquiler", label: "Alquiler estimado", unit: "US$/mes", type: "money", better: "high" },
     { k: "rentabilidad", label: "Rentabilidad bruta estimada", unit: "% anual", type: "pct", better: "high" },
     { k: "revalorizacion", label: "Revalorización estimada a la entrega", unit: "%", type: "pct", better: "high" },
-    { k: "expensas", label: "Expensas estimadas", unit: "€/mes", type: "money", better: "low" },
+    { k: "expensas", label: "Expensas estimadas", unit: "US$/m² al mes", type: "money", dec: 2, better: "low" },
     { k: "unidades", label: "Unidades totales", type: "text" },
     { k: "disponibles", label: "Unidades disponibles", type: "num" },
     { k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
@@ -227,7 +228,7 @@
     { k: "caracteristicas", label: "Amenities", type: "list" },
   ];
   const firstNum = (s) => { const m = String(s ?? "").replace(/\./g, "").replace(",", ".").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
-  // €/m² calculado si no se ha escrito: precio desde ÷ superficie mínima
+  // US$/m² calculado si no se ha escrito: precio desde ÷ superficie mínima
   const metricValue = (p, m) => {
     let v = p[m.k], calc = false;
     if (m.k === "precioM2" && (v === "" || v == null) && Number(p.precio) > 0 && firstNum(p.superficie) > 0) { v = Math.round(Number(p.precio) / firstNum(p.superficie)); calc = true; }

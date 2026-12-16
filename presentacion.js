@@ -41,7 +41,10 @@
 #ereal-fab a:hover{transform:translateY(-2px)}
 #ereal-fab .er-back{background:#fff;color:#0B1F3A;padding:12px 14px}
 #ereal-fab .er-br{background:#0B1F3A;color:#fff}
-#ereal-fab .er-sv{background:#FF4D3D;color:#fff;font-size:16px;padding:14px 20px;animation:erPulse 2.2s ease-in-out infinite}
+#ereal-fab .er-sv{position:relative;background:#FF4D3D;color:#fff;font-size:17px;padding:16px 24px;animation:erPulse 2.2s ease-in-out infinite}
+#ereal-fab .er-tipb{position:absolute;left:0;bottom:calc(100% + 12px);white-space:nowrap;background:#0B1F3A;color:#fff;font-size:13px;font-weight:600;padding:9px 13px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none}
+#ereal-fab .er-tipb::after{content:"";position:absolute;top:100%;left:26px;border:7px solid transparent;border-top-color:#0B1F3A}
+#ereal-fab .er-tipb.on{opacity:1;transform:none}
 #ereal-fab .er-sv svg{width:22px;height:22px}
 #ereal-fab .er-sv b{font-size:12px;font-weight:700;background:rgba(255,255,255,.25);padding:4px 8px;border-radius:999px}
 @keyframes erPulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 0 rgba(255,77,61,.55)}50%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 12px rgba(255,77,61,0)}}
@@ -63,16 +66,16 @@
 #ereal-sv .ersv__i small{color:#6B7A90;font-size:12px}
 #ereal-sv .ersv__src{margin:14px 0 0;font-size:12px;color:#6B7A90}
 #ereal-fab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-@media (max-width:600px){#ereal-fab{left:10px;bottom:10px}#ereal-fab a{font-size:13px;padding:11px 13px}#ereal-fab .er-t{display:none}}
+@media (max-width:600px){#ereal-fab{left:10px;bottom:10px}#ereal-fab a{font-size:13px;padding:11px 13px}#ereal-fab .er-t{display:none}#ereal-fab .er-sv{font-size:15px;padding:13px 16px}#ereal-fab .er-tipb{font-size:12px}}
 </style>
 <div id="ereal-fab">
   <a class="er-back" href="/comprar" title="Volver a EReal PY"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="er-t">EReal PY</span></a>
-  ${sv.length ? `<a class="er-sv" href="#ereal-sv" id="ereal-sv-btn"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Qué hay cerca</span><b>${sv.length}</b></a>` : ""}
+  ${sv.length ? `<a class="er-sv" href="#ereal-sv" id="ereal-sv-btn"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Qué hay cerca</span><b>${sv.length}</b><i class="er-tipb" id="ereal-tipb">📍 Mira qué hay a menos de 1 km del proyecto</i></a>` : ""}
   ${p.brochure ? `<a class="er-br" href="${esc(p.brochure)}" download="${esc(name)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Descargar brochure</a>` : ""}
 </div>
 ${svHTML}
 <script>
-(function(){var m=document.getElementById("ereal-sv"),b=document.getElementById("ereal-sv-btn");if(!m||!b)return;
+(function(){var m=document.getElementById("ereal-sv"),b=document.getElementById("ereal-sv-btn");if(!m||!b)return;var tb=document.getElementById("ereal-tipb");if(tb){setTimeout(function(){tb.classList.add("on");},2500);setTimeout(function(){tb.classList.remove("on");},11000);}
 b.addEventListener("click",function(e){e.preventDefault();m.hidden=false;});
 m.querySelector(".ersv__bg").onclick=m.querySelector(".ersv__x").onclick=function(){m.hidden=true;};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")m.hidden=true;});

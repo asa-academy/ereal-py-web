@@ -291,7 +291,12 @@
     { g: "Ganancia estimada (unidad al precio desde)", k: "rentaTotal", label: "Renta neta al año", type: "money", better: "high", fn: A("rentaTotal") },
     { g: "Forma de pago", k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
     { g: "Forma de pago", k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
-    { g: "Forma de pago", k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },
+    { g: "Forma de pago", k: "contraEntrega", label: "Pago a la entrega", type: "text", fn: (p) => {
+      const n = Number(String(p.contraEntrega ?? "").replace(",", "."));
+      if (String(p.contraEntrega ?? "").trim() !== "" && n > 0) return { v: String(n).replace(".", ",") + " % del precio", calc: false };
+      if (p.cuotas || p.entrada) return { v: "Sin pago final: queda pagado con la última cuota", calc: false };
+      return { v: "", calc: false };
+    } },
     { g: "Obra y entrega", k: "entrega", label: "Entrega estimada", type: "text" },
     { g: "Obra y entrega", k: "meses", label: "Meses hasta la entrega", unit: "meses", type: "num", better: "low", fn: A("meses") },
     { g: "Obra y entrega", k: "avance", label: "Estado de la obra", type: "text", fn: (p) => {
@@ -310,6 +315,7 @@
     { g: "Producto", k: "superficie", label: "Superficie", unit: "m²", type: "text" },
     { g: "Producto", k: "tipologias", label: "Tipologías", type: "text" },
     { g: "Producto", k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
+    { g: "Producto", k: "seguridad24", label: "Seguridad 24/7 presencial", type: "text", better: "rank", rank: { "Sí": 1, "No": 0 } },
     { g: "Producto", k: "caracteristicas", label: "Amenities", type: "list" },
   ];
   const metricValue = (p, m) => {

@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", segmento: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", fideicomiso: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", obrasEnConstruccion: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
+    lat: "", lng: "", segmento: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", seguridad24: "", fideicomiso: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", obrasEnConstruccion: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -163,7 +163,7 @@ const CMP = [
   ["expensas", "Expensas estimadas (US$ por m² al mes)", "text", "", "Ej.: 1,4 a 1,8"],
   ["entrada", "Entrada para reservar (% del precio)", "number", "", "Ej.: 20"],
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
-  ["contraEntrega", "Pago a la entrega (% del precio)", "number", "", "Ej.: 30"],
+  ["contraEntrega", "Pago a la entrega (% del precio) · vacío = sin pago final", "number", "", "Vacío = se termina de pagar con la última cuota"],
   ["estadoObra", "Estado de la obra", "select:,En obra,Sin empezar", ""],
   ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
   ["inicioObra", "Mes de inicio de obra", "month", "", ""],
@@ -173,6 +173,7 @@ const CMP = [
   ["obrasEntregadas", "Proyectos ya entregados por la desarrolladora", "number", "", "Ej.: 4"],
   ["obrasEnConstruccion", "Proyectos de la desarrolladora en construcción (incluye pre pozo y por empezar)", "number", "", "Ej.: 2"],
   ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
+  ["seguridad24", "Seguridad 24/7 presencial", "select:,Sí,No,Consultar", ""],
   ["fuenteDatos", "Fuente de los datos de mercado", "text", "s2", "Ej.: InfoCasas y Capadei, dic. 2026"],
   ["tipologias", "Tipologías", "text", "s2", "Ej.: Monoambientes, 1 y 2 dormitorios"],
   ["caracteristicas", "Amenities (uno por línea)", "textarea", "s2", "Piscina\nGimnasio\nCowork"],
@@ -197,8 +198,8 @@ function fieldHTML(p, [k, label, type, span, ph]) {
     if (type === "textarea-big") help = ph;
   } else {
     const list = k === "ciudad" ? ' list="dl-ciudades"' : k === "zona" ? ' list="dl-zonas"' : "";
-    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${["precio", "precioM2", "precioZonaM2", "mesesEntrega", "rentabilidad", "revalorizacion"].includes(k) ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="any"' : ""}${list} autocomplete="off">`;
-    if (["precio", "precioM2", "precioZonaM2", "mesesEntrega", "rentabilidad", "revalorizacion"].includes(k)) help = ph;
+    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${["precio", "precioM2", "precioZonaM2", "mesesEntrega", "rentabilidad", "revalorizacion", "contraEntrega"].includes(k) ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="any"' : ""}${list} autocomplete="off">`;
+    if (["precio", "precioM2", "precioZonaM2", "mesesEntrega", "rentabilidad", "revalorizacion", "contraEntrega"].includes(k)) help = ph;
   }
   return `<label class="f ${span}">${esc(label)}${input}${help ? `<small>${esc(help)}</small>` : ""}</label>`;
 }

@@ -28,9 +28,21 @@
           ${kpi("Valor estimado a la entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? "en " + a.meses + " meses" : "")}
           ${kpi("Plusvalía estimada", a.plusvalia != null ? "+" + pct(a.plusvalia, 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " al año" : "")}
           ${kpi("Renta neta en alquiler", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "bruta " + pct(a.bruta) : "larga duración")}
-        </div></article>`;
+        </div>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Qué hay cerca<span>${E.servItems(p).length} lugares a 1 km</span></button>` : ""}</article>`;
     }).join("")}</div>`;
   }
+  function svModal(id) {
+    const p = all.find((x) => x.id === id); if (!p) return;
+    let m = document.getElementById("svm");
+    if (!m) { m = document.createElement("div"); m.id = "svm"; m.className = "svm"; document.body.appendChild(m); }
+    m.innerHTML = `<div class="svm__bg"></div><div class="svm__box" role="dialog" aria-label="Qué hay cerca"><button type="button" class="svm__x" aria-label="Cerrar">×</button><h3>Qué hay cerca</h3><p class="svm__sub">${E.esc(p.titulo)} · lugares a menos de 1 km</p>${E.servicesHTML(p, "svm-l")}</div>`;
+    m.hidden = false; document.body.style.overflow = "hidden";
+    E.servicesBind(document.getElementById("svm-l"));
+    const close = () => { m.hidden = true; document.body.style.overflow = ""; };
+    m.querySelector(".svm__bg").onclick = m.querySelector(".svm__x").onclick = close;
+    document.addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", esc); } });
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-sv]"); if (b) { e.preventDefault(); svModal(b.dataset.sv); } });
 
   /* ---------- Gráfico de radar: perfil de cada proyecto ---------- */
   function radar(sel) {
@@ -80,7 +92,7 @@
 
   /* ---------- Tabla agrupada ---------- */
   function table(sel) {
-    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><img src="${E.esc(E.cover(p, 800))}" alt=""><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Ver presentación</a></td>`).join("");
+    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><img src="${E.esc(E.cover(p, 800))}" alt=""><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Ver presentación</a>${E.servItems(p).length ? `<button type="button" class="svBtn svBtn--s" data-sv="${E.esc(p.id)}">📍 Qué hay cerca (${E.servItems(p).length})</button>` : ""}</td>`).join("");
     let lastG = "", rows = "";
     E.METRICS.forEach((m) => {
       const vals = sel.map((p) => E.metricValue(p, m));

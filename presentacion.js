@@ -40,8 +40,11 @@
 #ereal-fab a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:700;line-height:1;padding:12px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
 #ereal-fab a:hover{transform:translateY(-2px)}
 #ereal-fab .er-back{background:#fff;color:#0B1F3A;padding:12px 14px}
-#ereal-fab .er-br{background:#FF4D3D;color:#fff}
-#ereal-fab .er-sv{background:#0B1F3A;color:#fff}
+#ereal-fab .er-br{background:#0B1F3A;color:#fff}
+#ereal-fab .er-sv{background:#FF4D3D;color:#fff;font-size:16px;padding:14px 20px;animation:erPulse 2.2s ease-in-out infinite}
+#ereal-fab .er-sv svg{width:22px;height:22px}
+#ereal-fab .er-sv b{font-size:12px;font-weight:700;background:rgba(255,255,255,.25);padding:4px 8px;border-radius:999px}
+@keyframes erPulse{0%,100%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 0 rgba(255,77,61,.55)}50%{box-shadow:0 8px 24px rgba(0,0,0,.25),0 0 0 12px rgba(255,77,61,0)}}
 #ereal-sv{position:fixed;inset:0;z-index:2147483001;font-family:Inter,Helvetica,Arial,sans-serif}
 #ereal-sv[hidden]{display:none}
 #ereal-sv .ersv__bg{position:absolute;inset:0;background:rgba(11,31,58,.55)}
@@ -64,7 +67,7 @@
 </style>
 <div id="ereal-fab">
   <a class="er-back" href="/comprar" title="Volver a EReal PY"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="er-t">EReal PY</span></a>
-  ${sv.length ? `<a class="er-sv" href="#ereal-sv" id="ereal-sv-btn"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="er-t">Qué hay cerca</span></a>` : ""}
+  ${sv.length ? `<a class="er-sv" href="#ereal-sv" id="ereal-sv-btn"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Qué hay cerca</span><b>${sv.length}</b></a>` : ""}
   ${p.brochure ? `<a class="er-br" href="${esc(p.brochure)}" download="${esc(name)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>Descargar brochure</a>` : ""}
 </div>
 ${svHTML}

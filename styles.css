@@ -588,3 +588,20 @@ h1,h2,h3{letter-spacing:-.01em}
 .sv__ic--0{background:#FFF6E0}.sv__ic--1{background:#E6F6EE}.sv__ic--2{background:#FCE9F3}.sv__ic--3{background:#FFEDE6}.sv__ic--4{background:#EAF0FF}.sv__ic--5{background:#E8F7EA}.sv__ic--6{background:#F1EAFE}.sv__ic--7{background:#FDE8EC}.sv__ic--8{background:#E6EFFD}
 .sv__src{margin:12px 0 0;font-size:12px;color:#6B7A90}
 .sv__src a{color:inherit}
+
+/* ===== v19: botón «Qué hay cerca» ===== */
+.svBtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;padding:14px 18px;border:0;border-radius:14px;background:var(--coral);color:#fff;font:700 16px "Plus Jakarta Sans",Inter,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(255,77,61,.35);position:relative;animation:svPulse 2.4s ease-in-out infinite;transition:transform .2s,background .2s}
+.svBtn:hover{background:var(--coral2);transform:translateY(-2px)}
+.svBtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2}
+.svBtn span{font:600 12px Inter,sans-serif;background:rgba(255,255,255,.22);padding:4px 9px;border-radius:999px}
+.svBtn--s{margin-top:10px;padding:10px 12px;font-size:14px;animation:none;box-shadow:0 6px 16px rgba(255,77,61,.3)}
+@keyframes svPulse{0%,100%{box-shadow:0 10px 24px rgba(255,77,61,.35),0 0 0 0 rgba(255,77,61,.45)}50%{box-shadow:0 10px 24px rgba(255,77,61,.35),0 0 0 10px rgba(255,77,61,0)}}
+@media (prefers-reduced-motion:reduce){.svBtn{animation:none}}
+.svm{position:fixed;inset:0;z-index:2000}
+.svm[hidden]{display:none}
+.svm__bg{position:absolute;inset:0;background:rgba(11,31,58,.55)}
+.svm__box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(900px,94vw);max-height:86vh;overflow:auto;background:#fff;border-radius:18px;padding:26px 26px 18px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.svm__box h3{margin:0;font:700 24px "Plus Jakarta Sans",Inter,sans-serif;color:var(--navy)}
+.svm__sub{margin:4px 0 16px;color:#5B6B82;font-size:14px}
+.svm__x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--navy)}
+@media print{.svBtn,.svm{display:none!important}}

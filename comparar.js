@@ -109,7 +109,7 @@
     return `<details class="cmpMeth" open><summary>Cómo calculamos estas cifras</summary>
       <ul>
         <li><b>Valor a la entrega:</b> precio de compra llevado al m² de pisos terminados en la zona y actualizado con la subida anual estimada hasta la fecha de entrega.</li>
-        <li><b>Plusvalía neta:</b> descuenta un ${A.gastosVenta * 100} % de gastos de reventa (comisión, escritura e impuestos).</li>
+        <li><b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).</li>
         <li><b>Rentabilidad neta del alquiler:</b> descuenta ${A.vacancia} mes sin inquilino al año, ${A.admin * 100} % de administración, un ${(A.impMant * 100).toLocaleString("es-ES")} % del valor para impuesto inmobiliario y mantenimiento, y suma un ${A.gastosCompra * 100} % de gastos de compra a la inversión.</li>
         <li><b>Rentabilidad total:</b> renta neta más la subida anual estimada de la zona.</li>
       </ul>

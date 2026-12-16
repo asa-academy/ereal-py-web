@@ -371,7 +371,7 @@ async function fetchServices(p, manual) {
   const R = 6371000, rad = Math.PI / 180;
   const dist = (a, b) => { const dp = (a - lat) * rad, dl = (b - lng) * rad; const h = Math.sin(dp / 2) ** 2 + Math.cos(lat * rad) * Math.cos(a * rad) * Math.sin(dl / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
   let j = null;
-  try { const r = await fetch(`/api/servicios?lat=${lat}&lng=${lng}`); if (r.ok) j = await r.json(); } catch (e) {}
+  try { const r = await fetch(`/api/servicios?lat=${lat}&lng=${lng}&v=2`); if (r.ok) j = await r.json(); } catch (e) {}
   if (!j) { if (st && current === p.id) st.textContent = "· no se pudo consultar OpenStreetMap, prueba otra vez"; if (manual) toast("OpenStreetMap no respondió. Prueba en un minuto.", "bad"); return; }
   const seen = new Map();
   (j.elements || []).forEach((e) => {

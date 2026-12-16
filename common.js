@@ -220,10 +220,19 @@
     const now = new Date(), d = (Number(y[1]) - now.getFullYear()) * 12 + (mo - (now.getMonth() + 1));
     return Math.max(0, d);
   }
+  // Meses escritos en la intranet menos los meses pasados desde ese día (nunca por debajo de 0)
+  function mesesRestantes(p) {
+    const m = num(p.mesesEntrega);
+    if (m == null) return monthsTo(p.entrega);
+    const d = new Date(p.mesesEntregaDesde || ""); if (isNaN(d)) return m;
+    const now = new Date(); let pas = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+    if (now.getDate() < d.getDate()) pas--;
+    return Math.max(0, m - Math.max(0, pas));
+  }
   function analysis(p) {
     const P = num(p.precio), m2 = firstNum(p.superficie);
     const pm2 = num(p.precioM2) ?? (P && m2 > 0 ? Math.round(P / m2) : null);
-    const zona = num(p.precioZonaM2), r = (num(p.revalAnual) ?? 0) / 100, meses = num(p.mesesEntrega) ?? monthsTo(p.entrega);
+    const zona = num(p.precioZonaM2), r = (num(p.revalAnual) ?? 0) / 100, meses = mesesRestantes(p);
     const a = { pm2, pm2Calc: num(p.precioM2) == null && pm2 != null, meses };
     if (pm2 && zona) a.descuento = (1 - pm2 / zona) * 100;
     if (P && pm2 && zona) {

@@ -155,7 +155,7 @@ const CMP = [
   ["precioM2", "Precio por m² del proyecto (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
   ["precioZonaM2", "m² de pisos terminados en la zona (US$)", "number", "", "Ej.: 1800 · clave para plusvalía"],
   ["revalAnual", "Subida anual estimada de la zona (%)", "number", "", "Ej.: 3"],
-  ["mesesEntrega", "Meses hasta la entrega", "number", "", "Vacío = se calcula con «Entrega»"],
+  ["mesesEntrega", "Meses hasta la entrega (bajan solos cada mes)", "number", "", "Vacío = se calcula con «Entrega»"],
   ["alquiler", "Alquiler larga duración estimado (US$/mes)", "number", "", "Ej.: 450"],
   ["rentabilidad", "Rentabilidad bruta (% anual)", "number", "", "Vacío = se calcula con el alquiler"],
   ["revalorizacion", "Plusvalía a la entrega (%) · opcional", "number", "", "Vacío = se calcula sola"],
@@ -297,6 +297,7 @@ function open(id) {
     else if (el.type === "number") v = v === "" ? "" : Number(v);
     if (k === "caracteristicas") v = v.split("\n").map((s) => s.trim()).filter(Boolean);
     p[k] = v; setDirty();
+    if (k === "mesesEntrega") p.mesesEntregaDesde = v === "" ? "" : new Date().toISOString().slice(0, 10); // la web descuenta un mes por cada mes que pase
     if (k === "ciudad") fillDatalists(p);
     if (k === "titulo") {
       if (v && p.id.startsWith("nueva-propiedad")) { p.id = uniqueId(v); current = p.id; }

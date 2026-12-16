@@ -1,17 +1,120 @@
-// ===== Comparador de proyectos =====
+// ===== Comparador de proyectos (versión con análisis, gráficos e informe) =====
 (() => {
   const E = window.EREAL, $ = (s) => document.querySelector(s);
   const params = new URLSearchParams(location.search);
+  const COLORS = ["#FF4D3D", "#0B1F3A", "#3D8BD9"];
   let all = [], picks = [];
 
+  const pct = (v, d = 1) => Number(v).toLocaleString("es-ES", { maximumFractionDigits: d }) + " %";
   const fmt = (m, v) => {
     if (v === "" || v === null || v === undefined || (Array.isArray(v) && !v.length)) return null;
     if (m.type === "money") return isNaN(Number(v)) ? E.esc(v) : E.money(v, m.dec || 0) + (m.unit === "US$/m²" ? "/m²" : m.unit === "US$/mes" ? "/mes" : m.unit === "US$/m² al mes" ? "/m² al mes" : "");
-    if (m.type === "pct") return isNaN(Number(v)) ? E.esc(v) : Number(v).toLocaleString("es-ES", { maximumFractionDigits: 1 }) + " %";
+    if (m.type === "pct") return isNaN(Number(v)) ? E.esc(v) : pct(v);
     if (m.type === "list") return `<span class="cmp__chips">${(Array.isArray(v) ? v : String(v).split(/\n|,/)).map((s) => s.trim()).filter(Boolean).map((s) => `<span>${E.esc(s)}</span>`).join("")}</span>`;
     if (m.k === "superficie" && !/m²|m2/.test(v)) return E.esc(v) + " m²";
     return E.esc(v);
   };
+  const short = (t) => { t = String(t || "Proyecto").split(/[:·–-]/)[0].trim(); return t.length > 22 ? t.slice(0, 21) + "…" : t; };
+
+  /* ---------- Resumen: lo importante en 10 segundos ---------- */
+  function summary(sel) {
+    return `<div class="cmpSum">${sel.map((p, i) => {
+      const a = E.analysis(p), pr = E.priceLabel(p);
+      const kpi = (lab, val, sub) => `<div class="cmpSum__k"><span>${lab}</span><b>${val ?? '<i class="na">Sin dato</i>'}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+      return `<article class="cmpSum__c" style="--c:${COLORS[i]}">
+        <header><i></i><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small></header>
+        <div class="cmpSum__g">
+          ${kpi("Inviertes desde", pr.val ? (pr.pre ? pr.pre + " " : "") + pr.val : null, a.pm2 ? E.money(a.pm2) + "/m²" : "")}
+          ${kpi("Valor estimado a la entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? "en " + a.meses + " meses" : "")}
+          ${kpi("Plusvalía estimada", a.plusvalia != null ? "+" + pct(a.plusvalia, 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " al año" : "")}
+          ${kpi("Renta neta en alquiler", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "bruta " + pct(a.bruta) : "larga duración")}
+        </div></article>`;
+    }).join("")}</div>`;
+  }
+
+  /* ---------- Gráfico de radar: perfil de cada proyecto ---------- */
+  function radar(sel) {
+    const W = 460, H = 400, cx = W / 2, cy = 200, R = 140, n = E.RADAR.length;
+    const pt = (i, v) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(ang) * R * v / 100, cy + Math.sin(ang) * R * v / 100]; };
+    let g = "";
+    [25, 50, 75, 100].forEach((lv) => { g += `<polygon points="${E.RADAR.map((_, i) => pt(i, lv).join(",")).join(" ")}" fill="none" stroke="#D5DDE8" stroke-width="1"/>`; });
+    E.RADAR.forEach(([, lab], i) => {
+      const [x, y] = pt(i, 100), [lx, ly] = pt(i, 122);
+      g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D5DDE8"/>`;
+      g += `<text x="${lx}" y="${ly + 4}" text-anchor="${Math.abs(lx - cx) < 5 ? "middle" : lx > cx ? "start" : "end"}" class="rd__l">${lab}</text>`;
+    });
+    sel.forEach((p, k) => {
+      const sc = E.scores(p);
+      const pts = E.RADAR.map(([key], i) => pt(i, sc[key] ?? 0).join(",")).join(" ");
+      g += `<polygon points="${pts}" fill="${COLORS[k]}" fill-opacity=".16" stroke="${COLORS[k]}" stroke-width="2.5" stroke-linejoin="round"/>`;
+      E.RADAR.forEach(([key], i) => { if (sc[key] != null) { const [x, y] = pt(i, sc[key]); g += `<circle cx="${x}" cy="${y}" r="4" fill="${COLORS[k]}"/>`; } });
+    });
+    const missing = sel.map((p) => { const sc = E.scores(p); const m = E.RADAR.filter(([k]) => sc[k] == null).map(([, l]) => l.toLowerCase()); return m.length ? `${short(p.titulo)}: ${m.join(", ")}` : ""; }).filter(Boolean);
+    return `<div class="cmpViz__card"><h3>Perfil de cada proyecto</h3><p class="cmpViz__sub">Cuanto más grande la figura, mejor. Puntuación de 0 a 100 en cada eje.</p>
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de radar comparando ${sel.map((p) => p.titulo).join(", ")}">${g}</svg>
+      ${legend(sel)}${missing.length ? `<p class="cmpViz__miss">Sin dato (cuenta como 0): ${E.esc(missing.join(" · "))}</p>` : ""}</div>`;
+  }
+
+  /* ---------- Gráfico de barras: qué genera cada 10.000 US$ ---------- */
+  function bars(sel) {
+    const groups = [["plus10k", "Plusvalía hasta la entrega"], ["renta10k", "Renta neta al año (alquiler)"]];
+    const vals = sel.map((p) => E.analysis(p));
+    const max = Math.max(1, ...vals.flatMap((a) => groups.map(([k]) => a[k] || 0)));
+    const W = 460, L = 0, bw = 300, bh = 22, gap = 8;
+    let y = 10, g = "";
+    groups.forEach(([k, lab]) => {
+      g += `<text x="${L}" y="${y + 12}" class="br__g">${lab}</text>`; y += 24;
+      sel.forEach((p, i) => {
+        const v = vals[i][k], w = v ? Math.max(3, (v / max) * bw) : 0;
+        g += `<rect x="${L}" y="${y}" width="${bw}" height="${bh}" rx="5" fill="#EEF2F7"/>`;
+        if (v) g += `<rect x="${L}" y="${y}" width="${w}" height="${bh}" rx="5" fill="${COLORS[i]}"/>`;
+        g += `<text x="${L + bw + 10}" y="${y + 16}" class="br__v">${v ? E.money(v) : "Sin dato"}</text>`;
+        y += bh + gap;
+      });
+      y += 14;
+    });
+    return `<div class="cmpViz__card"><h3>Qué genera cada 10.000 US$ invertidos</h3><p class="cmpViz__sub">Estimación en dólares, para comparar proyectos de distinto precio.</p>
+      <svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Gráfico de barras: plusvalía y renta por cada 10.000 dólares">${g}</svg>${legend(sel)}</div>`;
+  }
+  const legend = (sel) => `<ul class="cmpViz__lg">${sel.map((p, i) => `<li><i style="background:${COLORS[i]}"></i>${E.esc(short(p.titulo))}</li>`).join("")}</ul>`;
+
+  /* ---------- Tabla agrupada ---------- */
+  function table(sel) {
+    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><img src="${E.esc(E.cover(p, 800))}" alt=""><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Ver presentación</a></td>`).join("");
+    let lastG = "", rows = "";
+    E.METRICS.forEach((m) => {
+      const vals = sel.map((p) => E.metricValue(p, m));
+      if (vals.every((x) => fmt(m, x.v) === null)) return;
+      if (m.g !== lastG) { rows += `<tr class="cmp__grp"><th colspan="${sel.length + 1}">${E.esc(m.g)}</th></tr>`; lastG = m.g; }
+      let best = -1;
+      if (m.better === "rank") {
+        const sc = vals.map((x) => m.rank[x.v] ?? null), ok = sc.filter((n) => n !== null), top = Math.max(...ok);
+        if (ok.length >= 2 && sc.filter((n) => n === top).length === 1) best = sc.indexOf(top);
+      } else if (m.better) {
+        const nums = vals.map((x) => (x.v === "" || x.v == null || isNaN(Number(x.v))) ? null : Number(x.v));
+        const ok = nums.filter((n) => n !== null);
+        if (ok.length >= 2 && new Set(ok).size > 1) best = nums.indexOf(m.better === "low" ? Math.min(...ok) : Math.max(...ok));
+      }
+      const cells = vals.map((x, i) => {
+        const f = fmt(m, x.v);
+        return `<td>${f === null ? '<span class="cmp__v na">Sin dato</span>' : `<span class="cmp__v">${f}</span>${x.calc || (m.fn && m.k !== "precioM2") ? ' <span class="cmp__calc">calculado</span>' : ""}${i === best ? '<span class="best">Mejor</span>' : ""}`}</td>`;
+      }).join("");
+      rows += `<tr><th scope="row">${E.esc(m.label)}${m.unit && (m.type === "pct" || m.type === "num") ? `<small>${E.esc(m.unit)}</small>` : ""}</th>${cells}</tr>`;
+    });
+    return `<div class="cmp__wrap"><table class="cmp__t"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function method(sel) {
+    const A = E.ASSUME, fuentes = [...new Set(sel.map((p) => (p.fuenteDatos || "").trim()).filter(Boolean))];
+    return `<details class="cmpMeth" open><summary>Cómo calculamos estas cifras</summary>
+      <ul>
+        <li><b>Valor a la entrega:</b> precio de compra llevado al m² de pisos terminados en la zona y actualizado con la subida anual estimada hasta la fecha de entrega.</li>
+        <li><b>Plusvalía neta:</b> descuenta un ${A.gastosVenta * 100} % de gastos de reventa (comisión, escritura e impuestos).</li>
+        <li><b>Rentabilidad neta del alquiler:</b> descuenta ${A.vacancia} mes sin inquilino al año, ${A.admin * 100} % de administración, un ${(A.impMant * 100).toLocaleString("es-ES")} % del valor para impuesto inmobiliario y mantenimiento, y suma un ${A.gastosCompra * 100} % de gastos de compra a la inversión.</li>
+        <li><b>Rentabilidad total:</b> renta neta más la subida anual estimada de la zona.</li>
+      </ul>
+      <p>${fuentes.length ? "Datos de mercado: " + E.esc(fuentes.join(" · ")) + ". " : ""}Son estimaciones de EReal PY con datos de mercado, no rentabilidades garantizadas.</p></details>`;
+  }
 
   function render() {
     const sel = picks.map((id) => all.find((p) => p.id === id)).filter(Boolean);
@@ -21,31 +124,21 @@
       $("#cmp-out").innerHTML = `<div class="cmp__empty">${all.length < 2 ? "Hace falta tener al menos dos proyectos publicados para comparar." : "Elige al menos dos proyectos arriba para compararlos."}</div>`;
       return;
     }
-    const head = sel.map((p) => `<td class="cmp__head"><img src="${E.esc(E.cover(p, 800))}" alt=""><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Ver presentación</a></td>`).join("");
-    const rows = E.METRICS.map((m) => {
-      const vals = sel.map((p) => E.metricValue(p, m));
-      if (vals.every((x) => fmt(m, x.v) === null)) return "";
-      let best = -1;
-      if (m.better === "rank") {
-        const sc = vals.map((x) => m.rank[x.v] ?? null), ok = sc.filter((n) => n !== null), top = Math.max(...ok);
-        if (ok.length >= 2 && sc.filter((n) => n === top).length === 1) best = sc.indexOf(top);
-      } else if (m.better) {
-        const nums = vals.map((x) => Number(x.v)).map((n, i) => (vals[i].v === "" || vals[i].v == null || isNaN(n)) ? null : n);
-        const ok = nums.filter((n) => n !== null);
-        if (ok.length >= 2 && new Set(ok).size > 1) { const target = m.better === "low" ? Math.min(...ok) : Math.max(...ok); best = nums.indexOf(target); }
-      }
-      const cells = vals.map((x, i) => {
-        const f = fmt(m, x.v);
-        return `<td>${f === null ? '<span class="cmp__v na">Sin dato</span>' : `<span class="cmp__v">${f}</span>${x.calc ? ' <span class="cmp__calc">(calculado)</span>' : ""}${i === best ? '<span class="best">Mejor</span>' : ""}`}</td>`;
-      }).join("");
-      return `<tr><th scope="row">${E.esc(m.label)}${m.unit && (m.type === "pct" || m.type === "num") ? `<small>${E.esc(m.unit)}</small>` : ""}</th>${cells}</tr>`;
-    }).join("");
-    $("#cmp-out").innerHTML = `<div class="cmp__wrap"><table class="cmp__t"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    const today = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+    $("#cmp-out").innerHTML = `
+      <div class="cmpPrint"><img src="/logo-claro.png" alt="EReal PY"><div><b>Informe comparativo de inversión</b><span>${E.esc(today)} · ereal-py-web.vercel.app · WhatsApp +595 972 900 835</span></div></div>
+      <div class="cmpBar"><h2>Resumen</h2><button type="button" class="cmpBtn" id="cmp-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar informe en PDF</button></div>
+      ${summary(sel)}
+      <div class="cmpViz">${radar(sel)}${bars(sel)}</div>
+      <h2 class="cmpH">Comparativa detallada</h2>
+      ${table(sel)}
+      ${method(sel)}`;
+    $("#cmp-pdf").addEventListener("click", () => window.print());
   }
 
   function pickers() {
     const opts = (cur) => `<option value="">— Elige un proyecto —</option>` + all.map((p) => `<option value="${E.esc(p.id)}" ${p.id === cur ? "selected" : ""}>${E.esc(p.titulo || p.id)}${p.zona || p.ciudad ? " · " + E.esc(p.zona || p.ciudad) : ""}</option>`).join("");
-    $("#cmp-pick").innerHTML = [0, 1, 2].map((i) => `<label>Proyecto ${i + 1}<select data-i="${i}">${opts(picks[i])}</select></label>`).join("");
+    $("#cmp-pick").innerHTML = [0, 1, 2].map((i) => `<label><span><i style="background:${COLORS[i]}"></i>Proyecto ${i + 1}</span><select data-i="${i}">${opts(picks[i])}</select></label>`).join("");
     document.querySelectorAll("#cmp-pick select").forEach((s) => s.addEventListener("change", () => {
       picks[Number(s.dataset.i)] = s.value; picks = picks.slice(0, 3); render();
     }));

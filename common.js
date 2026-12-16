@@ -205,37 +205,100 @@
     return { map, update };
   }
 
-  /* ---------- Métricas del comparador (se rellenan en la intranet) ---------- */
-  const METRICS = [
-    { k: "precio", label: "Precio desde", unit: "US$", type: "money", better: "low" },
-    { k: "precioM2", label: "Precio por m²", unit: "US$/m²", type: "money", better: "low", calc: true },
-    { k: "superficie", label: "Superficie", unit: "m²", type: "text" },
-    { k: "tipologias", label: "Tipologías", type: "text" },
-    { k: "entrega", label: "Entrega estimada", type: "text" },
-    { k: "avance", label: "Avance de obra", unit: "%", type: "pct", better: "high" },
-    { k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
-    { k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
-    { k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },
-    { k: "alquiler", label: "Alquiler estimado", unit: "US$/mes", type: "money", better: "high" },
-    { k: "rentabilidad", label: "Rentabilidad bruta estimada", unit: "% anual", type: "pct", better: "high" },
-    { k: "revalorizacion", label: "Revalorización estimada a la entrega", unit: "%", type: "pct", better: "high" },
-    { k: "expensas", label: "Expensas estimadas", unit: "US$/m² al mes", type: "money", dec: 2, better: "low" },
-    { k: "unidades", label: "Unidades totales", type: "text" },
-    { k: "disponibles", label: "Unidades disponibles", type: "num" },
-    { k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
-    { k: "fideicomiso", label: "Fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },
-    { k: "desarrolladora", label: "Desarrolladora", type: "text" },
-    { k: "caracteristicas", label: "Amenities", type: "list" },
-  ];
+  /* ---------- Comparador: datos de la intranet + análisis calculado ---------- */
   const firstNum = (s) => { const m = String(s ?? "").replace(/\./g, "").replace(",", ".").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
-  // US$/m² calculado si no se ha escrito: precio desde ÷ superficie mínima
+  const num = (v) => (v === "" || v == null || isNaN(Number(v))) ? null : Number(v);
+  // Supuestos del análisis (se explican en la página)
+  const ASSUME = { gastosVenta: 0.05, gastosCompra: 0.03, vacancia: 1, admin: 0.08, impMant: 0.003 };
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  // «Q2 2029», «2T 2029», «diciembre 2027», «2028» → meses que faltan
+  function monthsTo(txt) {
+    const s = String(txt || "").toLowerCase(), y = s.match(/(20\d\d)/); if (!y) return null;
+    let mo = 6; const q = s.match(/q\s*([1-4])|([1-4])\s*(?:t|º? ?trim)/);
+    if (q) mo = Number(q[1] || q[2]) * 3;
+    else { const i = MESES.findIndex((m) => s.includes(m)); if (i >= 0) mo = i + 1; else if (/(1|primer)\s*sem/.test(s)) mo = 6; else if (/(2|segundo)\s*sem/.test(s)) mo = 12; }
+    const now = new Date(), d = (Number(y[1]) - now.getFullYear()) * 12 + (mo - (now.getMonth() + 1));
+    return Math.max(0, d);
+  }
+  function analysis(p) {
+    const P = num(p.precio), m2 = firstNum(p.superficie);
+    const pm2 = num(p.precioM2) ?? (P && m2 > 0 ? Math.round(P / m2) : null);
+    const zona = num(p.precioZonaM2), r = (num(p.revalAnual) ?? 0) / 100, meses = num(p.mesesEntrega) ?? monthsTo(p.entrega);
+    const a = { pm2, pm2Calc: num(p.precioM2) == null && pm2 != null, meses };
+    if (pm2 && zona) a.descuento = (1 - pm2 / zona) * 100;
+    if (P && pm2 && zona) {
+      a.valorEntrega = Math.round(P * (zona / pm2) * Math.pow(1 + r, (meses || 0) / 12));
+      const neta = a.valorEntrega * (1 - ASSUME.gastosVenta) - P;
+      a.plusvalia = num(p.revalorizacion) ?? (neta / P) * 100;
+    } else if (num(p.revalorizacion) != null) a.plusvalia = num(p.revalorizacion);
+    if (a.plusvalia != null && meses > 0) a.plusAnual = (Math.pow(1 + a.plusvalia / 100, 12 / meses) - 1) * 100;
+    const alq = num(p.alquiler);
+    if (P && alq) {
+      a.bruta = num(p.rentabilidad) ?? (alq * 12 / P) * 100;
+      a.neta = ((alq * (12 - ASSUME.vacancia) * (1 - ASSUME.admin) - P * ASSUME.impMant) / (P * (1 + ASSUME.gastosCompra))) * 100;
+      a.total = a.neta + r * 100;
+      a.renta10k = Math.round(10000 * a.neta / 100);
+    } else if (num(p.rentabilidad) != null) a.bruta = num(p.rentabilidad);
+    if (a.plusvalia != null) a.plus10k = Math.round(10000 * a.plusvalia / 100);
+    return a;
+  }
+  const clamp = (v) => Math.max(0, Math.min(100, v));
+  const FIDE = { "Ambos (garantía y administración)": 50, "De garantía": 30, "De administración": 30, "No tiene": 0 };
+  const PERMISO = { "Aprobado": 30, "En trámite": 15, "No consta": 0 };
+  // Puntuaciones 0–100 para el gráfico de radar (null = sin dato)
+  function scores(p) {
+    const a = analysis(p), sc = {};
+    sc.precio = a.descuento == null ? null : clamp(a.descuento / 30 * 100);
+    sc.plusvalia = a.plusAnual == null ? null : clamp(a.plusAnual / 20 * 100);
+    sc.renta = a.neta == null ? null : clamp((a.neta - 3) / 6 * 100);
+    sc.entrega = a.meses == null ? null : clamp(100 - a.meses / 48 * 100);
+    const e = num(p.entrada), c = num(p.cuotas);
+    sc.pago = e == null && c == null ? null : ((e == null ? 50 : clamp((50 - e) / 40 * 100)) + (c == null ? 50 : clamp(c / 60 * 100))) / 2;
+    const f = FIDE[p.fideicomiso], pe = PERMISO[p.permisoMunicipal], o = num(p.obrasEntregadas);
+    sc.seguridad = f == null && pe == null && o == null ? null : (f || 0) + (pe || 0) + Math.min(o || 0, 4) * 5;
+    return sc;
+  }
+  const RADAR = [["precio", "Precio vs. zona"], ["plusvalia", "Plusvalía al año"], ["renta", "Renta neta"], ["entrega", "Plazo de entrega"], ["pago", "Facilidad de pago"], ["seguridad", "Seguridad"]];
+
+  const A = (k) => (p) => analysis(p)[k];
+  const METRICS = [
+    { g: "Precio y mercado", k: "precio", label: "Precio desde", type: "money", better: "low" },
+    { g: "Precio y mercado", k: "precioM2", label: "Precio por m²", unit: "US$/m²", type: "money", better: "low", fn: (p) => { const a = analysis(p); return { v: a.pm2, calc: a.pm2Calc }; } },
+    { g: "Precio y mercado", k: "precioZonaM2", label: "m² de pisos terminados en la zona", unit: "US$/m²", type: "money" },
+    { g: "Precio y mercado", k: "descuento", label: "Descuento frente a la zona", unit: "%", type: "pct", better: "high", fn: A("descuento") },
+    { g: "Plusvalía estimada", k: "valorEntrega", label: "Valor estimado a la entrega", type: "money", fn: A("valorEntrega") },
+    { g: "Plusvalía estimada", k: "plusvalia", label: "Plusvalía neta hasta la entrega", unit: "%", type: "pct", better: "high", fn: A("plusvalia") },
+    { g: "Plusvalía estimada", k: "plusAnual", label: "Plusvalía al año", unit: "% anual", type: "pct", better: "high", fn: A("plusAnual") },
+    { g: "Alquiler de larga duración", k: "alquiler", label: "Alquiler estimado", unit: "US$/mes", type: "money", better: "high" },
+    { g: "Alquiler de larga duración", k: "bruta", label: "Rentabilidad bruta", unit: "% anual", type: "pct", better: "high", fn: A("bruta") },
+    { g: "Alquiler de larga duración", k: "neta", label: "Rentabilidad neta", unit: "% anual", type: "pct", better: "high", fn: A("neta") },
+    { g: "Alquiler de larga duración", k: "total", label: "Rentabilidad total (renta + revalorización)", unit: "% anual", type: "pct", better: "high", fn: A("total") },
+    { g: "Alquiler de larga duración", k: "expensas", label: "Expensas estimadas", unit: "US$/m² al mes", type: "money", dec: 2, better: "low" },
+    { g: "Por cada 10.000 US$ invertidos", k: "plus10k", label: "Plusvalía hasta la entrega", type: "money", better: "high", fn: A("plus10k") },
+    { g: "Por cada 10.000 US$ invertidos", k: "renta10k", label: "Renta neta al año", type: "money", better: "high", fn: A("renta10k") },
+    { g: "Forma de pago", k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
+    { g: "Forma de pago", k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
+    { g: "Forma de pago", k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },
+    { g: "Obra y entrega", k: "entrega", label: "Entrega estimada", type: "text" },
+    { g: "Obra y entrega", k: "meses", label: "Meses hasta la entrega", unit: "meses", type: "num", better: "low", fn: A("meses") },
+    { g: "Obra y entrega", k: "avance", label: "Avance de obra", unit: "%", type: "pct", better: "high" },
+    { g: "Obra y entrega", k: "unidades", label: "Unidades totales", type: "text" },
+    { g: "Obra y entrega", k: "disponibles", label: "Unidades disponibles", type: "num" },
+    { g: "Seguridad de la inversión", k: "fideicomiso", label: "Fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },
+    { g: "Seguridad de la inversión", k: "permisoMunicipal", label: "Permiso municipal de obra", type: "text", better: "rank", rank: { "Aprobado": 2, "En trámite": 1, "No consta": 0 } },
+    { g: "Seguridad de la inversión", k: "desarrolladora", label: "Desarrolladora", type: "text" },
+    { g: "Seguridad de la inversión", k: "obrasEntregadas", label: "Proyectos ya entregados por la desarrolladora", type: "num", better: "high" },
+    { g: "Producto", k: "superficie", label: "Superficie", unit: "m²", type: "text" },
+    { g: "Producto", k: "tipologias", label: "Tipologías", type: "text" },
+    { g: "Producto", k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
+    { g: "Producto", k: "caracteristicas", label: "Amenities", type: "list" },
+  ];
   const metricValue = (p, m) => {
-    let v = p[m.k], calc = false;
-    if (m.k === "precioM2" && (v === "" || v == null) && Number(p.precio) > 0 && firstNum(p.superficie) > 0) { v = Math.round(Number(p.precio) / firstNum(p.superficie)); calc = true; }
-    return { v, calc };
+    if (m.fn) { const r = m.fn(p); return r && typeof r === "object" ? r : { v: r == null ? "" : Math.round(r * 10) / 10, calc: false }; }
+    return { v: p[m.k], calc: false };
   };
 
-  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum });
+  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME });
 
   // Aplica automáticamente los textos al cargar cualquier página
   load().then((c) => {

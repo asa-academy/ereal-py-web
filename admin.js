@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "",
+    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", fuenteDatos: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -152,19 +152,25 @@ const LOC = [
 ];
 // Datos que usa la página Comparar (los vacíos salen como «Sin dato»)
 const CMP = [
-  ["precioM2", "Precio por m² (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
-  ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
+  ["precioM2", "Precio por m² del proyecto (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
+  ["precioZonaM2", "m² de pisos terminados en la zona (US$)", "number", "", "Ej.: 1800 · clave para plusvalía"],
+  ["revalAnual", "Subida anual estimada de la zona (%)", "number", "", "Ej.: 3"],
+  ["mesesEntrega", "Meses hasta la entrega", "number", "", "Vacío = se calcula con «Entrega»"],
+  ["alquiler", "Alquiler larga duración estimado (US$/mes)", "number", "", "Ej.: 450"],
+  ["rentabilidad", "Rentabilidad bruta (% anual)", "number", "", "Vacío = se calcula con el alquiler"],
+  ["revalorizacion", "Plusvalía a la entrega (%) · opcional", "number", "", "Vacío = se calcula sola"],
+  ["expensas", "Expensas estimadas (US$ por m² al mes)", "number", "", "Ej.: 1,5"],
   ["entrada", "Entrada para reservar (% del precio)", "number", "", "Ej.: 20"],
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
   ["contraEntrega", "Pago a la entrega (% del precio)", "number", "", "Ej.: 30"],
-  ["alquiler", "Alquiler estimado (US$/mes)", "number", "", "Ej.: 450"],
-  ["rentabilidad", "Rentabilidad bruta estimada (% anual)", "number", "", "Ej.: 8,5"],
-  ["revalorizacion", "Revalorización estimada a la entrega (%)", "number", "", "Ej.: 15"],
-  ["expensas", "Expensas estimadas (US$ por m² al mes)", "number", "", "Ej.: 1,5"],
+  ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
-  ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
   ["fideicomiso", "Fideicomiso", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
+  ["permisoMunicipal", "Permiso municipal de obra", "select:,Aprobado,En trámite,No consta", ""],
   ["desarrolladora", "Desarrolladora", "text", "", "Nombre de la constructora"],
+  ["obrasEntregadas", "Proyectos ya entregados por la desarrolladora", "number", "", "Ej.: 4"],
+  ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
+  ["fuenteDatos", "Fuente de los datos de mercado", "text", "s2", "Ej.: InfoCasas y Capadei, dic. 2026"],
   ["tipologias", "Tipologías", "text", "s2", "Ej.: Monoambientes, 1 y 2 dormitorios"],
   ["caracteristicas", "Amenities (uno por línea)", "textarea", "s2", "Piscina\nGimnasio\nCowork"],
 ];
@@ -188,8 +194,8 @@ function fieldHTML(p, [k, label, type, span, ph]) {
     if (type === "textarea-big") help = ph;
   } else {
     const list = k === "ciudad" ? ' list="dl-ciudades"' : k === "zona" ? ' list="dl-zonas"' : "";
-    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${k === "precio" || k === "precioM2" ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="any"' : ""}${list} autocomplete="off">`;
-    if (k === "precio" || k === "precioM2") help = ph;
+    input = `<input data-f="${k}" type="${type}" value="${esc(v)}" placeholder="${["precio", "precioM2", "precioZonaM2", "mesesEntrega", "rentabilidad", "revalorizacion"].includes(k) ? "" : esc(ph || "")}" ${type === "number" ? 'min="0" step="any"' : ""}${list} autocomplete="off">`;
+    if (["precio", "precioM2", "precioZonaM2", "mesesEntrega", "rentabilidad", "revalorizacion"].includes(k)) help = ph;
   }
   return `<label class="f ${span}">${esc(label)}${input}${help ? `<small>${esc(help)}</small>` : ""}</label>`;
 }
@@ -274,7 +280,7 @@ function open(id) {
     </div>
 
     <div class="card"><h3>5 · Datos para comparar</h3>
-      <p class="cmpinfo">Estos datos salen en la página <b>Comparar</b>. Rellena los que tengas: los vacíos aparecen como «Sin dato». Las cifras de alquiler, rentabilidad y revalorización se muestran como estimaciones.</p>
+      <p class="cmpinfo">Estos datos alimentan la página <b>Comparar</b>, sus gráficos y el informe PDF. Con el <b>m² de la zona</b>, la <b>subida anual</b> y el <b>alquiler</b>, la web calcula sola el valor a la entrega, la plusvalía, la rentabilidad neta y lo que genera cada 10.000 US$. Los vacíos salen como «Sin dato».</p>
       <div class="grid">${CMP.map((f) => fieldHTML(p, f)).join("")}</div>
     </div>
 

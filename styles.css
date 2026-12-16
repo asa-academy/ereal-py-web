@@ -505,3 +505,64 @@ h1,h2,h3{letter-spacing:-.01em}
 .cmp__t{table-layout:fixed}
 .cmp__t thead th:first-child,.cmp__t tbody th{width:230px}
 .listing__tools select{border-radius:8px}
+
+/* --- Comparador v2: resumen, gráficos, informe --- */
+.cmp__pick label span{display:flex;align-items:center;gap:8px}
+.cmp__pick label span i,.cmpViz__lg i,.cmpSum__c header i{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.cmpBar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 16px}
+.cmpBar h2,.cmpH{font:800 26px/1.2 var(--serif);color:var(--navy)}
+.cmpH{margin:40px 0 16px}
+.cmpBtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:700 15px var(--serif);cursor:pointer}
+.cmpBtn:hover{background:var(--coral2)}
+.cmpBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cmpSum{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.cmpSum__c{background:#fff;color:var(--navy);border-radius:16px;padding:20px 22px;border-top:6px solid var(--c);box-shadow:0 2px 14px rgba(11,31,58,.08)}
+.cmpSum__c header{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;margin-bottom:16px}
+.cmpSum__c header i{background:var(--c)}
+.cmpSum__c header b{font:800 17px/1.25 var(--serif)}
+.cmpSum__c header small{grid-column:2;color:#5B6B82;font-size:13px}
+.cmpSum__g{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.cmpSum__k span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#5B6B82}
+.cmpSum__k b{display:block;font:800 22px/1.2 var(--serif);margin-top:4px}
+.cmpSum__k b .na{font:400 15px var(--sans);color:#9AA8BC;font-style:normal}
+.cmpSum__k small{display:block;font-size:12px;color:#5B6B82;margin-top:2px}
+.cmpViz{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cmpViz__card{background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(11,31,58,.08);padding:22px 24px}
+.cmpViz__card h3{font:800 18px var(--serif);color:var(--navy)}
+.cmpViz__sub{font-size:13px;color:#5B6B82;margin:4px 0 10px}
+.cmpViz__card svg{width:100%;height:auto;display:block;overflow:visible}
+.rd__l{font:600 12px var(--sans);fill:#2E3A4D}
+.br__g{font:700 13px var(--serif);fill:var(--navy)}
+.br__v{font:700 13px var(--sans);fill:#2E3A4D}
+.cmpViz__lg{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:#2E3A4D}
+.cmpViz__lg li{display:flex;align-items:center;gap:6px}
+.cmpViz__miss{font-size:12px;color:#8A96A8;margin-top:8px}
+.cmp__grp th{background:var(--hielo)!important;font:800 13px var(--serif)!important;color:var(--navy)!important;letter-spacing:.04em;text-transform:uppercase;padding:10px 18px!important}
+.cmp__head{border-top:4px solid var(--c)}
+.cmp__calc{font-size:11px;color:#8A96A8;font-weight:400;margin-left:4px}
+.cmpMeth{margin-top:18px;background:#fff;border-radius:14px;padding:16px 22px;font-size:14px;color:#2E3A4D;box-shadow:0 2px 10px rgba(11,31,58,.05)}
+.cmpMeth summary{font:700 15px var(--serif);color:var(--navy);cursor:pointer}
+.cmpMeth ul{margin:10px 0 8px 18px}.cmpMeth li{margin:4px 0}
+.cmpMeth p{color:#5B6B82;font-size:13px}
+.cmpPrint{display:none}
+@media (max-width:860px){.cmpViz{grid-template-columns:1fr}.cmpBar{flex-direction:column;align-items:flex-start}}
+
+/* Informe PDF (imprimir / guardar como PDF) */
+@media print{
+  @page{size:A4;margin:12mm}
+  body,main,.paper,.cmp{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .header,.topbar,.footer,.ctaBand,.wa,.wa-float,.cmpHero,.cmp__pick,.cmpBtn,.burger,footer,.cmp__note{display:none!important}
+  .cmp{padding:0!important}
+  .cmpPrint{display:flex!important;align-items:center;gap:18px;border-bottom:3px solid var(--coral);padding-bottom:12px;margin-bottom:14px}
+  .cmpPrint img{height:42px}
+  .cmpPrint b{display:block;font:800 18px var(--serif);color:var(--navy)}
+  .cmpPrint span{font-size:11px;color:#5B6B82}
+  .cmpViz{grid-template-columns:1fr 1fr;break-inside:avoid}
+  .cmpSum,.cmpViz__card{break-inside:avoid}
+  .cmp__wrap{box-shadow:none;overflow:visible}
+  .cmp__t{min-width:0;font-size:11px}
+  .cmp__t th,.cmp__t td{padding:6px 8px!important;font-size:11px}
+  .cmp__head img{max-height:90px}
+  .cmp__head a{display:none}
+  .cmpH{break-before:page}
+}

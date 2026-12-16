@@ -155,7 +155,7 @@ const CMP = [
   ["precioM2", "Precio por m² del proyecto (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
   ["precioZonaM2", "m² de pisos terminados en la zona (US$)", "number", "", "Ej.: 1800 · clave para plusvalía"],
   ["revalAnual", "Subida anual estimada de la zona (%)", "number", "", "Ej.: 3"],
-  ["mesesEntrega", "Meses hasta la entrega (bajan solos cada mes)", "number", "", "Vacío = se calcula con «Entrega»"],
+  ["mesesEntrega", "Meses hasta la entrega (bajan 1 cada día 1 de mes)", "number", "", "Vacío = se calcula con «Entrega»"],
   ["alquiler", "Alquiler larga duración estimado (US$/mes)", "number", "", "Ej.: 450"],
   ["rentabilidad", "Rentabilidad bruta (% anual)", "number", "", "Vacío = se calcula con el alquiler"],
   ["revalorizacion", "Plusvalía a la entrega (%) · opcional", "number", "", "Vacío = se calcula sola"],
@@ -299,7 +299,7 @@ function open(id) {
     else if (el.type === "number") v = v === "" ? "" : Number(v);
     if (k === "caracteristicas") v = v.split("\n").map((s) => s.trim()).filter(Boolean);
     p[k] = v; setDirty();
-    if (k === "mesesEntrega") p.mesesEntregaDesde = v === "" ? "" : new Date().toISOString().slice(0, 10); // la web descuenta un mes por cada mes que pase
+    if (k === "mesesEntrega") p.mesesEntregaDesde = v === "" ? "" : new Date().toISOString().slice(0, 7) + "-01"; // baja 1 cada día 1 de mes
     if (k === "ciudad") fillDatalists(p);
     if (k === "titulo") {
       if (v && p.id.startsWith("nueva-propiedad")) { p.id = uniqueId(v); current = p.id; }
@@ -583,6 +583,13 @@ function showLogin() { $("#login").hidden = false; $("#app").hidden = true; }
 async function start() {
   data = await loadData();
   data.site = data.site || {}; data.properties = data.properties || [];
+  // meses hasta la entrega: muestra el valor ya descontado (baja 1 cada día 1 de mes)
+  data.properties.forEach((p) => {
+    if (p.mesesEntrega === "" || p.mesesEntrega == null || !p.mesesEntregaDesde) return;
+    const d = new Date(String(p.mesesEntregaDesde).slice(0, 7) + "-15T12:00:00"); if (isNaN(d)) return;
+    const now = new Date(), pas = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
+    if (pas > 0) { p.mesesEntrega = Math.max(0, Number(p.mesesEntrega) - pas); p.mesesEntregaDesde = now.toISOString().slice(0, 7) + "-01"; }
+  });
   $("#login").hidden = true; $("#app").hidden = false;
   if (!storageOk) {
     const n = $("#notice"); n.hidden = false;

@@ -170,7 +170,7 @@ const CMP = [
   ["fideicomiso", "Fideicomiso", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
   ["permisoMunicipal", "Permiso municipal de obra", "select:,Aprobado,En trámite,No consta", ""],
   ["obrasEntregadas", "Proyectos ya entregados por la desarrolladora", "number", "", "Ej.: 4"],
-  ["obrasEnConstruccion", "Proyectos de la desarrolladora en construcción ahora", "number", "", "Ej.: 2"],
+  ["obrasEnConstruccion", "Proyectos de la desarrolladora en construcción (incluye pre pozo y por empezar)", "number", "", "Ej.: 2"],
   ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
   ["fuenteDatos", "Fuente de los datos de mercado", "text", "s2", "Ej.: InfoCasas y Capadei, dic. 2026"],
   ["tipologias", "Tipologías", "text", "s2", "Ej.: Monoambientes, 1 y 2 dormitorios"],

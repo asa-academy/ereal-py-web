@@ -304,7 +304,7 @@
     { g: "Seguridad de la inversión", k: "fideicomiso", label: "Fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },
     { g: "Seguridad de la inversión", k: "permisoMunicipal", label: "Permiso municipal de obra", type: "text", better: "rank", rank: { "Aprobado": 2, "En trámite": 1, "No consta": 0 } },
     { g: "Seguridad de la inversión", k: "obrasEntregadas", label: "Proyectos ya entregados por la desarrolladora", type: "num", better: "high" },
-    { g: "Seguridad de la inversión", k: "obrasEnConstruccion", label: "Proyectos de la desarrolladora en construcción", type: "num" },
+    { g: "Seguridad de la inversión", k: "obrasEnConstruccion", label: "Proyectos de la desarrolladora en construcción o por empezar", type: "num" },
     { g: "Producto", k: "superficie", label: "Superficie", unit: "m²", type: "text" },
     { g: "Producto", k: "tipologias", label: "Tipologías", type: "text" },
     { g: "Producto", k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },

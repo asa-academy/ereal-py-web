@@ -24,9 +24,9 @@
   // Botones flotantes de EReal PY: volver y descargar brochure
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sv = (p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
-  const CATS = ["Transporte", "Ocio", "Restaurantes", "Supermercados", "Bancos", "Salud", "Educación"];
-  const ICO = ["🚌", "🌳", "🍴", "🛒", "🏦", "❤", "🎓"];
-  const BG = ["#FFF6E0", "#E6F6EE", "#FFEDE6", "#E8F7EA", "#F1EAFE", "#FDE8EC", "#E6EFFD"];
+  const CATS = ["Transporte", "Ocio", "Shopping", "Restaurantes", "Hoteles", "Supermercados", "Bancos", "Salud", "Educación"];
+  const ICO = ["🚌", "🌳", "🛍", "🍴", "🏨", "🛒", "🏦", "❤", "🎓"];
+  const BG = ["#FFF6E0", "#E6F6EE", "#FCE9F3", "#FFEDE6", "#EAF0FF", "#E8F7EA", "#F1EAFE", "#FDE8EC", "#E6EFFD"];
   const svCats = CATS.filter((c) => sv.some((x) => x.c === c));
   const svHTML = !sv.length ? "" : `<div id="ereal-sv" hidden><div class="ersv__bg"></div><div class="ersv__box" role="dialog" aria-label="Qué hay cerca">
 <button class="ersv__x" aria-label="Cerrar">×</button><h3>Qué hay cerca</h3><p class="ersv__sub">Lugares a menos de 1 km del proyecto.</p>

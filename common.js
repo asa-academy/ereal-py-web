@@ -325,8 +325,8 @@
     segmento: "Escala de calidad de EReal PY:\nAA · Calidades premium +\nA · Calidad premium\nBBB · Calidad media / alta\nBB · Calidad media\nB · Calidad media baja\n\nTiene en cuenta acabados, materiales y amenities del edificio.",
   };
   const tipHTML = (k) => HELP[k] ? `<button type="button" class="tip" aria-label="¿Qué significa?">?<span class="tip__b" role="tooltip">${esc(HELP[k]).replace(/\n/g, "<br>")}</span></button>` : "";
-  const SERV_CATS = ["Transporte", "Ocio", "Restaurantes", "Supermercados", "Bancos", "Salud", "Educación"];
-  const SERV_ICON = { Transporte: "🚌", Ocio: "🌳", Restaurantes: "🍴", Supermercados: "🛒", Bancos: "🏦", Salud: "❤", Educación: "🎓" };
+  const SERV_CATS = ["Transporte", "Ocio", "Shopping", "Restaurantes", "Hoteles", "Supermercados", "Bancos", "Salud", "Educación"];
+  const SERV_ICON = { Transporte: "🚌", Ocio: "🌳", Shopping: "🛍", Hoteles: "🏨", Restaurantes: "🍴", Supermercados: "🛒", Bancos: "🏦", Salud: "❤", Educación: "🎓" };
   const servItems = (p) => (p && p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
   function servicesHTML(p, id) {
     const items = servItems(p); if (!items.length) return "";

@@ -359,7 +359,9 @@ async function fetchServices(p, manual) {
   const cat = (t) => {
     const a = t.amenity, s = t.shop;
     if (["fuel", "bus_station"].includes(a) || t.highway === "bus_stop") return "Transporte";
-    if (["restaurant", "fast_food", "cafe"].includes(a)) return "Restaurantes";
+    if (["restaurant", "fast_food", "cafe", "bar", "pub", "ice_cream"].includes(a)) return "Restaurantes";
+    if (t.tourism === "hotel") return "Hoteles";
+    if (s === "mall" || /^(retail|commercial)$/.test(t.building || "")) return "Shopping";
     if (["supermarket", "convenience"].includes(s)) return "Supermercados";
     if (a === "bank") return "Bancos";
     if (["pharmacy", "hospital", "clinic", "doctors", "dentist"].includes(a)) return "Salud";
@@ -379,7 +381,7 @@ async function fetchServices(p, manual) {
     const key = c + "|" + n.toLowerCase();
     if (!seen.has(key) || seen.get(key).d > d) seen.set(key, { c, n, d });
   });
-  const per = {}; const items = [...seen.values()].sort((a, b) => a.d - b.d).filter((x) => (per[x.c] = (per[x.c] || 0) + 1) <= 15);
+  const per = {}; const items = [...seen.values()].sort((a, b) => a.d - b.d).filter((x) => (per[x.c] = (per[x.c] || 0) + 1) <= 30);
   p.servicios = { lat, lng, fecha: new Date().toISOString().slice(0, 10), items };
   setDirty();
   if (current === p.id) svcPaint(p);

@@ -356,8 +356,6 @@ async function fetchServices(p, manual) {
   const lat = parseFloat(p.lat), lng = parseFloat(p.lng);
   if (!isFinite(lat) || !isFinite(lng)) { if (manual) toast("Marca primero la ubicación en el mapa.", "bad"); return; }
   const st = $("#svc-st"); if (st && current === p.id) st.textContent = "· buscando…";
-  const A = `(around:1000,${lat},${lng})`;
-  const q = `[out:json][timeout:25];(nwr${A}["amenity"~"^(restaurant|fast_food|cafe|bank|pharmacy|hospital|clinic|doctors|dentist|school|university|college|kindergarten|fuel|bus_station|cinema|theatre)$"]["name"];nwr${A}["shop"~"^(supermarket|mall|convenience)$"]["name"];nwr${A}["leisure"~"^(park|fitness_centre|sports_centre|playground|stadium)$"]["name"];nwr${A}["highway"="bus_stop"]["name"];nwr${A}["tourism"~"^(attraction|museum)$"]["name"];);out center tags;`;
   const cat = (t) => {
     const a = t.amenity, s = t.shop;
     if (["fuel", "bus_station"].includes(a) || t.highway === "bus_stop") return "Transporte";
@@ -371,9 +369,7 @@ async function fetchServices(p, manual) {
   const R = 6371000, rad = Math.PI / 180;
   const dist = (a, b) => { const dp = (a - lat) * rad, dl = (b - lng) * rad; const h = Math.sin(dp / 2) ** 2 + Math.cos(lat * rad) * Math.cos(a * rad) * Math.sin(dl / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
   let j = null;
-  for (const ep of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
-    try { const r = await fetch(ep, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "content-type": "application/x-www-form-urlencoded" } }); if (r.ok) { j = await r.json(); break; } } catch (e) {}
-  }
+  try { const r = await fetch(`/api/servicios?lat=${lat}&lng=${lng}`); if (r.ok) j = await r.json(); } catch (e) {}
   if (!j) { if (st && current === p.id) st.textContent = "· no se pudo consultar OpenStreetMap, prueba otra vez"; if (manual) toast("OpenStreetMap no respondió. Prueba en un minuto.", "bad"); return; }
   const seen = new Map();
   (j.elements || []).forEach((e) => {

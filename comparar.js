@@ -55,9 +55,9 @@
       ${legend(sel)}${missing.length ? `<p class="cmpViz__miss">Sin dato (cuenta como 0): ${E.esc(missing.join(" · "))}</p>` : ""}</div>`;
   }
 
-  /* ---------- Gráfico de barras: qué genera cada 10.000 US$ ---------- */
+  /* ---------- Gráfico de barras: ganancia estimada de la unidad al precio desde ---------- */
   function bars(sel) {
-    const groups = [["plus10k", "Plusvalía hasta la entrega"], ["renta10k", "Renta neta al año (alquiler)"]];
+    const groups = [["plusTotal", "Plusvalía hasta la entrega"], ["rentaTotal", "Renta neta al año (alquiler)"]];
     const vals = sel.map((p) => E.analysis(p));
     const max = Math.max(1, ...vals.flatMap((a) => groups.map(([k]) => a[k] || 0)));
     const W = 460, L = 0, bw = 300, bh = 22, gap = 8;
@@ -73,8 +73,8 @@
       });
       y += 14;
     });
-    return `<div class="cmpViz__card"><h3>Qué genera cada 10.000 US$ invertidos</h3><p class="cmpViz__sub">Estimación en dólares, para comparar proyectos de distinto precio.</p>
-      <svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Gráfico de barras: plusvalía y renta por cada 10.000 dólares">${g}</svg>${legend(sel)}</div>`;
+    return `<div class="cmpViz__card"><h3>Ganancia estimada de la inversión</h3><p class="cmpViz__sub">Estimación en dólares para la unidad al precio «desde» de cada proyecto.</p>
+      <svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Gráfico de barras: plusvalía y renta estimadas en dólares">${g}</svg>${legend(sel)}</div>`;
   }
   const legend = (sel) => `<ul class="cmpViz__lg">${sel.map((p, i) => `<li><i style="background:${COLORS[i]}"></i>${E.esc(short(p.titulo))}</li>`).join("")}</ul>`;
 

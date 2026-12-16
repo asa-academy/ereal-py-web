@@ -246,9 +246,9 @@
       a.bruta = num(p.rentabilidad) ?? (alq * 12 / P) * 100;
       a.neta = ((alq * (12 - ASSUME.vacancia) * (1 - ASSUME.admin) - P * ASSUME.impMant) / (P * (1 + ASSUME.gastosCompra))) * 100;
       a.total = a.neta + r * 100;
-      a.renta10k = Math.round(10000 * a.neta / 100);
+      a.rentaTotal = Math.round(alq * (12 - ASSUME.vacancia) * (1 - ASSUME.admin) - P * ASSUME.impMant);
     } else if (num(p.rentabilidad) != null) a.bruta = num(p.rentabilidad);
-    if (a.plusvalia != null) a.plus10k = Math.round(10000 * a.plusvalia / 100);
+    if (a.plusvalia != null && P) a.plusTotal = Math.round(P * a.plusvalia / 100);
     return a;
   }
   const clamp = (v) => Math.max(0, Math.min(100, v));
@@ -287,8 +287,8 @@
       const t = /^\d+([.,]\d+)?$/.test(s) ? Number(s.replace(",", ".")).toLocaleString("es-ES", { maximumFractionDigits: 2 }) : s.replace(/(\d)\.(\d)/g, "$1,$2");
       return { v: t.replace(/\s*(us\$|\$|usd)?\s*(x|por|\/)?\s*m²?\s*$/i, "") + " US$/m² al mes", calc: false };
     } },
-    { g: "Por cada 10.000 US$ invertidos", k: "plus10k", label: "Plusvalía hasta la entrega", type: "money", better: "high", fn: A("plus10k") },
-    { g: "Por cada 10.000 US$ invertidos", k: "renta10k", label: "Renta neta al año", type: "money", better: "high", fn: A("renta10k") },
+    { g: "Ganancia estimada (unidad al precio desde)", k: "plusTotal", label: "Plusvalía hasta la entrega", type: "money", better: "high", fn: A("plusTotal") },
+    { g: "Ganancia estimada (unidad al precio desde)", k: "rentaTotal", label: "Renta neta al año", type: "money", better: "high", fn: A("rentaTotal") },
     { g: "Forma de pago", k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
     { g: "Forma de pago", k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
     { g: "Forma de pago", k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },

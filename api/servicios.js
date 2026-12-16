@@ -14,7 +14,7 @@ export async function GET(request) {
   const lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
   if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: "Coordenadas no válidas" }, 400);
   const A = `(around:1000,${lat},${lng})`;
-  const q = `[out:json][timeout:25];(nwr${A}["amenity"~"^(restaurant|fast_food|cafe|bank|pharmacy|hospital|clinic|doctors|dentist|school|university|college|kindergarten|fuel|bus_station|cinema|theatre)$"]["name"];nwr${A}["shop"~"^(supermarket|mall|convenience)$"]["name"];nwr${A}["leisure"~"^(park|fitness_centre|sports_centre|playground|stadium)$"]["name"];nwr${A}["highway"="bus_stop"]["name"];nwr${A}["tourism"~"^(attraction|museum)$"]["name"];);out center tags;`;
+  const q = `[out:json][timeout:25];(nwr${A}["amenity"~"^(restaurant|fast_food|cafe|bar|pub|ice_cream|bank|pharmacy|hospital|clinic|doctors|dentist|school|university|college|kindergarten|fuel|bus_station|cinema|theatre)$"]["name"];nwr${A}["shop"~"^(supermarket|mall|convenience)$"]["name"];nwr${A}["leisure"~"^(park|fitness_centre|sports_centre|playground|stadium)$"]["name"];nwr${A}["highway"="bus_stop"]["name"];nwr${A}["tourism"~"^(attraction|museum|hotel)$"]["name"];nwr${A}["building"~"^(retail|commercial)$"]["name"~"shopping|mall|galer|centro comercial",i];);out center tags;`;
   const errors = [];
   for (const ep of ENDPOINTS) {
     try {

@@ -16,9 +16,30 @@
   };
   const short = (t) => { t = String(t || "Proyecto").split(/[:·–-]/)[0].trim(); return t.length > 22 ? t.slice(0, 21) + "…" : t; };
 
+  /* ---------- Tipologías ---------- */
+  const TIPOS = [["mono", "Monoambiente"], ["d1", "1 dormitorio"], ["d2", "2 dormitorios"], ["d3", "3 dormitorios"]];
+  const TNAME = Object.fromEntries(TIPOS);
+  let tipo = params.has("t") ? (params.get("t") || null) : undefined;   // null = unidad más económica; undefined = elegir sola
+  const hasT = (p, k) => { const t = p.tipos && p.tipos[k]; return !!(t && Number(t.precio) > 0); };
+  function view(p) {
+    if (!tipo) return p;
+    if (!hasT(p, tipo)) return { ...p, _noTipo: TNAME[tipo], precio: null, precioM2: "", alquiler: "", rentabilidad: "", revalorizacion: "", superficie: "", disponibles: "" };
+    const t = p.tipos[tipo], pr = Number(t.precio), m2 = Number(String(t.m2 || "").replace(",", "."));
+    return { ...p, precio: pr, precioM2: m2 > 0 ? Math.round(pr / m2) : p.precioM2, superficie: m2 > 0 ? String(t.m2) : p.superficie,
+      disponibles: t.disp !== "" && t.disp != null ? t.disp : p.disponibles, precioZonaM2: Number(t.zona) || p.precioZonaM2,
+      alquiler: Number(t.alq) || "", rentabilidad: "", revalorizacion: "", tipologias: TNAME[tipo] };
+  }
+  function tabs(sel) {
+    const avail = TIPOS.filter(([k]) => sel.some((p) => hasT(p, k)));
+    if (!avail.length) return "";
+    const b = (k, lab, n) => `<button type="button" class="tpTab${(tipo || "") === k ? " on" : ""}" data-tp="${k}">${lab}${n != null ? `<small>${n}/${sel.length}</small>` : ""}</button>`;
+    return `<div class="tpBar"><span class="tpBar__l">Comparar por tipología</span><div class="tpBar__t">${b("", "Más económica", null)}${avail.map(([k, l]) => b(k, l, sel.filter((p) => hasT(p, k)).length)).join("")}</div></div>`;
+  }
+
   /* ---------- Resumen: lo importante en 10 segundos ---------- */
   function summary(sel) {
     return `<div class="cmpSum">${sel.map((p, i) => {
+      if (p._noTipo) return `<article class="cmpSum__c cmpSum__c--na" style="--c:${COLORS[i]}"><header><i></i><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small></header><p class="cmpSum__na">Este proyecto no tiene ${E.esc(p._noTipo.toLowerCase())}.</p>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Qué hay cerca<span>${E.servItems(p).length} lugares a 1 km</span></button>` : ""}</article>`;
       const a = E.analysis(p), pr = E.priceLabel(p);
       const kpi = (lab, val, sub) => `<div class="cmpSum__k"><span>${lab}</span><b>${val ?? '<i class="na">Sin dato</i>'}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
       return `<article class="cmpSum__c" style="--c:${COLORS[i]}">
@@ -85,7 +106,7 @@
       });
       y += 14;
     });
-    return `<div class="cmpViz__card"><h3>Ganancia estimada de la inversión</h3><p class="cmpViz__sub">Estimación en dólares para la unidad al precio «desde» de cada proyecto.</p>
+    return `<div class="cmpViz__card"><h3>Ganancia estimada de la inversión</h3><p class="cmpViz__sub">${tipo ? "Estimación en dólares para el " + TNAME[tipo].toLowerCase() + " más económico de cada proyecto." : "Estimación en dólares para la unidad al precio «desde» de cada proyecto."}</p>
       <svg viewBox="0 0 ${W} ${y}" role="img" aria-label="Gráfico de barras: plusvalía y renta estimadas en dólares">${g}</svg>${legend(sel)}</div>`;
   }
   const legend = (sel) => `<ul class="cmpViz__lg">${sel.map((p, i) => `<li><i style="background:${COLORS[i]}"></i>${E.esc(short(p.titulo))}</li>`).join("")}</ul>`;
@@ -129,8 +150,14 @@
   }
 
   function render() {
-    const sel = picks.map((id) => all.find((p) => p.id === id)).filter(Boolean);
-    const q = new URLSearchParams(); if (sel.length) q.set("p", sel.map((p) => p.id).join(","));
+    const base = picks.map((id) => all.find((p) => p.id === id)).filter(Boolean);
+    if (tipo === undefined || (tipo && !base.some((p) => hasT(p, tipo)))) {
+      const c = TIPOS.map(([k]) => [k, base.filter((p) => hasT(p, k)).length]).filter(([, n]) => n);
+      const top = Math.max(0, ...c.map(([, n]) => n));
+      tipo = top ? (c.find(([k, n]) => k === "d1" && n === top) || c.find(([, n]) => n === top))[0] : null;
+    }
+    const sel = base.map(view), selOk = sel.filter((p) => !p._noTipo);
+    const q = new URLSearchParams(); if (sel.length) q.set("p", sel.map((p) => p.id).join(",")); if (tipo !== undefined) q.set("t", tipo || "");
     history.replaceState(null, "", "/comparar" + (q.toString() ? "?" + q : ""));
     if (sel.length < 2) {
       $("#cmp-out").innerHTML = `<div class="cmp__empty">${all.length < 2 ? "Hace falta tener al menos dos proyectos publicados para comparar." : "Elige al menos dos proyectos arriba para compararlos."}</div>`;
@@ -139,20 +166,22 @@
     const today = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
     $("#cmp-out").innerHTML = `
       <div class="cmpPrint"><img src="/logo-claro.png" alt="EReal PY"><div><b>Informe comparativo de inversión</b><span>${E.esc(today)} · ereal-py-web.vercel.app · WhatsApp +595 972 900 835</span></div></div>
-      <div class="cmpBar"><h2>Resumen</h2><button type="button" class="cmpBtn" id="cmp-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar informe en PDF</button></div>
+      ${tabs(base)}
+      <div class="cmpBar"><h2>Resumen${tipo ? " · " + E.esc(TNAME[tipo]) : ""}</h2><button type="button" class="cmpBtn" id="cmp-pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>Descargar informe en PDF</button></div>
       ${summary(sel)}
-      <div class="cmpViz">${radar(sel)}${bars(sel)}</div>
+      ${selOk.length ? `<div class="cmpViz">${radar(selOk)}${bars(selOk)}</div>` : ""}
       <h2 class="cmpH">Comparativa detallada</h2>
       ${table(sel)}
       ${method(sel)}`;
     $("#cmp-pdf").addEventListener("click", () => window.print());
+    document.querySelectorAll("[data-tp]").forEach((b) => b.addEventListener("click", () => { tipo = b.dataset.tp || null; render(); }));
   }
 
   function pickers() {
     const opts = (cur) => `<option value="">— Elige un proyecto —</option>` + all.map((p) => `<option value="${E.esc(p.id)}" ${p.id === cur ? "selected" : ""}>${E.esc(p.titulo || p.id)}${p.zona || p.ciudad ? " · " + E.esc(p.zona || p.ciudad) : ""}</option>`).join("");
     $("#cmp-pick").innerHTML = [0, 1, 2].map((i) => `<label><span><i style="background:${COLORS[i]}"></i>Proyecto ${i + 1}</span><select data-i="${i}">${opts(picks[i])}</select></label>`).join("");
     document.querySelectorAll("#cmp-pick select").forEach((s) => s.addEventListener("change", () => {
-      picks[Number(s.dataset.i)] = s.value; picks = picks.slice(0, 3); render();
+      picks[Number(s.dataset.i)] = s.value; picks = picks.slice(0, 3); tipo = undefined; render();
     }));
   }
 

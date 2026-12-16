@@ -145,3 +145,11 @@ details.more[open] summary{margin-bottom:14px}
 .svc b{color:#0B1F3A}
 .svc #svc-st{color:#5B6B82;flex:1;min-width:200px}
 .svc small{flex-basis:100%;color:#6B7A90;font-size:12px}
+.tph{margin:22px 0 8px;font-size:15px;color:#0B1F3A}
+.tph small{display:block;font-weight:400;font-size:12px;color:#6B7A90;margin-top:3px}
+.tpw{overflow-x:auto}
+.tpt{width:100%;border-collapse:collapse;font-size:13px}
+.tpt th{text-align:left;font-weight:600;color:#3A4A62;padding:6px 6px;white-space:nowrap}
+.tpt thead th{font-size:12px;color:#6B7A90;font-weight:500}
+.tpt td{padding:4px 4px}
+.tpt input{width:100%;min-width:90px;padding:8px 9px;border:1px solid #D5DDE8;border-radius:8px;font:inherit}

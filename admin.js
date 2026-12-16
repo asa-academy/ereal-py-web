@@ -288,6 +288,8 @@ function open(id) {
     <div class="card"><h3>5 · Datos para comparar</h3>
       <p class="cmpinfo">Estos datos alimentan la página <b>Comparar</b>, sus gráficos y el informe PDF. Con el <b>m² de la zona</b>, la <b>subida anual</b> y el <b>alquiler</b>, la web calcula sola el valor a la entrega, la plusvalía, la rentabilidad neta y la ganancia estimada en dólares. Los vacíos salen como «Sin dato».</p>
       <div class="grid">${CMP.map((f) => fieldHTML(p, f)).join("")}</div>
+      <h4 class="tph">Por tipología <small>Sale en Comparar al elegir «Monoambiente», «1 dormitorio»… Precio = el más económico disponible de esa tipología. Si el m² de la zona o el alquiler están vacíos, se usan los generales de arriba.</small></h4>
+      ${tiposHTML(p)}
     </div>
 
     <details class="card more" ${p.presentacion ? "" : "open"}><summary><h3>Ficha sencilla (solo si este proyecto no tiene presentación)</h3></summary>
@@ -298,6 +300,10 @@ function open(id) {
     </details>
   `;
   const ent = $('[data-f="entrega"]', ed); if (ent) ent.addEventListener("change", () => { ent.value = toQuarter(ent.value); });
+  $$("[data-tp]", ed).forEach((el) => el.addEventListener("input", () => {
+    const [k, c] = el.dataset.tp.split("."); p.tipos = p.tipos || {}; p.tipos[k] = p.tipos[k] || {};
+    p.tipos[k][c] = el.value === "" ? "" : Number(el.value); setDirty();
+  }));
   $$("[data-f]", ed).forEach((el) => el.addEventListener("input", () => {
     const k = el.dataset.f; let v = el.value;
     if (k === "precio") v = v === "" ? null : Number(v);
@@ -346,6 +352,15 @@ function fillDatalists(p) {
   if (dz) dz.innerHTML = uniq(data.properties.filter((x) => !c || String(x.ciudad || "").trim().toLowerCase() === c).map((x) => x.zona)).map((s) => `<option value="${esc(s)}">`).join("");
 }
 
+
+
+/* ---------- Datos por tipología ---------- */
+const TIPOS_ADM = [["mono", "Monoambiente"], ["d1", "1 dormitorio"], ["d2", "2 dormitorios"], ["d3", "3 dormitorios"]];
+const TCOLS = [["m2", "m²", "Ej.: 32"], ["precio", "Precio desde (US$)", "Ej.: 45100"], ["disp", "Disponibles", "Ej.: 12"], ["zona", "m² terminados en la zona (US$)", "Ej.: 1490"], ["alq", "Alquiler (US$/mes)", "Ej.: 390"]];
+function tiposHTML(p) {
+  const t = p.tipos || {};
+  return `<div class="tpw"><table class="tpt"><thead><tr><th></th>${TCOLS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>${TIPOS_ADM.map(([k, l]) => `<tr><th>${esc(l)}</th>${TCOLS.map(([c, , ph]) => `<td><input type="number" step="any" min="0" data-tp="${k}.${c}" value="${t[k] && t[k][c] != null ? esc(String(t[k][c])) : ""}" placeholder="${esc(ph)}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
 
 /* ---------- Entrega: siempre como «Q2 2030» ---------- */
 const MESES = { ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6, jul: 7, ago: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12, jan: 1, apr: 4, aug: 8, dec: 12 };

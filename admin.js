@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", fuenteDatos: "",
+    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -163,7 +163,9 @@ const CMP = [
   ["entrada", "Entrada para reservar (% del precio)", "number", "", "Ej.: 20"],
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
   ["contraEntrega", "Pago a la entrega (% del precio)", "number", "", "Ej.: 30"],
+  ["estadoObra", "Estado de la obra", "select:,En obra,Sin empezar", ""],
   ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
+  ["inicioObra", "Mes de inicio de obra", "month", "", ""],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
   ["fideicomiso", "Fideicomiso", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
   ["permisoMunicipal", "Permiso municipal de obra", "select:,Aprobado,En trámite,No consta", ""],
@@ -314,7 +316,18 @@ function open(id) {
     data.properties.splice(data.properties.indexOf(p) + 1, 0, c); setDirty(); renderList(); open(c.id);
   };
   renderPres(p); renderBrochure(p); renderCover(p); renderPhotos(p);
-  fillDatalists(p); renderMap(p);
+  fillDatalists(p); renderMap(p); syncObra();
+}
+
+// Estado de la obra: «En obra» pide el % de avance; «Sin empezar» pide el mes de inicio
+function syncObra() {
+  const sel = $('[data-f="estadoObra"]'); if (!sel) return;
+  const show = () => {
+    const v = sel.value, av = $('[data-f="avance"]')?.closest("label"), ini = $('[data-f="inicioObra"]')?.closest("label");
+    if (av) av.hidden = v === "Sin empezar";
+    if (ini) ini.hidden = v !== "Sin empezar";
+  };
+  sel.addEventListener("change", show); show();
 }
 
 /* ---------- ubicación: sugerencias y mapa ---------- */

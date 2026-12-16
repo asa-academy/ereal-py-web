@@ -97,7 +97,7 @@
       }
       const cells = vals.map((x, i) => {
         const f = fmt(m, x.v);
-        return `<td>${f === null ? '<span class="cmp__v na">Sin dato</span>' : `<span class="cmp__v">${f}</span>${x.calc || (m.fn && m.k !== "precioM2") ? ' <span class="cmp__calc">calculado</span>' : ""}${i === best ? '<span class="best">Mejor</span>' : ""}`}</td>`;
+        return `<td>${f === null ? '<span class="cmp__v na">Sin dato</span>' : `<span class="cmp__v">${f}</span>${x.calc || (m.fn && m.k !== "precioM2" && m.type !== "text") ? ' <span class="cmp__calc">calculado</span>' : ""}${i === best ? '<span class="best">Mejor</span>' : ""}`}</td>`;
       }).join("");
       rows += `<tr><th scope="row">${E.esc(m.label)}${m.unit && (m.type === "pct" || m.type === "num") ? `<small>${E.esc(m.unit)}</small>` : ""}</th>${cells}</tr>`;
     });

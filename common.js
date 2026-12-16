@@ -290,7 +290,11 @@
     { g: "Forma de pago", k: "contraEntrega", label: "Pago a la entrega", unit: "% del precio", type: "pct" },
     { g: "Obra y entrega", k: "entrega", label: "Entrega estimada", type: "text" },
     { g: "Obra y entrega", k: "meses", label: "Meses hasta la entrega", unit: "meses", type: "num", better: "low", fn: A("meses") },
-    { g: "Obra y entrega", k: "avance", label: "Avance de obra", unit: "%", type: "pct", better: "high" },
+    { g: "Obra y entrega", k: "avance", label: "Estado de la obra", type: "text", fn: (p) => {
+      const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Inicio de obra: " + MES[Number(m[2]) - 1] + " " + m[1] : "Obra sin empezar", calc: false }; }
+      return { v: num(p.avance) != null ? "En obra · " + num(p.avance).toLocaleString("es-ES") + " % de avance" : "", calc: false };
+    } },
     { g: "Obra y entrega", k: "unidades", label: "Unidades totales", type: "text" },
     { g: "Obra y entrega", k: "disponibles", label: "Unidades disponibles", type: "num" },
     { g: "Seguridad de la inversión", k: "fideicomiso", label: "Fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },

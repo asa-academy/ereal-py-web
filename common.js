@@ -301,10 +301,12 @@
     } },
     { g: "Obra y entrega", k: "unidades", label: "Unidades totales", type: "text" },
     { g: "Obra y entrega", k: "disponibles", label: "Unidades disponibles", type: "num" },
-    { g: "Seguridad de la inversión", k: "fideicomiso", label: "Fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },
+    { g: "Seguridad de la inversión", k: "fideicomiso", label: "Fideicomiso", help: "fideicomiso", type: "text", better: "rank", rank: { "Ambos (garantía y administración)": 2, "De garantía": 1, "De administración": 1, "No tiene": 0 } },
     { g: "Seguridad de la inversión", k: "permisoMunicipal", label: "Permiso municipal de obra", type: "text", better: "rank", rank: { "Aprobado": 2, "En trámite": 1, "No consta": 0 } },
     { g: "Seguridad de la inversión", k: "obrasEntregadas", label: "Proyectos ya entregados por la desarrolladora", type: "num", better: "high" },
     { g: "Seguridad de la inversión", k: "obrasEnConstruccion", label: "Proyectos de la desarrolladora en construcción o por empezar", type: "num" },
+    { g: "Producto", k: "segmento", label: "Segmento de calidad", type: "text", help: "segmento", better: "rank", rank: { AA: 5, A: 4, BBB: 3, BB: 2, B: 1 }, fn: (p) => ({ v: p.segmento ? p.segmento + (SEGMENTOS[p.segmento] ? " · " + SEGMENTOS[p.segmento] : "") : "", calc: false, r: p.segmento }) },
+    { g: "Producto", k: "servicios", label: "Servicios a menos de 1 km", unit: "lugares", type: "num", better: "high", fn: (p) => { const n = servItems(p).length; return { v: n || "", calc: false }; } },
     { g: "Producto", k: "superficie", label: "Superficie", unit: "m²", type: "text" },
     { g: "Producto", k: "tipologias", label: "Tipologías", type: "text" },
     { g: "Producto", k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
@@ -315,7 +317,32 @@
     return { v: p[m.k], calc: false };
   };
 
-  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME });
+
+  /* ---------- Segmento, ayudas y servicios a 1 km ---------- */
+  const SEGMENTOS = { AA: "Calidades premium +", A: "Calidad premium", BBB: "Calidad media / alta", BB: "Calidad media", B: "Calidad media baja" };
+  const HELP = {
+    fideicomiso: "Fideicomiso de garantía: el terreno y la obra quedan a nombre de una fiduciaria (un banco o una entidad autorizada) que los protege como garantía de los compradores; si la desarrolladora no cumple, ese patrimonio responde ante ellos.\n\nFideicomiso de administración: el dinero de los compradores entra en una cuenta separada que gestiona la fiduciaria y solo se usa para construir el edificio, según avanza la obra.\n\nCon los dos, el proyecto tiene la máxima protección: el terreno y los fondos están separados de la desarrolladora.",
+    segmento: "Escala de calidad de EReal PY:\nAA · Calidades premium +\nA · Calidad premium\nBBB · Calidad media / alta\nBB · Calidad media\nB · Calidad media baja\n\nTiene en cuenta acabados, materiales y amenities del edificio.",
+  };
+  const tipHTML = (k) => HELP[k] ? `<button type="button" class="tip" aria-label="¿Qué significa?">?<span class="tip__b" role="tooltip">${esc(HELP[k]).replace(/\n/g, "<br>")}</span></button>` : "";
+  const SERV_CATS = ["Transporte", "Ocio", "Restaurantes", "Supermercados", "Bancos", "Salud", "Educación"];
+  const SERV_ICON = { Transporte: "🚌", Ocio: "🌳", Restaurantes: "🍴", Supermercados: "🛒", Bancos: "🏦", Salud: "❤", Educación: "🎓" };
+  const servItems = (p) => (p && p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
+  function servicesHTML(p, id) {
+    const items = servItems(p); if (!items.length) return "";
+    const cats = SERV_CATS.filter((c) => items.some((x) => x.c === c));
+    const tabs = [`<button type="button" class="on" data-c="">Todos (${items.length})</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}">${esc(c)} (${items.filter((x) => x.c === c).length})</button>`)).join("");
+    const list = items.map((x) => `<div class="sv__i" data-c="${esc(x.c)}"><span class="sv__ic sv__ic--${SERV_CATS.indexOf(x.c)}">${SERV_ICON[x.c] || "•"}</span><span><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${x.d < 1000 ? Math.round(x.d / 10) * 10 + " m" : "1 km"}</small></span></div>`).join("");
+    return `<div class="sv" id="${id || "sv"}"><div class="sv__tabs">${tabs}</div><div class="sv__list">${list}</div><p class="sv__src">Lugares con nombre a menos de 1 km, según © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Puede faltar algún comercio.</p></div>`;
+  }
+  function servicesBind(root) {
+    if (!root) return;
+    root.querySelectorAll(".sv__tabs button").forEach((b) => b.addEventListener("click", () => {
+      root.querySelectorAll(".sv__tabs button").forEach((x) => x.classList.toggle("on", x === b));
+      const c = b.dataset.c; root.querySelectorAll(".sv__i").forEach((i) => { i.hidden = !!c && i.dataset.c !== c; });
+    }));
+  }
+  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, servicesHTML, servicesBind, servItems });
 
   // Aplica automáticamente los textos al cargar cualquier página
   load().then((c) => {

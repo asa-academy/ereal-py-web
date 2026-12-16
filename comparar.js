@@ -88,7 +88,7 @@
       if (m.g !== lastG) { rows += `<tr class="cmp__grp"><th colspan="${sel.length + 1}">${E.esc(m.g)}</th></tr>`; lastG = m.g; }
       let best = -1;
       if (m.better === "rank") {
-        const sc = vals.map((x) => m.rank[x.v] ?? null), ok = sc.filter((n) => n !== null), top = Math.max(...ok);
+        const sc = vals.map((x) => m.rank[x.r ?? x.v] ?? null), ok = sc.filter((n) => n !== null), top = Math.max(...ok);
         if (ok.length >= 2 && sc.filter((n) => n === top).length === 1) best = sc.indexOf(top);
       } else if (m.better) {
         const nums = vals.map((x) => (x.v === "" || x.v == null || isNaN(Number(x.v))) ? null : Number(x.v));
@@ -97,9 +97,9 @@
       }
       const cells = vals.map((x, i) => {
         const f = fmt(m, x.v);
-        return `<td>${f === null ? '<span class="cmp__v na">Sin dato</span>' : `<span class="cmp__v">${f}</span>${x.calc || (m.fn && m.k !== "precioM2" && m.type !== "text") ? ' <span class="cmp__calc">calculado</span>' : ""}${i === best ? '<span class="best">Mejor</span>' : ""}`}</td>`;
+        return `<td>${f === null ? '<span class="cmp__v na">Sin dato</span>' : `<span class="cmp__v">${f}</span>${x.calc || (m.fn && !["precioM2", "servicios", "segmento"].includes(m.k) && m.type !== "text") ? ' <span class="cmp__calc">calculado</span>' : ""}${i === best ? '<span class="best">Mejor</span>' : ""}`}</td>`;
       }).join("");
-      rows += `<tr><th scope="row">${E.esc(m.label)}${m.unit && (m.type === "pct" || m.type === "num") ? `<small>${E.esc(m.unit)}</small>` : ""}</th>${cells}</tr>`;
+      rows += `<tr><th scope="row">${E.esc(m.label)}${m.help ? E.tipHTML(m.help) : ""}${m.unit && (m.type === "pct" || m.type === "num") ? `<small>${E.esc(m.unit)}</small>` : ""}</th>${cells}</tr>`;
     });
     return `<div class="cmp__wrap"><table class="cmp__t"><thead><tr><th></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   }

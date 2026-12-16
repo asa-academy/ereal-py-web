@@ -141,3 +141,7 @@ details.more[open] summary{margin-bottom:14px}
 .mk img{width:40px;height:40px;border-radius:10px;border:3px solid #fff}
 .mk::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}
 .cmpinfo{background:#F7F9FC;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.svc{margin-top:14px;padding:12px 14px;border:1px solid #E3E8F0;border-radius:10px;background:#F7F9FC;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.svc b{color:#0B1F3A}
+.svc #svc-st{color:#5B6B82;flex:1;min-width:200px}
+.svc small{flex-basis:100%;color:#6B7A90;font-size:12px}

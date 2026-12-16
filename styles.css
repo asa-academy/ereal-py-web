@@ -566,3 +566,25 @@ h1,h2,h3{letter-spacing:-.01em}
   .cmp__head a{display:none}
   .cmpH{break-before:page}
 }
+
+/* ===== v16: ayuda «?», servicios a 1 km ===== */
+.tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;border-radius:50%;border:1px solid #9AA8BD;background:#fff;color:#5B6B82;font:700 10px/1 Inter,sans-serif;cursor:help;vertical-align:middle;padding:0}
+.tip:hover,.tip:focus{border-color:var(--coral);color:var(--coral);outline:none}
+.tip__b{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:300px;max-width:78vw;padding:12px 14px;border-radius:10px;background:var(--navy);color:#fff;font:400 12.5px/1.5 Inter,sans-serif;text-align:left;text-transform:none;letter-spacing:0;box-shadow:0 10px 30px rgba(11,31,58,.3);z-index:50;white-space:normal}
+.tip__b::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:var(--navy)}
+.tip:hover .tip__b,.tip:focus .tip__b,.tip:focus-within .tip__b{display:block}
+.cmp__t th[scope=row] .tip__b{left:0;transform:none}
+.cmp__t th[scope=row] .tip__b::after{left:12px;margin-left:0}
+.sv{margin-top:8px}
+.sv__tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sv__tabs button{border:0;background:#EEF1F6;color:var(--navy);border-radius:999px;padding:7px 13px;font:500 13px Inter,sans-serif;cursor:pointer}
+.sv__tabs button.on{background:var(--navy);color:#fff}
+.sv__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sv__i{display:flex;align-items:center;gap:12px;border:1px solid #E3E8F0;border-radius:12px;padding:11px 13px;background:#fff}
+.sv__i[hidden]{display:none}
+.sv__i b{display:block;font-weight:600;font-size:14px;color:var(--navy);line-height:1.3}
+.sv__i small{color:#6B7A90;font-size:12px}
+.sv__ic{flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:#EEF1F6}
+.sv__ic--0{background:#FFF6E0}.sv__ic--1{background:#E6F6EE}.sv__ic--2{background:#FFEDE6}.sv__ic--3{background:#E8F7EA}.sv__ic--4{background:#F1EAFE}.sv__ic--5{background:#FDE8EC}.sv__ic--6{background:#E6EFFD}
+.sv__src{margin:12px 0 0;font-size:12px;color:#6B7A90}
+.sv__src a{color:inherit}

@@ -111,7 +111,9 @@
       if (yt) blocks += `<h3 class="pd__sub">Vídeo del proyecto</h3><div class="pd__video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo" allowfullscreen loading="lazy"></iframe></div>`;
       const addr = p.direccion || [p.zona, p.ciudad, "Paraguay"].filter(Boolean).join(", ");
       if (addr) blocks += `<h3 class="pd__sub">Ubicación</h3><p class="pd__addr">${E.esc(addr)}</p><div class="pd__map"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=${encodeURIComponent(E.hasPos(p) ? p.lat + "," + p.lng : addr)}&z=15&output=embed"></iframe></div>`;
+      if (E.servItems(p).length) blocks += `<h3 class="pd__sub">Qué hay cerca (1 km)</h3>${E.servicesHTML(p, "pd-sv")}`;
       $("#pd-blocks").innerHTML = blocks;
+      E.servicesBind(document.getElementById("pd-sv"));
 
       // Galería
       const fotos = (p.fotos || []).length ? p.fotos : ["/linen.jpg"];

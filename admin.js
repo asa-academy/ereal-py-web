@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", fideicomiso: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", obrasEnConstruccion: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
+    lat: "", lng: "", segmento: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", fideicomiso: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", obrasEnConstruccion: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -152,6 +152,7 @@ const LOC = [
 ];
 // Datos que usa la página Comparar (los vacíos salen como «Sin dato»)
 const CMP = [
+  ["segmento", "Segmento de calidad", "select:|(sin definir),AA|AA · Calidades premium +,A|A · Calidad premium,BBB|BBB · Calidad media / alta,BB|BB · Calidad media,B|B · Calidad media baja", ""],
   ["precioM2", "Precio por m² del proyecto (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
   ["precioZonaM2", "m² de pisos terminados en la zona (US$)", "number", "", "Ej.: 1800 · clave para plusvalía"],
   ["revalAnual", "Subida anual estimada de la zona (%)", "number", "", "Ej.: 3"],
@@ -167,7 +168,7 @@ const CMP = [
   ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
   ["inicioObra", "Mes de inicio de obra", "month", "", ""],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
-  ["fideicomiso", "Fideicomiso", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
+  ["fideicomiso", "Fideicomiso (garantía: el terreno y la obra protegen a los compradores · administración: el dinero se usa solo para la obra)", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
   ["permisoMunicipal", "Permiso municipal de obra", "select:,Aprobado,En trámite,No consta", ""],
   ["obrasEntregadas", "Proyectos ya entregados por la desarrolladora", "number", "", "Ej.: 4"],
   ["obrasEnConstruccion", "Proyectos de la desarrolladora en construcción (incluye pre pozo y por empezar)", "number", "", "Ej.: 2"],
@@ -189,8 +190,8 @@ function fieldHTML(p, [k, label, type, span, ph]) {
   let input, help = "";
   if (type.startsWith("select:")) {
     const opts = type.slice(7).split(",");
-    if (v && !opts.includes(v)) opts.push(v);
-    input = `<select data-f="${k}">${opts.map((o) => `<option value="${esc(o)}" ${o === v ? "selected" : ""}>${esc(o || "(nada)")}</option>`).join("")}</select>`;
+    if (v && !opts.some((o) => o.split("|")[0] === v)) opts.push(v);
+    input = `<select data-f="${k}">${opts.map((o) => { const [val, lab] = o.split("|"); return `<option value="${esc(val)}" ${val === v ? "selected" : ""}>${esc(lab || val || "(nada)")}</option>`; }).join("")}</select>`;
   } else if (type.startsWith("textarea")) {
     input = `<textarea data-f="${k}" rows="${type === "textarea-big" ? 10 : 3}" placeholder="${type === "textarea-big" ? "" : esc(ph || "")}">${esc(v)}</textarea>`;
     if (type === "textarea-big") help = ph;
@@ -279,10 +280,12 @@ function open(id) {
       <div class="amap__bar"><input id="amap-q" placeholder="Busca una dirección o pega un enlace de Google Maps"><button class="ghost" id="amap-go">Buscar</button></div>
       <div class="amap" id="amap"></div>
       <div class="amap__pos" id="amap-pos"></div>
+      <div class="svc"><b>Servicios a 1 km</b> <span id="svc-st"></span> <button class="ghost" id="svc-go">Buscar servicios cerca</button>
+        <small>Se buscan solos al marcar la ubicación (OpenStreetMap). Salen en la presentación («Qué hay cerca») y en la página Comparar.</small></div>
     </div>
 
     <div class="card"><h3>5 · Datos para comparar</h3>
-      <p class="cmpinfo">Estos datos alimentan la página <b>Comparar</b>, sus gráficos y el informe PDF. Con el <b>m² de la zona</b>, la <b>subida anual</b> y el <b>alquiler</b>, la web calcula sola el valor a la entrega, la plusvalía, la rentabilidad neta y lo que genera cada 10.000 US$. Los vacíos salen como «Sin dato».</p>
+      <p class="cmpinfo">Estos datos alimentan la página <b>Comparar</b>, sus gráficos y el informe PDF. Con el <b>m² de la zona</b>, la <b>subida anual</b> y el <b>alquiler</b>, la web calcula sola el valor a la entrega, la plusvalía, la rentabilidad neta y la ganancia estimada en dólares. Los vacíos salen como «Sin dato».</p>
       <div class="grid">${CMP.map((f) => fieldHTML(p, f)).join("")}</div>
     </div>
 
@@ -316,7 +319,7 @@ function open(id) {
     data.properties.splice(data.properties.indexOf(p) + 1, 0, c); setDirty(); renderList(); open(c.id);
   };
   renderPres(p); renderBrochure(p); renderCover(p); renderPhotos(p);
-  fillDatalists(p); renderMap(p); syncObra();
+  fillDatalists(p); renderMap(p); syncObra(); svcPaint(p); $("#svc-go").onclick = () => fetchServices(p, true);
 }
 
 // Estado de la obra: «En obra» pide el % de avance; «Sin empezar» pide el mes de inicio
@@ -338,6 +341,53 @@ function fillDatalists(p) {
   if (dc) dc.innerHTML = uniq(data.properties.map((x) => x.ciudad)).map((s) => `<option value="${esc(s)}">`).join("");
   const c = String(p.ciudad || "").trim().toLowerCase();
   if (dz) dz.innerHTML = uniq(data.properties.filter((x) => !c || String(x.ciudad || "").trim().toLowerCase() === c).map((x) => x.zona)).map((s) => `<option value="${esc(s)}">`).join("");
+}
+
+/* ---------- Servicios a 1 km (OpenStreetMap / Overpass) ---------- */
+let svcT = null;
+function svcPaint(p) {
+  const st = $("#svc-st"); if (!st) return;
+  const it = p.servicios && Array.isArray(p.servicios.items) ? p.servicios.items : null;
+  if (!it) { st.textContent = isFinite(parseFloat(p.lat)) ? "· aún sin buscar" : "· marca primero la ubicación"; return; }
+  const by = {}; it.forEach((x) => { by[x.c] = (by[x.c] || 0) + 1; });
+  st.textContent = `· ${it.length} lugares (` + Object.entries(by).map(([c, n]) => `${c} ${n}`).join(", ") + `) · ${p.servicios.fecha || ""}`;
+}
+async function fetchServices(p, manual) {
+  const lat = parseFloat(p.lat), lng = parseFloat(p.lng);
+  if (!isFinite(lat) || !isFinite(lng)) { if (manual) toast("Marca primero la ubicación en el mapa.", "bad"); return; }
+  const st = $("#svc-st"); if (st && current === p.id) st.textContent = "· buscando…";
+  const A = `(around:1000,${lat},${lng})`;
+  const q = `[out:json][timeout:25];(nwr${A}["amenity"~"^(restaurant|fast_food|cafe|bank|pharmacy|hospital|clinic|doctors|dentist|school|university|college|kindergarten|fuel|bus_station|cinema|theatre)$"]["name"];nwr${A}["shop"~"^(supermarket|mall|convenience)$"]["name"];nwr${A}["leisure"~"^(park|fitness_centre|sports_centre|playground|stadium)$"]["name"];nwr${A}["highway"="bus_stop"]["name"];nwr${A}["tourism"~"^(attraction|museum)$"]["name"];);out center tags;`;
+  const cat = (t) => {
+    const a = t.amenity, s = t.shop;
+    if (["fuel", "bus_station"].includes(a) || t.highway === "bus_stop") return "Transporte";
+    if (["restaurant", "fast_food", "cafe"].includes(a)) return "Restaurantes";
+    if (["supermarket", "convenience"].includes(s)) return "Supermercados";
+    if (a === "bank") return "Bancos";
+    if (["pharmacy", "hospital", "clinic", "doctors", "dentist"].includes(a)) return "Salud";
+    if (["school", "university", "college", "kindergarten"].includes(a)) return "Educación";
+    return "Ocio";
+  };
+  const R = 6371000, rad = Math.PI / 180;
+  const dist = (a, b) => { const dp = (a - lat) * rad, dl = (b - lng) * rad; const h = Math.sin(dp / 2) ** 2 + Math.cos(lat * rad) * Math.cos(a * rad) * Math.sin(dl / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+  let j = null;
+  for (const ep of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+    try { const r = await fetch(ep, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "content-type": "application/x-www-form-urlencoded" } }); if (r.ok) { j = await r.json(); break; } } catch (e) {}
+  }
+  if (!j) { if (st && current === p.id) st.textContent = "· no se pudo consultar OpenStreetMap, prueba otra vez"; if (manual) toast("OpenStreetMap no respondió. Prueba en un minuto.", "bad"); return; }
+  const seen = new Map();
+  (j.elements || []).forEach((e) => {
+    const t = e.tags || {}, n = (t.name || "").trim(); if (!n) return;
+    const la = e.lat ?? (e.center && e.center.lat), lo = e.lon ?? (e.center && e.center.lon); if (la == null) return;
+    const c = cat(t), d = Math.round(dist(la, lo)); if (d > 1000) return;
+    const key = c + "|" + n.toLowerCase();
+    if (!seen.has(key) || seen.get(key).d > d) seen.set(key, { c, n, d });
+  });
+  const per = {}; const items = [...seen.values()].sort((a, b) => a.d - b.d).filter((x) => (per[x.c] = (per[x.c] || 0) + 1) <= 15);
+  p.servicios = { lat, lng, fecha: new Date().toISOString().slice(0, 10), items };
+  setDirty();
+  if (current === p.id) svcPaint(p);
+  if (manual) toast(`${items.length} lugares encontrados a menos de 1 km. Pulsa «Guardar cambios».`, "ok");
 }
 let amap = null;
 function renderMap(p) {
@@ -362,6 +412,7 @@ function renderMap(p) {
     else mk.setLatLng([p.lat, p.lng]);
     if (zoom) amap.setView([p.lat, p.lng], zoom);
     paint();
+    clearTimeout(svcT); svcT = setTimeout(() => fetchServices(p), 1200);
   };
   if (has) { mk = L.marker([p.lat, p.lng], { icon, draggable: true }).addTo(amap); mk.on("dragend", () => { const ll = mk.getLatLng(); place(ll.lat, ll.lng); }); }
   amap.on("click", (e) => place(e.latlng.lat, e.latlng.lng));

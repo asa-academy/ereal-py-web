@@ -139,7 +139,7 @@ const CARD = [
   ["tipo", "Tipo", "select:Departamento,Monoambiente,Dúplex,Casa,Terreno,Oficina,Local comercial,Edificio", ""],
   ["precio", "Precio desde, en dólares US$ (solo números)", "number", "", "Vacío = «Consultar precio»"],
   ["precioPrefijo", "Delante del precio", "select:desde,,a partir de", ""],
-  ["entrega", "Entrega", "text", "", "Ej.: Q4 2027"],
+  ["entrega", "Entrega (se guarda como trimestre: abril 2030 → Q2 2030)", "text", "", "Ej.: Q4 2027 o abril 2030"],
   ["unidades", "Unidades totales", "text", "", "Ej.: 48"],
   ["superficie", "Superficie (m²)", "text", "", "Ej.: 45 – 120"],
   ["dormitorios", "Dormitorios", "text", "", "Ej.: 1 a 3"],
@@ -297,11 +297,13 @@ function open(id) {
       <div class="grid" style="margin-top:16px">${SIMPLE.map((f) => fieldHTML(p, f)).join("")}</div>
     </details>
   `;
+  const ent = $('[data-f="entrega"]', ed); if (ent) ent.addEventListener("change", () => { ent.value = toQuarter(ent.value); });
   $$("[data-f]", ed).forEach((el) => el.addEventListener("input", () => {
     const k = el.dataset.f; let v = el.value;
     if (k === "precio") v = v === "" ? null : Number(v);
     else if (el.type === "number") v = v === "" ? "" : Number(v);
     if (k === "caracteristicas") v = v.split("\n").map((s) => s.trim()).filter(Boolean);
+    if (k === "entrega") v = toQuarter(v);
     p[k] = v; setDirty();
     if (k === "mesesEntrega") p.mesesEntregaDesde = v === "" ? "" : new Date().toISOString().slice(0, 7) + "-01"; // baja 1 cada día 1 de mes
     if (k === "ciudad") fillDatalists(p);
@@ -342,6 +344,23 @@ function fillDatalists(p) {
   if (dc) dc.innerHTML = uniq(data.properties.map((x) => x.ciudad)).map((s) => `<option value="${esc(s)}">`).join("");
   const c = String(p.ciudad || "").trim().toLowerCase();
   if (dz) dz.innerHTML = uniq(data.properties.filter((x) => !c || String(x.ciudad || "").trim().toLowerCase() === c).map((x) => x.zona)).map((s) => `<option value="${esc(s)}">`).join("");
+}
+
+
+/* ---------- Entrega: siempre como «Q2 2030» ---------- */
+const MESES = { ene: 1, feb: 2, mar: 3, abr: 4, may: 5, jun: 6, jul: 7, ago: 8, sep: 9, set: 9, oct: 10, nov: 11, dic: 12, jan: 1, apr: 4, aug: 8, dec: 12 };
+function toQuarter(s) {
+  const t = String(s || "").trim(); if (!t) return t;
+  if (/^Q[1-4]\s+\d{4}$/i.test(t)) return t.toUpperCase().replace(/\s+/, " ");
+  const y = (t.match(/(20\d{2})/) || [])[1]; if (!y) return t;
+  let m = null;
+  const q = t.match(/\b([1-4])\s*(?:º|°|er|do|ro|to)?\s*(?:t|trim(?:estre)?)\b/i) || t.match(/\bq\s*([1-4])\b/i);
+  if (q) return `Q${q[1]} ${y}`;
+  const names = [...t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").matchAll(/\b(ene|feb|mar|abr|may|jun|jul|ago|sep|set|oct|nov|dic|jan|apr|aug|dec)[a-z]*/g)].map((x) => MESES[x[1]]);
+  if (names.length) m = names[names.length - 1];
+  if (!m) { const n = t.match(/\b(\d{1,2})\s*[\/\-.]\s*20\d{2}\b/) || t.match(/\b20\d{2}\s*[\/\-.]\s*(\d{1,2})\b/); if (n) m = Number(n[1]); }
+  if (!m || m < 1 || m > 12) return t;
+  return `Q${Math.ceil(m / 3)} ${y}`;
 }
 
 /* ---------- Servicios a 1 km (OpenStreetMap / Overpass) ---------- */
@@ -634,6 +653,7 @@ async function start() {
   data = await loadData();
   data.site = data.site || {}; data.properties = data.properties || [];
   // meses hasta la entrega: muestra el valor ya descontado (baja 1 cada día 1 de mes)
+  data.properties.forEach((p) => { if (p.entrega) p.entrega = toQuarter(p.entrega); });
   data.properties.forEach((p) => {
     if (p.mesesEntrega === "" || p.mesesEntrega == null || !p.mesesEntregaDesde) return;
     const d = new Date(String(p.mesesEntregaDesde).slice(0, 7) + "-15T12:00:00"); if (isNaN(d)) return;

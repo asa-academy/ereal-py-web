@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}
 .burger{color:inherit}
 
 /* HERO */
-.topImage{position:relative;height:100vh;min-height:620px;max-height:1031px;overflow:hidden;color:#fff;background:#222}
+.topImage{position:relative;z-index:5;height:100vh;min-height:620px;max-height:1031px;overflow:visible;color:#fff;background:#222}
 .topImage__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .topImage__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.08) 30%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.3) 100%)}
 .topImage__content{position:absolute;left:0;right:0;top:50%;transform:translateY(-10%);text-align:center;padding:0 4%}
@@ -305,7 +305,7 @@ body.inner{background:var(--cream)}
 .btn-gold--full{display:block;width:100%}
 
 /* ===== Página Comprar ===== */
-.listHero{position:relative;height:460px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff;text-align:center}
+.listHero{position:relative;z-index:5;height:460px;display:flex;align-items:center;justify-content:center;overflow:visible;color:#fff;text-align:center}
 .listHero__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .listHero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.35))}
 .listHero__in{position:relative;z-index:2;width:min(980px,92%)}
@@ -435,7 +435,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .loc.open .loc__btn svg{transform:rotate(180deg)}
 .loc__val{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .loc__val.ph{color:#7A879A}
-.loc__panel{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(11,31,58,.25);padding:8px;max-height:340px;overflow:auto;display:none}
+.loc__panel{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(11,31,58,.25);padding:8px;max-height:min(340px,60vh);overflow-y:auto;overscroll-behavior:contain;display:none}
 .loc.open .loc__panel{display:block}
 .loc__panel button{display:block;width:100%;border:0;background:none;text-align:left;font:15px var(--sans);color:var(--text);padding:9px 12px;border-radius:8px;cursor:pointer}
 .loc__panel button:hover,.loc__panel button.on{background:var(--hielo)}

@@ -282,7 +282,11 @@
     { g: "Alquiler de larga duración", k: "bruta", label: "Rentabilidad bruta", unit: "% anual", type: "pct", better: "high", fn: A("bruta") },
     { g: "Alquiler de larga duración", k: "neta", label: "Rentabilidad neta", unit: "% anual", type: "pct", better: "high", fn: A("neta") },
     { g: "Alquiler de larga duración", k: "total", label: "Rentabilidad total (renta + revalorización)", unit: "% anual", type: "pct", better: "high", fn: A("total") },
-    { g: "Alquiler de larga duración", k: "expensas", label: "Expensas estimadas", unit: "US$/m² al mes", type: "money", dec: 2, better: "low" },
+    { g: "Alquiler de larga duración", k: "expensas", label: "Expensas estimadas", type: "text", fn: (p) => {
+      const s = String(p.expensas ?? "").trim(); if (!s) return { v: "", calc: false };
+      const t = /^\d+([.,]\d+)?$/.test(s) ? Number(s.replace(",", ".")).toLocaleString("es-ES", { maximumFractionDigits: 2 }) : s.replace(/(\d)\.(\d)/g, "$1,$2");
+      return { v: t.replace(/\s*(us\$|\$|usd)?\s*(x|por|\/)?\s*m²?\s*$/i, "") + " US$/m² al mes", calc: false };
+    } },
     { g: "Por cada 10.000 US$ invertidos", k: "plus10k", label: "Plusvalía hasta la entrega", type: "money", better: "high", fn: A("plus10k") },
     { g: "Por cada 10.000 US$ invertidos", k: "renta10k", label: "Renta neta al año", type: "money", better: "high", fn: A("renta10k") },
     { g: "Forma de pago", k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },

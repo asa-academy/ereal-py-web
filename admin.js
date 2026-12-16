@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
+    lat: "", lng: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", fideicomiso: "", desarrolladora: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -159,7 +159,7 @@ const CMP = [
   ["alquiler", "Alquiler larga duración estimado (US$/mes)", "number", "", "Ej.: 450"],
   ["rentabilidad", "Rentabilidad bruta (% anual)", "number", "", "Vacío = se calcula con el alquiler"],
   ["revalorizacion", "Plusvalía a la entrega (%) · opcional", "number", "", "Vacío = se calcula sola"],
-  ["expensas", "Expensas estimadas (US$ por m² al mes)", "number", "", "Ej.: 1,5"],
+  ["expensas", "Expensas estimadas (US$ por m² al mes)", "text", "", "Ej.: 1,4 a 1,8"],
   ["entrada", "Entrada para reservar (% del precio)", "number", "", "Ej.: 20"],
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
   ["contraEntrega", "Pago a la entrega (% del precio)", "number", "", "Ej.: 30"],

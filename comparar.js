@@ -22,13 +22,17 @@
   const TNAME = Object.fromEntries(TIPOS);
   let tipo = params.has("t") ? (params.get("t") || null) : undefined, tipoUser = params.has("t");   // null = unidad más económica; undefined = elegir sola
   const hasT = (p, k) => { const t = p.tipos && p.tipos[k]; return !!(t && Number(t.precio) > 0); };
-  function view(p) {
-    if (!tipo) return p;
-    if (!hasT(p, tipo)) return { ...p, _noTipo: TNAME[tipo], precio: null, precioM2: "", alquiler: "", rentabilidad: "", revalorizacion: "", superficie: "", disponibles: "" };
-    const t = p.tipos[tipo], pr = Number(t.precio), m2 = Number(String(t.m2 || "").replace(",", "."));
+  const cheapT = (p) => TIPOS.map(([k]) => k).filter((k) => hasT(p, k)).sort((a, b) => Number(p.tipos[a].precio) - Number(p.tipos[b].precio))[0];
+  function applyT(p, k, label) {
+    const t = p.tipos[k], pr = Number(t.precio), m2 = Number(String(t.m2 || "").replace(",", "."));
     return { ...p, precio: pr, precioM2: m2 > 0 ? Math.round(pr / m2) : p.precioM2, superficie: m2 > 0 ? String(t.m2) : p.superficie,
       disponibles: t.disp !== "" && t.disp != null ? t.disp : p.disponibles, precioZonaM2: Number(t.zona) || p.precioZonaM2,
-      alquiler: Number(t.alq) || "", rentabilidad: "", revalorizacion: "", tipologias: TNAME[tipo] };
+      alquiler: Number(t.alq) || "", rentabilidad: "", revalorizacion: "", tipologias: label };
+  }
+  function view(p) {
+    if (!tipo) { const k = cheapT(p); return k ? applyT(p, k, TNAME[k] + " (la más económica)") : p; }
+    if (!hasT(p, tipo)) return { ...p, _noTipo: TNAME[tipo], precio: null, precioM2: "", alquiler: "", rentabilidad: "", revalorizacion: "", superficie: "", disponibles: "" };
+    return applyT(p, tipo, TNAME[tipo]);
   }
   function tabs(sel) {
     const avail = TIPOS.filter(([k]) => sel.some((p) => hasT(p, k)));

@@ -14,14 +14,54 @@ burger.addEventListener("click", () => {
 });
 nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("open"); onScroll(); }));
 
-// Slider
+// Slider: cinta continua que se desplaza sola hacia la izquierda (pausa al pasar el ratón o tocar)
 const track = $("#sl-track");
-const step = () => track.querySelector(".pcard").offsetWidth + 30;
-$("#sl-prev").addEventListener("click", () => track.scrollBy({ left: -step() }));
-$("#sl-next").addEventListener("click", () => {
-  if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 5) track.scrollTo({ left: 0 });
-  else track.scrollBy({ left: step() });
-});
+const belt = document.createElement("div"); belt.className = "slider__belt";
+belt.append(...track.children); track.append(belt); track.classList.add("is-belt");
+let off = 0, setW = 0, paused = false, nudge = 0, last = 0, drag = null;
+const SPEED = 40;   // píxeles por segundo
+const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const gap = () => parseFloat(getComputedStyle(belt).columnGap || getComputedStyle(belt).gap) || 30;
+const step = () => { const c = belt.querySelector(".pcard"); return c ? c.offsetWidth + gap() : 300; };
+function buildBelt() {
+  belt.querySelectorAll("[data-clone]").forEach((n) => n.remove());
+  const orig = [...belt.children];
+  if (!orig.length) return;
+  setW = orig.reduce((w, n) => w + n.offsetWidth + gap(), 0);
+  // copias suficientes para que nunca quede hueco
+  let copies = 0;
+  while (copies === 0 || setW * (copies + 1) < track.clientWidth + setW) {
+    orig.forEach((n) => { const c = n.cloneNode(true); c.dataset.clone = "1"; c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; belt.append(c); });
+    copies++; if (copies > 10) break;
+  }
+  off = ((off % setW) + setW) % setW;
+}
+function frame(t) {
+  const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+  if (setW && !drag) {
+    if (nudge) { const d = nudge * Math.min(1, dt * 6); off += d; nudge -= d; if (Math.abs(nudge) < 0.5) nudge = 0; }
+    else if (!paused && !reduce) off += SPEED * dt;
+    off = ((off % setW) + setW) % setW;
+  }
+  belt.style.transform = `translate3d(${-off}px,0,0)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+track.addEventListener("mouseenter", () => { paused = true; });
+track.addEventListener("mouseleave", () => { paused = false; });
+track.addEventListener("focusin", () => { paused = true; });
+track.addEventListener("focusout", () => { paused = false; });
+$("#sl-prev").addEventListener("click", () => { nudge -= step(); });
+$("#sl-next").addEventListener("click", () => { nudge += step(); });
+// arrastrar con el dedo o el ratón
+track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; drag = { x: e.clientX, o: off, moved: false }; });
+window.addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) drag.moved = true; off = drag.o - dx; });
+window.addEventListener("pointerup", () => { if (drag) { const m = drag.moved; drag = null; if (m) { track.dataset.dragged = "1"; setTimeout(() => delete track.dataset.dragged, 50); } } });
+track.addEventListener("click", (e) => { if (track.dataset.dragged) { e.preventDefault(); e.stopPropagation(); } }, true);
+track.addEventListener("dragstart", (e) => e.preventDefault());
+window.addEventListener("resize", () => buildBelt());
+window.addEventListener("load", () => buildBelt());
+buildBelt();
 
 // Interés preseleccionado
 const cInteres = $("#c-interes");
@@ -47,7 +87,7 @@ document.addEventListener("ereal:content", (ev) => {
   paintLoc({ ...c, _final: true });
   const dest = pub.filter((p) => p.destacada);
   const list = [...dest, ...pub.filter((p) => !p.destacada)].slice(0, 8);   // destacadas primero, luego el resto
-  if (list.length) track.innerHTML = list.map(E.slideCard).join("");
+  if (list.length) { belt.innerHTML = list.map(E.slideCard).join(""); buildBelt(); belt.querySelectorAll("img").forEach((i) => i.addEventListener("load", buildBelt, { once: true })); }
   const obra = pub.filter((p) => p.obraNueva).slice(0, 6);
   const grid = $("#obra-grid");
   if (grid) { if (obra.length) grid.innerHTML = obra.map(E.newCard).join(""); else grid.closest("section").style.display = "none"; }

@@ -209,7 +209,7 @@
   const firstNum = (s) => { const m = String(s ?? "").replace(/\./g, "").replace(",", ".").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
   const num = (v) => (v === "" || v == null || isNaN(Number(v))) ? null : Number(v);
   // Supuestos del análisis (se explican en la página)
-  const ASSUME = { gastosVenta: 0, gastosCompra: 0.03, vacancia: 1, admin: 0, impMant: 0.003, ipc: 0.035, prima: 10 };
+  const ASSUME = { gastosVenta: 0, gastosCompra: 0.03, vacancia: 1, admin: 0.08, impMant: 0.003, ipc: 0.035, prima: 10 };
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   // «Q2 2029», «2T 2029», «diciembre 2027», «2028» → meses que faltan
   function monthsTo(txt) {

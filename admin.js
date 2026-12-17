@@ -360,7 +360,7 @@ function fillDatalists(p) {
 
 /* ---------- Datos por tipología ---------- */
 const TIPOS_ADM = [["mono", "Monoambiente"], ["d1", "1 dormitorio"], ["d2", "2 dormitorios"], ["d3", "3 dormitorios"]];
-const TCOLS = [["m2", "m²", "Ej.: 32"], ["precio", "Precio desde (US$)", "Ej.: 45100"], ["disp", "Disponibles", "Ej.: 12"], ["zona", "m² terminados recientes en la zona (US$)", "Ej.: 1570"], ["alq", "Alquiler hoy (US$/mes)", "Ej.: 500"]];
+const TCOLS = [["m2", "m²", "Ej.: 32"], ["precio", "Precio desde (US$)", "Ej.: 45100"], ["disp", "Disponibles", "Ej.: 12"], ["zona", "m² terminados recientes en la zona (US$)", "Ej.: 1570"], ["alq", "Alquiler hoy (US$/mes)", "Ej.: 500"], ["plus", "Plusvalía fija (%) · vacío = la general", "Opcional"]];
 function tiposHTML(p) {
   const t = p.tipos || {};
   return `<div class="tpw"><table class="tpt"><thead><tr><th></th>${TCOLS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>${TIPOS_ADM.map(([k, l]) => `<tr><th>${esc(l)}</th>${TCOLS.map(([c, , ph]) => `<td><input type="number" step="any" min="0" data-tp="${k}.${c}" value="${t[k] && t[k][c] != null ? esc(String(t[k][c])) : ""}" placeholder="${esc(ph)}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

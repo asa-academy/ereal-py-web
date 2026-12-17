@@ -361,7 +361,7 @@
     ["💻", /cowork|co-work|oficina|business/i], ["🔥", /quincho|parrill|barbacoa|bbq|gourmet|asador/i], ["☀️", /sol[aá]rium|deck|terraza|rooftop|azotea|mirador|sky/i],
     ["🌳", /jard[ií]n|verde|parque|huerta/i], ["🎮", /juego|kids|niñ|infantil|cine|media|lounge|sal[oó]n|sum\b|eventos|bar\b|resto/i],
     ["🧺", /lavander|laundry/i], ["🐾", /pet|mascota/i], ["🚗", /cochera|estacionamiento|parking|garaje/i], ["🛡️", /seguridad|monitoreo|vigilancia|cctv|control de acceso/i],
-    ["⚡", /generador|energ|solar|carga/i], ["🛒", /local|comercial|minimarket|store|cajero/i], ["🔑", /domotic|smart|inteligente|bauler|dep[oó]sito/i],
+    ["⚡", /generador|energ|solar|carga/i], ["🛒", /local|comercial|minimarket|store|cajero/i], ["🔑", /dom[oó]tic|domotiz|smart|inteligente|bauler|dep[oó]sito/i],
   ];
   function amenities(p) {
     const raw = Array.isArray(p.caracteristicas) ? p.caracteristicas : String(p.caracteristicas || "").split(/\n|;/);

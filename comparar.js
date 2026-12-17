@@ -10,6 +10,7 @@
     if (v === "" || v === null || v === undefined || (Array.isArray(v) && !v.length)) return null;
     if (m.type === "money") return isNaN(Number(v)) ? E.esc(v) : E.money(v, m.dec || 0) + (m.unit === "US$/m²" ? "/m²" : m.unit === "US$/mes" ? "/mes" : m.unit === "US$/m² al mes" ? "/m² al mes" : "");
     if (m.type === "pct") return isNaN(Number(v)) ? E.esc(v) : pct(v);
+    if (m.type === "num" && v !== "" && !isNaN(Number(v))) return Number(v).toLocaleString("es-ES", { maximumFractionDigits: 1 });
     if (m.type === "list") return `<span class="cmp__chips">${(Array.isArray(v) ? v : String(v).split(/\n|,/)).map((s) => s.trim()).filter(Boolean).map((s) => `<span>${E.esc(s)}</span>`).join("")}</span>`;
     if (m.k === "superficie" && !/m²|m2/.test(v)) return E.esc(v) + " m²";
     return E.esc(v);

@@ -125,7 +125,7 @@ $("#add").addEventListener("click", () => {
     id: uniqueId("nueva-propiedad-" + Date.now().toString(36).slice(-4)), ref: nextRef(), titulo: "", estado: "Preventa", tipo: "Departamento",
     zona: "", ciudad: "Asunción", precio: null, precioPrefijo: "desde", entrega: "", unidades: "", superficie: "", dormitorios: "", banos: "",
     tipologias: "", resumen: "", descripcion: "", caracteristicas: [], fotos: [], brochure: "", brochureNombre: "", video: "", direccion: "",
-    lat: "", lng: "", segmento: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", seguridad24: "", demCrec: "", demHogares: "", demHabitantes: "", demDeptos: "", demPersonas: "", fideicomiso: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", obrasEnConstruccion: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
+    lat: "", lng: "", segmento: "", precioM2: "", avance: "", entrada: "", cuotas: "", contraEntrega: "", alquiler: "", rentabilidad: "", revalorizacion: "", expensas: "1,4 a 1,8", disponibles: "", alquilerTemporal: "", seguridad24: "", demLectura: "", demHabitantes: "", demPersonas: "", fideicomiso: "", precioZonaM2: "", revalAnual: "", mesesEntrega: "", permisoMunicipal: "", obrasEntregadas: "", obrasEnConstruccion: "", fuenteDatos: "", estadoObra: "", inicioObra: "",
     destacada: false, obraNueva: true, publicada: false, presentacion: "", presentacionNombre: "", presentacionRequiere: [], presentacionArchivos: [],
   };
   data.properties.unshift(p); setDirty(); open(p.id); renderList();
@@ -175,10 +175,8 @@ const CMP = [
   ["obrasEnConstruccion", "Proyectos de la desarrolladora en construcción (incluye pre pozo y por empezar)", "number", "", "Ej.: 2"],
   ["alquilerTemporal", "¿Permite alquiler temporal (Airbnb)?", "select:,Sí,No,Consultar", ""],
   ["seguridad24", "Seguridad 24/7 presencial", "select:,Sí,No,Consultar", ""],
-  ["demCrec", "Demanda · crecimiento de la población al año (%)", "number", "", "Censo INE 2002–2022 · ej.: 1,7"],
-  ["demHogares", "Demanda · hogares nuevos al año", "number", "", "Habitantes ganados al año ÷ personas por vivienda"],
+  ["demLectura", "Demanda · lectura de la zona (sale en Comparar)", "text", "s2", "Ej.: Zona en crecimiento, poca oferta de departamentos"],
   ["demHabitantes", "Demanda · habitantes del distrito (Censo 2022)", "number", "", "Ej.: 259705"],
-  ["demDeptos", "Demanda · departamentos sobre el total de viviendas (%)", "number", "", "Ej.: 2"],
   ["demPersonas", "Demanda · personas por vivienda", "number", "", "Ej.: 3,8"],
   ["fuenteDatos", "Fuente de los datos de mercado", "text", "s2", "Ej.: InfoCasas y Capadei, dic. 2026"],
   ["tipologias", "Tipologías", "text", "s2", "Ej.: Monoambientes, 1 y 2 dormitorios"],

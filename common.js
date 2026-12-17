@@ -313,10 +313,8 @@
     { g: "Seguridad de la inversión", k: "permisoMunicipal", label: "Permiso municipal de obra", type: "text", better: "rank", rank: { "Aprobado": 2, "En trámite": 1, "No consta": 0 } },
     { g: "Seguridad de la inversión", k: "obrasEntregadas", label: "Proyectos ya entregados por la desarrolladora", type: "num", better: "high" },
     { g: "Seguridad de la inversión", k: "obrasEnConstruccion", label: "Proyectos de la desarrolladora en construcción o por empezar", type: "num" },
-    { g: "Demanda de la zona (Censo 2022)", k: "demCrec", label: "Crecimiento de la población al año (2002–2022)", help: "demanda", unit: "%", type: "pct", better: "high" },
-    { g: "Demanda de la zona (Censo 2022)", k: "demHogares", label: "Hogares nuevos al año (estimación)", help: "demanda", unit: "hogares", type: "num", better: "high" },
+    { g: "Demanda de la zona (Censo 2022)", k: "demLectura", label: "Lectura de la demanda", help: "demanda", type: "text" },
     { g: "Demanda de la zona (Censo 2022)", k: "demHabitantes", label: "Habitantes del distrito", unit: "personas", type: "num" },
-    { g: "Demanda de la zona (Censo 2022)", k: "demDeptos", label: "Departamentos sobre el total de viviendas", unit: "%", type: "pct" },
     { g: "Demanda de la zona (Censo 2022)", k: "demPersonas", label: "Personas por vivienda", unit: "personas", type: "num" },
     { g: "Producto", k: "segmento", label: "Segmento de calidad", type: "text", help: "segmento", better: "rank", rank: { AA: 5, A: 4, BBB: 3, BB: 2, B: 1 }, fn: (p) => ({ v: p.segmento ? p.segmento + (SEGMENTOS[p.segmento] ? " · " + SEGMENTOS[p.segmento] : "") : "", calc: false, r: p.segmento }) },
     { g: "Producto", k: "servicios", label: "Servicios a menos de 1 km", unit: "lugares", type: "num", better: "high", fn: (p) => { const n = servItems(p).length; return { v: n || "", calc: false }; } },
@@ -336,7 +334,7 @@
   const SEGMENTOS = { AA: "Calidades premium +", A: "Calidad premium", BBB: "Calidad media / alta", BB: "Calidad media", B: "Calidad media baja" };
   const HELP = {
     fideicomiso: "Fideicomiso de garantía: el terreno y la obra quedan a nombre de una fiduciaria (un banco o una entidad autorizada) que los protege como garantía de los compradores; si la desarrolladora no cumple, ese patrimonio responde ante ellos.\n\nFideicomiso de administración: el dinero de los compradores entra en una cuenta separada que gestiona la fiduciaria y solo se usa para construir el edificio, según avanza la obra.\n\nCon los dos, el proyecto tiene la máxima protección: el terreno y los fondos están separados de la desarrolladora.",
-    demanda: "Datos del distrito según el Censo 2022 del INE, comparados con el Censo 2002.\n\nHogares nuevos al año = habitantes que gana el distrito cada año ÷ personas por vivienda. Es una estimación de EReal PY: no incluye la gente que se muda desde otras ciudades ni el turismo.",
+    demanda: "Habitantes y personas por vivienda del distrito según el Censo 2022 del INE.\n\nLa lectura de la demanda es una valoración de EReal PY: tiene en cuenta también el alquiler, la gente que llega desde otras ciudades y el turismo, que el censo no mide.",
     segmento: "Escala de calidad de EReal PY:\nAA · Calidades premium +\nA · Calidad premium\nBBB · Calidad media / alta\nBB · Calidad media\nB · Calidad media baja\n\nTiene en cuenta acabados, materiales y amenities del edificio.",
   };
   const tipHTML = (k) => HELP[k] ? `<button type="button" class="tip" aria-label="¿Qué significa?">?<span class="tip__b" role="tooltip">${esc(HELP[k]).replace(/\n/g, "<br>")}</span></button>` : "";

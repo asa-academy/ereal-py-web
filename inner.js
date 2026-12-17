@@ -60,7 +60,7 @@
       E.locPicker($("#lf-loc"), all, sel, (s) => { sel = s; });
       render();
     });
-    E.locPicker($("#lf-loc"), [], sel, null);
+    E.locPicker($("#lf-loc"), [], sel, null, true);
     $("#lfinder").addEventListener("submit", (e) => {
       e.preventDefault(); syncUrl(); render();
       $(".listing").scrollIntoView({ behavior: "smooth", block: "start" });

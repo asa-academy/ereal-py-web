@@ -29,7 +29,7 @@ const setInteres = (v) => { const o = [...cInteres.options].find((x) => x.text =
 document.querySelectorAll("[data-interes]").forEach((a) => a.addEventListener("click", () => setInteres(a.dataset.interes)));
 
 // Buscador: una sola opción, la ubicación (ciudad en negrita y sus zonas)
-let locSel = window.EREAL.locPicker($("#f-loc"), [], {}, null);
+let locSel = window.EREAL.locPicker($("#f-loc"), [], {}, null, true);
 const goList = (mapa) => {
   const q = window.EREAL.locQuery(locSel.get());
   if (mapa) q.set("vista", "mapa");
@@ -39,9 +39,12 @@ $("#finder").addEventListener("submit", (e) => { e.preventDefault(); goList(fals
 $("#f-map").addEventListener("click", () => goList(true));
 
 // Propiedades reales desde la intranet (carrusel destacadas + obra nueva)
+let locDone = false;
+const paintLoc = (c) => { if (locDone) return; const E = window.EREAL, pub = E.published(c.properties || []); if (!pub.length && !c._final) return; locDone = true; const keep = locSel.get(); locSel = E.locPicker($("#f-loc"), pub, keep, null); };
+window.EREAL.load().then((c) => paintLoc({ ...c, _final: true }));
 document.addEventListener("ereal:content", (ev) => {
   const E = window.EREAL, c = ev.detail, pub = E.published(c.properties);
-  locSel = E.locPicker($("#f-loc"), pub, {}, null);
+  paintLoc({ ...c, _final: true });
   const dest = pub.filter((p) => p.destacada);
   const list = (dest.length ? dest : pub).slice(0, 8);
   if (list.length) track.innerHTML = list.map(E.slideCard).join("");

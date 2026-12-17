@@ -28,7 +28,8 @@
   async function load() {
     if (cache) return cache;
     cache = (async () => {
-      const base = await fetch("/content.json", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ site: {}, properties: [] }));
+      // Las dos peticiones a la vez: la del contenido en vivo manda; content.json solo si falla
+      const baseP = fetch("/content.json", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ site: {}, properties: [] }));
       try {
         const r = await fetch("/api/content", { cache: "no-store" });
         if (r.ok) {
@@ -36,7 +37,7 @@
           if (live && Array.isArray(live.properties)) return { site: { ...(live.site || {}) }, properties: live.properties };
         }
       } catch (e) {}
-      return base;
+      return baseP;
     })();
     return cache;
   }
@@ -123,7 +124,7 @@
   const locLabel = (sel) => sel.zona ? sel.zona + (sel.ciudad ? ", " + sel.ciudad : "") : sel.ciudad || "";
 
   // Desplegable propio: «Todas las ubicaciones», ciudades en negrita y zonas debajo
-  function locPicker(root, list, sel, onChange) {
+  function locPicker(root, list, sel, onChange, loading) {
     const state = { ciudad: sel.ciudad || "", zona: sel.zona || "" };
     const groups = locations(list);
     const isOn = (c, z) => norm(state.ciudad) === norm(c) && norm(state.zona) === norm(z || "");
@@ -132,7 +133,7 @@
         <button type="button" class="loc__all" data-c="" data-z="">Todas las ubicaciones</button>
         ${groups.length ? groups.map((g) => `<button type="button" class="loc__city" role="option" data-c="${esc(g.name)}" data-z="">${esc(g.name)}</button>` +
           g.zones.map((z) => `<button type="button" class="loc__zone" role="option" data-c="${esc(g.name)}" data-z="${esc(z)}">${esc(z)}</button>`).join("")).join("")
-          : `<p class="loc__empty">Aún no hay proyectos publicados.</p>`}
+          : `<p class="loc__empty">${loading ? "Cargando ubicaciones…" : "Aún no hay proyectos publicados."}</p>`}
       </div>`;
     const btn = root.querySelector(".loc__btn"), val = root.querySelector(".loc__val");
     const paint = () => {

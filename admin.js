@@ -54,7 +54,7 @@ $("#logout").addEventListener("click", () => {
 
 /* ---------- carga y guardado ---------- */
 async function loadData() {
-  let r = await fetch("/api/content", { cache: "no-store" }).catch(() => null);
+  let r = await fetch("/api/content?fresh=" + Date.now(), { cache: "no-store" }).catch(() => null);
   if (r && r.ok) { const j = await r.json(); if (j && Array.isArray(j.properties)) return j; }
   return fetch("/content.json", { cache: "no-store" }).then((x) => x.json());
 }

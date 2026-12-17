@@ -80,8 +80,7 @@ $("#f-map").addEventListener("click", () => goList(true));
 
 // Propiedades reales desde la intranet (carrusel destacadas + obra nueva)
 let locDone = false;
-const paintLoc = (c) => { if (locDone) return; const E = window.EREAL, pub = E.published(c.properties || []); if (!pub.length && !c._final) return; locDone = true; const keep = locSel.get(); locSel = E.locPicker($("#f-loc"), pub, keep, null); };
-window.EREAL.load().then((c) => paintLoc({ ...c, _final: true }));
+const paintLoc = (c) => { const E = window.EREAL, pub = E.published(c.properties || []); if (!pub.length && !c._final) return; locDone = true; const keep = locSel.get(); locSel = E.locPicker($("#f-loc"), pub, keep, null); };
 document.addEventListener("ereal:content", (ev) => {
   const E = window.EREAL, c = ev.detail, pub = E.published(c.properties);
   paintLoc({ ...c, _final: true });

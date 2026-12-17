@@ -25,20 +25,33 @@
   const wa = (msg) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
 
   let cache = null;
+  // Contenido: se muestra al instante la última copia guardada en el navegador y se actualiza en segundo plano
+  const LS = "ereal_content_v1";
+  let fresh = null;
+  const fetchLive = () => fresh || (fresh = (async () => {
+    const baseP = fetch("/content.json", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ site: {}, properties: [] }));
+    try {
+      const r = await fetch("/api/content");
+      if (r.ok) {
+        const live = await r.json();
+        if (live && Array.isArray(live.properties)) {
+          const c = { site: { ...(live.site || {}) }, properties: live.properties };
+          try { localStorage.setItem(LS, JSON.stringify({ t: Date.now(), c })); } catch (e) {}
+          return c;
+        }
+      }
+    } catch (e) {}
+    return baseP;
+  })());
+  function readLocal(maxAge) {
+    try { const j = JSON.parse(localStorage.getItem(LS) || "null"); if (j && j.c && Array.isArray(j.c.properties) && Date.now() - j.t < maxAge) return j.c; } catch (e) {}
+    return null;
+  }
   async function load() {
     if (cache) return cache;
-    cache = (async () => {
-      // Las dos peticiones a la vez: la del contenido en vivo manda; content.json solo si falla
-      const baseP = fetch("/content.json", { cache: "no-store" }).then((r) => r.json()).catch(() => ({ site: {}, properties: [] }));
-      try {
-        const r = await fetch("/api/content", { cache: "no-store" });
-        if (r.ok) {
-          const live = await r.json();
-          if (live && Array.isArray(live.properties)) return { site: { ...(live.site || {}) }, properties: live.properties };
-        }
-      } catch (e) {}
-      return baseP;
-    })();
+    // en la ficha de una propiedad solo se usa la copia si es reciente (10 min); en el resto, la de hasta 7 días
+    const local = readLocal(document.getElementById("pd") ? 10 * 60e3 : 7 * 864e5);
+    cache = local ? Promise.resolve(local) : fetchLive();
     return cache;
   }
 
@@ -363,5 +376,13 @@
   load().then((c) => {
     applySite(c.site || {});
     document.dispatchEvent(new CustomEvent("ereal:content", { detail: c }));
+    // si se mostró la copia guardada, comprobar si hay cambios y repintar
+    fetchLive().then((n) => {
+      if (n === c || JSON.stringify(n) === JSON.stringify(c)) return;
+      cache = Promise.resolve(n);
+      if (document.getElementById("pd")) return;
+      applySite(n.site || {});
+      document.dispatchEvent(new CustomEvent("ereal:content", { detail: n }));
+    });
   });
 })();

@@ -240,6 +240,7 @@
       a.valorEntrega = Math.round(P * (zona * (1 + a.prima / 100) / pm2) * Math.pow(1 + r, (meses || 0) / 12));
       const neta = a.valorEntrega * (1 - ASSUME.gastosVenta) - P;
       a.plusvalia = num(p.revalorizacion) ?? (neta / P) * 100;
+      if (num(p.revalorizacion) != null) a.valorEntrega = Math.round(P * (1 + num(p.revalorizacion) / 100));   // plusvalía fijada a mano
     } else if (num(p.revalorizacion) != null) a.plusvalia = num(p.revalorizacion);
     if (a.plusvalia != null && meses > 0) a.plusAnual = (Math.pow(1 + a.plusvalia / 100, 12 / meses) - 1) * 100;
     const alqHoy = num(p.alquiler);

@@ -337,7 +337,7 @@
     { g: "Producto", k: "tipologias", label: "Tipologías", type: "text" },
     { g: "Producto", k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },
     { g: "Producto", k: "seguridad24", label: "Seguridad 24/7 presencial", type: "text", better: "rank", rank: { "Sí": 1, "No": 0 } },
-    { g: "Producto", k: "caracteristicas", label: "Amenities", type: "list" },
+    { g: "Producto", k: "caracteristicas", label: "Amenities", type: "amen" },
   ];
   const metricValue = (p, m) => {
     if (m.fn) { const r = m.fn(p); return r && typeof r === "object" ? r : { v: r == null ? "" : Math.round(r * 10) / 10, calc: false }; }
@@ -355,6 +355,28 @@
   const tipHTML = (k) => HELP[k] ? `<button type="button" class="tip" aria-label="¿Qué significa?">?<span class="tip__b" role="tooltip">${esc(HELP[k]).replace(/\n/g, "<br>")}</span></button>` : "";
   const SERV_CATS = ["Transporte", "Ocio", "Shopping", "Restaurantes", "Hoteles", "Supermercados", "Bancos", "Salud", "Educación"];
   const SERV_ICON = { Transporte: "🚌", Ocio: "🌳", Shopping: "🛍", Hoteles: "🏨", Restaurantes: "🍴", Supermercados: "🛒", Bancos: "🏦", Salud: "❤", Educación: "🎓" };
+  /* ---------- Amenities: texto limpio y orden fijo por tipo ---------- */
+  const AMEN_CATS = [
+    ["🏊", /piscina|pileta|jacuzzi|hidromasaje/i], ["💪", /gym|gimnasio|fitness|crossfit/i], ["🧖", /sauna|spa|wellness|vapor/i],
+    ["💻", /cowork|co-work|oficina|business/i], ["🔥", /quincho|parrill|barbacoa|bbq|gourmet|asador/i], ["☀️", /sol[aá]rium|deck|terraza|rooftop|azotea|mirador|sky/i],
+    ["🌳", /jard[ií]n|verde|parque|huerta/i], ["🎮", /juego|kids|niñ|infantil|cine|media|lounge|sal[oó]n|sum\b|eventos|bar\b|resto/i],
+    ["🧺", /lavander|laundry/i], ["🐾", /pet|mascota/i], ["🚗", /cochera|estacionamiento|parking|garaje/i], ["🛡️", /seguridad|monitoreo|vigilancia|cctv|control de acceso/i],
+    ["⚡", /generador|energ|solar|carga/i], ["🛒", /local|comercial|minimarket|store|cajero/i], ["🔑", /domotic|smart|inteligente|bauler|dep[oó]sito/i],
+  ];
+  function amenities(p) {
+    const raw = Array.isArray(p.caracteristicas) ? p.caracteristicas : String(p.caracteristicas || "").split(/\n|;/);
+    const seen = new Set(), out = [];
+    raw.forEach((t) => {
+      t = String(t || "").replace(/\s+/g, " ").replace(/^[\s•·\-–—*]+/, "").replace(/[.;,\s]+$/, "").trim();
+      if (!t) return;
+      t = t.charAt(0).toLocaleUpperCase("es") + t.slice(1);
+      const k = norm(t); if (seen.has(k)) return; seen.add(k);
+      let ci = AMEN_CATS.findIndex(([, re]) => re.test(t)); if (ci < 0) ci = AMEN_CATS.length;
+      out.push({ t, ci, ic: (AMEN_CATS[ci] || ["✓"])[0] });
+    });
+    return out.sort((a, b) => a.ci - b.ci || a.t.localeCompare(b.t, "es"));
+  }
+  const amenHTML = (p) => { const a = amenities(p); return a.length ? `<ul class="amen">${a.map((x) => `<li><span class="amen__ic" aria-hidden="true">${x.ic}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>` : ""; };
   const servItems = (p) => (p && p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
   function servicesHTML(p, id) {
     const items = servItems(p); if (!items.length) return "";
@@ -370,7 +392,7 @@
       const c = b.dataset.c; root.querySelectorAll(".sv__i").forEach((i) => { i.hidden = !!c && i.dataset.c !== c; });
     }));
   }
-  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, servicesHTML, servicesBind, servItems });
+  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, servicesHTML, servicesBind, servItems, amenities, amenHTML });
 
   // Aplica automáticamente los textos al cargar cualquier página
   // esperar a que el resto de scripts de la página estén cargados antes de avisar (la copia guardada llega al instante)

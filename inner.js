@@ -105,7 +105,7 @@
       // Bloques: características, tipologías, vídeo, ubicación
       let blocks = "";
       const car = (Array.isArray(p.caracteristicas) ? p.caracteristicas : String(p.caracteristicas || "").split(/\n|,/)).map((s) => s.trim()).filter(Boolean);
-      if (car.length) blocks += `<h3 class="pd__sub">Características</h3><div class="chips">${car.map((c) => `<span>${E.esc(c)}</span>`).join("")}</div>`;
+      if (car.length) blocks += `<h3 class="pd__sub">Amenities</h3>${E.amenHTML(p)}`;
       if (p.tipologias) blocks += `<h3 class="pd__sub">Tipologías</h3><p>${E.esc(p.tipologias)}</p>`;
       const yt = String(p.video || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
       if (yt) blocks += `<h3 class="pd__sub">Vídeo del proyecto</h3><div class="pd__video"><iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="Vídeo" allowfullscreen loading="lazy"></iframe></div>`;

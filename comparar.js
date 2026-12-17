@@ -19,7 +19,7 @@
   /* ---------- Tipologías ---------- */
   const TIPOS = [["mono", "Monoambiente"], ["d1", "1 dormitorio"], ["d2", "2 dormitorios"], ["d3", "3 dormitorios"]];
   const TNAME = Object.fromEntries(TIPOS);
-  let tipo = params.has("t") ? (params.get("t") || null) : undefined;   // null = unidad más económica; undefined = elegir sola
+  let tipo = params.has("t") ? (params.get("t") || null) : undefined, tipoUser = params.has("t");   // null = unidad más económica; undefined = elegir sola
   const hasT = (p, k) => { const t = p.tipos && p.tipos[k]; return !!(t && Number(t.precio) > 0); };
   function view(p) {
     if (!tipo) return p;
@@ -174,14 +174,14 @@
       ${table(sel)}
       ${method(sel)}`;
     $("#cmp-pdf").addEventListener("click", () => window.print());
-    document.querySelectorAll("[data-tp]").forEach((b) => b.addEventListener("click", () => { tipo = b.dataset.tp || null; render(); }));
+    document.querySelectorAll("[data-tp]").forEach((b) => b.addEventListener("click", () => { tipo = b.dataset.tp || null; tipoUser = true; render(); }));
   }
 
   function pickers() {
     const opts = (cur) => `<option value="">— Elige un proyecto —</option>` + all.map((p) => `<option value="${E.esc(p.id)}" ${p.id === cur ? "selected" : ""}>${E.esc(p.titulo || p.id)}${p.zona || p.ciudad ? " · " + E.esc(p.zona || p.ciudad) : ""}</option>`).join("");
     $("#cmp-pick").innerHTML = [0, 1, 2].map((i) => `<label><span><i style="background:${COLORS[i]}"></i>Proyecto ${i + 1}</span><select data-i="${i}">${opts(picks[i])}</select></label>`).join("");
     document.querySelectorAll("#cmp-pick select").forEach((s) => s.addEventListener("change", () => {
-      picks[Number(s.dataset.i)] = s.value; picks = picks.slice(0, 3); tipo = undefined; render();
+      picks[Number(s.dataset.i)] = s.value; picks = picks.slice(0, 3); if (!tipoUser) tipo = undefined; render();
     }));
   }
 
@@ -189,6 +189,7 @@
     all = E.published(ev.detail.properties);
     const fromUrl = (params.get("p") || "").split(",").filter((id) => all.some((p) => p.id === id));
     picks = fromUrl.length ? fromUrl.slice(0, 3) : all.slice(0, Math.min(3, all.length)).map((p) => p.id);
+    if (!tipoUser) tipo = undefined;
     pickers(); render();
   });
 })();

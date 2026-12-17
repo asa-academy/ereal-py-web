@@ -154,8 +154,9 @@ const LOC = [
 const CMP = [
   ["segmento", "Segmento de calidad", "select:|(sin definir),AA|AA · Calidades premium +,A|A · Calidad premium,BBB|BBB · Calidad media / alta,BB|BB · Calidad media,B|B · Calidad media baja", ""],
   ["precioM2", "Precio por m² del proyecto (US$)", "number", "", "Vacío = se calcula con precio ÷ m²"],
-  ["precioZonaM2", "m² de pisos terminados en la zona (US$)", "number", "", "Ej.: 1800 · clave para plusvalía"],
-  ["revalAnual", "Subida anual estimada de la zona (%)", "number", "", "Ej.: 3"],
+  ["precioZonaM2", "m² de pisos terminados recientes en la zona (US$)", "number", "", "Ej.: 1800 · clave para plusvalía"],
+  ["revalAnual", "Subida anual estimada de la zona (%)", "number", "", "Ej.: 4,5 (IPC objetivo BCP 3,5 % + crecimiento real)"],
+  ["primaObraNueva", "Prima de obra nueva (%) · vacío = 10 %", "number", "", "Por mejores calidades y amenities frente a los terminados recientes de la zona"],
   ["mesesEntrega", "Meses hasta la entrega (bajan 1 cada día 1 de mes)", "number", "", "Vacío = se calcula con «Entrega»"],
   ["alquiler", "Alquiler larga duración estimado (US$/mes)", "number", "", "Ej.: 450"],
   ["rentabilidad", "Rentabilidad bruta (% anual)", "number", "", "Vacío = se calcula con el alquiler"],
@@ -356,7 +357,7 @@ function fillDatalists(p) {
 
 /* ---------- Datos por tipología ---------- */
 const TIPOS_ADM = [["mono", "Monoambiente"], ["d1", "1 dormitorio"], ["d2", "2 dormitorios"], ["d3", "3 dormitorios"]];
-const TCOLS = [["m2", "m²", "Ej.: 32"], ["precio", "Precio desde (US$)", "Ej.: 45100"], ["disp", "Disponibles", "Ej.: 12"], ["zona", "m² terminados en la zona (US$)", "Ej.: 1490"], ["alq", "Alquiler (US$/mes)", "Ej.: 390"]];
+const TCOLS = [["m2", "m²", "Ej.: 32"], ["precio", "Precio desde (US$)", "Ej.: 45100"], ["disp", "Disponibles", "Ej.: 12"], ["zona", "m² terminados recientes en la zona (US$)", "Ej.: 1570"], ["alq", "Alquiler hoy (US$/mes)", "Ej.: 500"]];
 function tiposHTML(p) {
   const t = p.tipos || {};
   return `<div class="tpw"><table class="tpt"><thead><tr><th></th>${TCOLS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}</tr></thead><tbody>${TIPOS_ADM.map(([k, l]) => `<tr><th>${esc(l)}</th>${TCOLS.map(([c, , ph]) => `<td><input type="number" step="any" min="0" data-tp="${k}.${c}" value="${t[k] && t[k][c] != null ? esc(String(t[k][c])) : ""}" placeholder="${esc(ph)}"></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

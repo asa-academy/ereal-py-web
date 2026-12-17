@@ -209,7 +209,7 @@
   const firstNum = (s) => { const m = String(s ?? "").replace(/\./g, "").replace(",", ".").match(/\d+(\.\d+)?/); return m ? Number(m[0]) : NaN; };
   const num = (v) => (v === "" || v == null || isNaN(Number(v))) ? null : Number(v);
   // Supuestos del análisis (se explican en la página)
-  const ASSUME = { gastosVenta: 0, gastosCompra: 0.03, vacancia: 1, admin: 0.08, impMant: 0.003 };
+  const ASSUME = { gastosVenta: 0, gastosCompra: 0.03, vacancia: 1, admin: 0.08, impMant: 0.003, ipc: 0.035, prima: 10 };
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   // «Q2 2029», «2T 2029», «diciembre 2027», «2028» → meses que faltan
   function monthsTo(txt) {
@@ -236,12 +236,15 @@
     const a = { pm2, pm2Calc: num(p.precioM2) == null && pm2 != null, meses };
     if (pm2 && zona) a.descuento = (1 - pm2 / zona) * 100;
     if (P && pm2 && zona) {
-      a.valorEntrega = Math.round(P * (zona / pm2) * Math.pow(1 + r, (meses || 0) / 12));
+      a.prima = num(p.primaObraNueva) ?? ASSUME.prima;
+      a.valorEntrega = Math.round(P * (zona * (1 + a.prima / 100) / pm2) * Math.pow(1 + r, (meses || 0) / 12));
       const neta = a.valorEntrega * (1 - ASSUME.gastosVenta) - P;
       a.plusvalia = num(p.revalorizacion) ?? (neta / P) * 100;
     } else if (num(p.revalorizacion) != null) a.plusvalia = num(p.revalorizacion);
     if (a.plusvalia != null && meses > 0) a.plusAnual = (Math.pow(1 + a.plusvalia / 100, 12 / meses) - 1) * 100;
-    const alq = num(p.alquiler);
+    const alqHoy = num(p.alquiler);
+    const alq = alqHoy ? Math.round(alqHoy * Math.pow(1 + ASSUME.ipc, (meses || 0) / 12)) : null;   // alquiler a la entrega (sube con el IPC)
+    if (alq) { a.alqHoy = alqHoy; a.alqEntrega = alq; }
     if (P && alq) {
       a.bruta = num(p.rentabilidad) ?? (alq * 12 / P) * 100;
       a.neta = ((alq * (12 - ASSUME.vacancia) * (1 - ASSUME.admin) - P * ASSUME.impMant) / (P * (1 + ASSUME.gastosCompra))) * 100;
@@ -273,12 +276,12 @@
   const METRICS = [
     { g: "Precio y mercado", k: "precio", label: "Precio desde", type: "money", better: "low" },
     { g: "Precio y mercado", k: "precioM2", label: "Precio por m²", unit: "US$/m²", type: "money", better: "low", fn: (p) => { const a = analysis(p); return { v: a.pm2, calc: a.pm2Calc }; } },
-    { g: "Precio y mercado", k: "precioZonaM2", label: "m² de pisos terminados en la zona", unit: "US$/m²", type: "money" },
+    { g: "Precio y mercado", k: "precioZonaM2", label: "m² de pisos terminados recientes en la zona", unit: "US$/m²", type: "money" },
     { g: "Precio y mercado", k: "descuento", label: "Descuento frente a la zona", unit: "%", type: "pct", better: "high", fn: A("descuento") },
     { g: "Plusvalía estimada", k: "valorEntrega", label: "Valor estimado a la entrega", type: "money", fn: A("valorEntrega") },
     { g: "Plusvalía estimada", k: "plusvalia", label: "Plusvalía hasta la entrega", unit: "%", type: "pct", better: "high", fn: A("plusvalia") },
     { g: "Plusvalía estimada", k: "plusAnual", label: "Plusvalía al año", unit: "% anual", type: "pct", better: "high", fn: A("plusAnual") },
-    { g: "Alquiler de larga duración", k: "alquiler", label: "Alquiler estimado", unit: "US$/mes", type: "money", better: "high" },
+    { g: "Alquiler de larga duración", k: "alquiler", label: "Alquiler estimado", type: "text", fn: (p) => { const a = analysis(p); return { v: a.alqHoy ? `${money(a.alqHoy)}/mes hoy · ${money(a.alqEntrega)}/mes a la entrega` : "", calc: false }; } },
     { g: "Alquiler de larga duración", k: "bruta", label: "Rentabilidad bruta", unit: "% anual", type: "pct", better: "high", fn: A("bruta") },
     { g: "Alquiler de larga duración", k: "neta", label: "Rentabilidad neta", unit: "% anual", type: "pct", better: "high", fn: A("neta") },
     { g: "Alquiler de larga duración", k: "total", label: "Rentabilidad total (renta + revalorización)", unit: "% anual", type: "pct", better: "high", fn: A("total") },

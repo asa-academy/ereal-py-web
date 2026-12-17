@@ -47,7 +47,7 @@
         <div class="cmpSum__g">
           ${kpi("Inviertes desde", pr.val ? (pr.pre ? pr.pre + " " : "") + pr.val : null, a.pm2 ? E.money(a.pm2) + "/m²" : "")}
           ${kpi("Valor estimado a la entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? "en " + a.meses + " meses" : "")}
-          ${kpi("Plusvalía estimada", a.plusvalia != null ? "+" + pct(a.plusvalia, 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " al año" : "")}
+          ${kpi("Plusvalía estimada", a.plusvalia != null ? (a.plusvalia >= 0 ? "+" : "") + pct(a.plusvalia, 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " al año" : "")}
           ${kpi("Renta neta en alquiler", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "bruta " + pct(a.bruta) : "larga duración")}
         </div>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Qué hay cerca<span>${E.servItems(p).length} lugares a 1 km</span></button>` : ""}</article>`;
     }).join("")}</div>`;

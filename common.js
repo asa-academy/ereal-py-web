@@ -373,7 +373,9 @@
   Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, servicesHTML, servicesBind, servItems });
 
   // Aplica automáticamente los textos al cargar cualquier página
-  load().then((c) => {
+  // esperar a que el resto de scripts de la página estén cargados antes de avisar (la copia guardada llega al instante)
+  const domReady = document.readyState === "loading" ? new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true })) : Promise.resolve();
+  Promise.all([load(), domReady]).then(([c]) => {
     applySite(c.site || {});
     document.dispatchEvent(new CustomEvent("ereal:content", { detail: c }));
     // si se mostró la copia guardada, comprobar si hay cambios y repintar

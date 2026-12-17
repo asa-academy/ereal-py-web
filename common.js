@@ -370,6 +370,7 @@
       t = String(t || "").replace(/\s+/g, " ").replace(/^[\s•·\-–—*]+/, "").replace(/[.;,\s]+$/, "").trim();
       if (!t) return;
       t = t.charAt(0).toLocaleUpperCase("es") + t.slice(1);
+      if (/cochera|estacionamiento|parking|garaje|garage/i.test(t)) return;   // las cocheras no cuentan como amenity
       const k = norm(t); if (seen.has(k)) return; seen.add(k);
       let ci = AMEN_CATS.findIndex(([, re]) => re.test(t)); if (ci < 0) ci = AMEN_CATS.length;
       out.push({ t, ci, ic: (AMEN_CATS[ci] || ["✓"])[0] });

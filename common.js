@@ -185,12 +185,12 @@
   const hasPos = (p) => isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng)) && !(Number(p.lat) === 0 && Number(p.lng) === 0);
   async function projectMap(el, list) {
     const L = await loadLeaflet();
-    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true }).setView([-25.2867, -57.6], 12);
+    const map = L.map(el, { scrollWheelZoom: true, wheelDebounceTime: 30, wheelPxPerZoomLevel: 80, zoomSnap: 0.5, zoomControl: true }).setView([-25.2867, -57.6], 12);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
     }).addTo(map);
-    el.addEventListener("click", () => map.scrollWheelZoom.enable(), { once: true });
+    el.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
     const touch = matchMedia("(hover: none)").matches;
     const icon = L.divIcon({ className: "", html: '<span class="mk"><img src="/mark.png" alt=""></span>', iconSize: [46, 54], iconAnchor: [23, 54], popupAnchor: [0, -52] });
     const layer = L.layerGroup().addTo(map);

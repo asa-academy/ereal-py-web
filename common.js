@@ -354,6 +354,18 @@
     demanda: "Habitantes y personas por vivienda del distrito según el Censo 2022 del INE.\n\nLa lectura de la demanda es una valoración de EReal PY: tiene en cuenta también el alquiler, la gente que llega desde otras ciudades y el turismo, que el censo no mide.",
     segmento: "Escala de calidad de EReal PY:\nAA · Calidades premium +\nA · Calidad premium\nBBB · Calidad media / alta\nBB · Calidad media\nB · Calidad media baja\n\nTiene en cuenta acabados, materiales y amenities del edificio.",
   };
+  const GHELP = {
+    "Producto": "Qué compras: tipo de unidad, tamaño, dormitorios y amenities del edificio. Las cocheras no cuentan como amenity.",
+    "Precio y mercado": "Precio «desde»: la unidad más barata disponible de la lista vigente y su precio por m².\n\nSe compara con lo que piden hoy por m² los pisos terminados recientes del mismo segmento en la zona (anuncios de InfoCasas). Si el proyecto está por debajo, compras con descuento frente al mercado.",
+    "Plusvalía estimada": "Cuánto podría valer tu unidad el día de la entrega: el precio por m² de los pisos terminados de la zona, más un 10 % por ser obra nueva, actualizado con la subida anual de la zona hasta la entrega.\n\nPlusvalía = (valor a la entrega − precio de compra) ÷ precio de compra. Es una estimación de EReal PY, no una garantía.",
+    "Alquiler de larga duración": "Alquiler mensual de hoy de pisos parecidos en la zona (anuncios de InfoCasas), actualizado con la inflación (3,5 % al año) hasta la entrega.\n\nRenta bruta = alquiler de 12 meses ÷ precio.\nRenta neta: descuenta 1 mes vacío al año, un 8 % de gestión del alquiler, un 0,3 % de impuesto inmobiliario y mantenimiento y un 3 % de gastos de compra.",
+    "Ganancia estimada (unidad al precio desde)": "Lo que podrías ganar en dólares con la unidad al precio «desde»: la plusvalía hasta la entrega y la renta neta de un año de alquiler.",
+    "Forma de pago": "Cuánto pagas al reservar, en cuántas cuotas pagas durante la obra y cuánto a la entrega de llaves. Cuanto más se reparte en cuotas, menos dinero inmovilizas al principio.",
+    "Obra y entrega": "Estado de la obra, fecha de inicio y fecha de entrega. Los meses hasta la entrega se actualizan solos cada mes: cuantos menos meses, antes empiezas a alquilar o vender.",
+    "Seguridad de la inversión": "Lo que protege tu dinero: si hay fideicomiso, si la obra tiene permiso municipal y la trayectoria de la desarrolladora (proyectos entregados y en construcción).",
+    "Demanda de la zona (Censo 2022)": "Habitantes del distrito y personas por vivienda según el Censo 2022 del INE, con una valoración de EReal PY de dónde viene la demanda de alquiler y compra."
+  };
+  const gTipHTML = (g) => GHELP[g] ? `<button type="button" class="tip" aria-label="¿Cómo funciona?">?<span class="tip__b" role="tooltip">${esc(GHELP[g]).replace(/\n/g, "<br>")}</span></button>` : "";
   const tipHTML = (k) => HELP[k] ? `<button type="button" class="tip" aria-label="¿Qué significa?">?<span class="tip__b" role="tooltip">${esc(HELP[k]).replace(/\n/g, "<br>")}</span></button>` : "";
   const SERV_CATS = ["Transporte", "Ocio", "Shopping", "Restaurantes", "Hoteles", "Supermercados", "Bancos", "Salud", "Educación"];
   const SERV_ICON = { Transporte: "🚌", Ocio: "🌳", Shopping: "🛍", Hoteles: "🏨", Restaurantes: "🍴", Supermercados: "🛒", Bancos: "🏦", Salud: "❤", Educación: "🎓" };
@@ -395,7 +407,7 @@
       const c = b.dataset.c; root.querySelectorAll(".sv__i").forEach((i) => { i.hidden = !!c && i.dataset.c !== c; });
     }));
   }
-  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, servicesHTML, servicesBind, servItems, amenities, amenHTML });
+  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, GHELP, gTipHTML, servicesHTML, servicesBind, servItems, amenities, amenHTML });
 
   // Aplica automáticamente los textos al cargar cualquier página
   // esperar a que el resto de scripts de la página estén cargados antes de avisar (la copia guardada llega al instante)

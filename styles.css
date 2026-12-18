@@ -650,3 +650,6 @@ h1,h2,h3{letter-spacing:-.01em}
 .cmp__headImg>img:first-child{margin:0}
 .cmp__headImg img.cardLogo{width:96px;max-height:none;top:10px;left:10px}
 .lcard__img .pcard__badge,.ncard__img .pcard__badge{left:auto;right:12px}
+.cmp__grp .tip{margin-left:8px}
+.cmp__grp .tip__b{left:0;transform:none;font-weight:400}
+.cmp__grp .tip__b::after{left:12px;margin-left:0}

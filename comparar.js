@@ -124,7 +124,7 @@
     E.METRICS.forEach((m) => {
       const vals = sel.map((p) => E.metricValue(p, m));
       if (vals.every((x) => fmt(m, x.v) === null)) return;
-      if (m.g !== lastG) { rows += `<tr class="cmp__grp"><th colspan="${sel.length + 1}">${E.esc(m.g)}</th></tr>`; lastG = m.g; }
+      if (m.g !== lastG) { rows += `<tr class="cmp__grp"><th colspan="${sel.length + 1}">${E.esc(m.g)}${E.gTipHTML ? E.gTipHTML(m.g) : ""}</th></tr>`; lastG = m.g; }
       let best = -1;
       if (m.better === "rank") {
         const sc = vals.map((x) => m.rank[x.r ?? x.v] ?? null), ok = sc.filter((n) => n !== null), top = Math.max(...ok);

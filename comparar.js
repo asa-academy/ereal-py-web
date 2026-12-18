@@ -51,7 +51,7 @@
       return `<article class="cmpSum__c" style="--c:${COLORS[i]}">
         <header><i></i><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small></header>
         <div class="cmpSum__g">
-          ${kpi("Inviertes desde", pr.val ? (pr.pre ? pr.pre + " " : "") + pr.val : null, a.pm2 ? E.money(a.pm2) + "/m²" : "")}
+          ${kpi("Inviertes desde", pr.val ? pr.val : null, a.pm2 ? E.money(a.pm2) + "/m²" : "")}
           ${kpi("Valor estimado a la entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? "en " + a.meses + " meses" : "")}
           ${kpi("Plusvalía estimada", a.plusvalia != null ? (a.plusvalia >= 0 ? "+" : "") + pct(a.plusvalia, a.plusvalia % 1 !== 0 && Math.abs(a.plusvalia * 10 - Math.round(a.plusvalia * 10)) < 1e-9 ? 1 : 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " al año" : "")}
           ${kpi("Renta neta en alquiler", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "bruta " + pct(a.bruta) : "larga duración")}

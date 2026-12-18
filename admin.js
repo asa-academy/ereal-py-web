@@ -251,6 +251,7 @@ function open(id) {
     <div class="card"><h3>Visibilidad</h3><div class="checks">
       <label class="chk"><input type="checkbox" data-b="publicada" ${p.publicada !== false ? "checked" : ""}> Publicado en la web</label>
       <label class="chk"><input type="checkbox" data-b="destacada" ${p.destacada ? "checked" : ""}> Destacado en la portada (carrusel)</label>
+      <label class="chk"><input type="checkbox" data-b="sinLogo" ${p.sinLogo ? "checked" : ""}> La foto de la tarjeta ya lleva el logo (no poner el logo de EReal PY encima)</label>
       <label class="chk"><input type="checkbox" data-b="obraNueva" ${p.obraNueva ? "checked" : ""}> Obra nueva / en pozo (sección de portada)</label>
     </div></div>
 

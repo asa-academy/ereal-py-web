@@ -641,3 +641,12 @@ h1,h2,h3{letter-spacing:-.01em}
 .cmp__head{vertical-align:top}
 .cmp__head b{min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cmp__head small{min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Logo de EReal PY en las miniaturas */
+.pcard>img.cardLogo,.lcard__img img.cardLogo,.ncard__img img.cardLogo,.cmp__head img.cardLogo,.cardLogo{position:absolute;z-index:3;top:14px;left:14px;width:128px;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;margin:0!important;border-radius:0!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55));pointer-events:none;transform:none!important}
+.pcard--logo .pcard__city{top:52px;font-size:18px}
+.ncard__img img.cardLogo,.lcard__img img.cardLogo{width:104px;top:12px;left:12px}
+.cmp__headImg{position:relative;margin:18px 0 12px}
+.cmp__headImg>img:first-child{margin:0}
+.cmp__headImg img.cardLogo{width:96px;max-height:none;top:10px;left:10px}
+.lcard__img .pcard__badge,.ncard__img .pcard__badge{left:auto;right:12px}

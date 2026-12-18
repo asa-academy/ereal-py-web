@@ -72,9 +72,11 @@
   const published = (list) => (list || []).filter((p) => p.publicada !== false);
 
   // Tarjeta grande del carrusel (portada)
+  // Logo de EReal PY arriba a la izquierda de las miniaturas (salvo si la foto ya lo lleva)
+  const cardLogo = (p) => p.sinLogo ? "" : `<img class="cardLogo" src="/logo-oscuro.png" alt="EReal PY">`;
   const slideCard = (p) => {
     const pr = priceLabel(p);
-    return `<a href="${url(p)}" class="pcard"><img src="${esc(cover(p, 1000))}" alt="${esc(p.titulo)}" loading="lazy">
+    return `<a href="${url(p)}" class="pcard${p.sinLogo ? "" : " pcard--logo"}"><img src="${esc(cover(p, 1000))}" alt="${esc(p.titulo)}" loading="lazy">${cardLogo(p)}
       <span class="pcard__city">${esc(p.zona || p.ciudad)}</span>
       ${p.estado ? `<span class="pcard__badge">${esc(p.estado)}</span>` : ""}
       <span class="pcard__info"><b>${pr.pre ? esc(pr.pre) + " " : ""}${esc(pr.val)}</b><em>${esc(p.titulo)}</em></span></a>`;
@@ -83,7 +85,7 @@
   // Tarjeta de obra nueva (portada)
   const newCard = (p) => {
     const pr = priceLabel(p);
-    return `<a href="${url(p)}" class="ncard"><div class="ncard__img"><img src="${esc(cover(p, 800))}" alt="" loading="lazy">
+    return `<a href="${url(p)}" class="ncard"><div class="ncard__img"><img src="${esc(cover(p, 800))}" alt="" loading="lazy">${cardLogo(p)}
       ${p.estado ? `<span class="pcard__badge">${esc(p.estado)}</span>` : ""}
       <span class="ncard__price"><small>${esc(pr.pre)}</small>${esc(pr.val)}</span></div>
       <div class="ncard__body"><span class="ncard__zone">${esc([p.ciudad, p.zona].filter(Boolean).join(", "))}</span>
@@ -98,7 +100,7 @@
       .filter((s) => s[1]).slice(0, 3)
       .map((s) => `<span><small>${s[0]}</small><b>${esc(s[1])}</b></span>`).join("");
     return `<a href="${url(p)}" class="lcard">
-      <div class="lcard__img"><img src="${esc(cover(p, 800))}" alt="${esc(p.titulo)}" loading="lazy">${p.estado ? `<span class="pcard__badge">${esc(p.estado)}</span>` : ""}</div>
+      <div class="lcard__img"><img src="${esc(cover(p, 800))}" alt="${esc(p.titulo)}" loading="lazy">${cardLogo(p)}${p.estado ? `<span class="pcard__badge">${esc(p.estado)}</span>` : ""}</div>
       <div class="lcard__body">
         <div class="lcard__top"><span>${esc(p.tipo || "")}</span><b>${pr.pre ? `<small>${esc(pr.pre)}</small> ` : ""}${esc(pr.val)}</b></div>
         <h3>${esc(p.titulo)}</h3>
@@ -108,7 +110,7 @@
       </div></a>`;
   };
 
-  window.EREAL = { load, applySite, rich, esc, money, priceLabel, url, cover, wa, published, slideCard, newCard, listCard, WA };
+  window.EREAL = { load, applySite, rich, esc, money, priceLabel, url, cover, wa, published, slideCard, newCard, listCard, WA, cardLogo };
 
 
   /* ---------- Ubicaciones: ciudad (negrita) y sus zonas, en orden alfabético ---------- */

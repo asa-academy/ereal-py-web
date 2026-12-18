@@ -119,7 +119,7 @@
 
   /* ---------- Tabla agrupada ---------- */
   function table(sel) {
-    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><img src="${E.esc(E.cover(p, 800))}" alt=""><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Ver presentación</a>${E.servItems(p).length ? `<button type="button" class="svBtn svBtn--s" data-sv="${E.esc(p.id)}">📍 Qué hay cerca (${E.servItems(p).length})</button>` : ""}</td>`).join("");
+    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><div class="cmp__headImg"><img src="${E.esc(E.cover(p, 800))}" alt="">${E.cardLogo(p)}</div><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Ver presentación</a>${E.servItems(p).length ? `<button type="button" class="svBtn svBtn--s" data-sv="${E.esc(p.id)}">📍 Qué hay cerca (${E.servItems(p).length})</button>` : ""}</td>`).join("");
     let lastG = "", rows = "";
     E.METRICS.forEach((m) => {
       const vals = sel.map((p) => E.metricValue(p, m));

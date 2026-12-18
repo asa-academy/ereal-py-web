@@ -252,6 +252,7 @@ function open(id) {
       <label class="chk"><input type="checkbox" data-b="publicada" ${p.publicada !== false ? "checked" : ""}> Publicado en la web</label>
       <label class="chk"><input type="checkbox" data-b="destacada" ${p.destacada ? "checked" : ""}> Destacado en la portada (carrusel)</label>
       <label class="chk"><input type="checkbox" data-b="sinLogo" ${p.sinLogo ? "checked" : ""}> La foto de la tarjeta ya lleva el logo (no poner el logo de EReal PY encima)</label>
+      <label class="chk"><input type="checkbox" data-b="mesesFijos" ${p.mesesFijos ? "checked" : ""}> Meses hasta la entrega fijos (se cuentan desde el pago y no bajan cada mes)</label>
       <label class="chk"><input type="checkbox" data-b="obraNueva" ${p.obraNueva ? "checked" : ""}> Obra nueva / en pozo (sección de portada)</label>
     </div></div>
 
@@ -675,7 +676,7 @@ async function start() {
   // meses hasta la entrega: muestra el valor ya descontado (baja 1 cada día 1 de mes)
   data.properties.forEach((p) => { if (p.entrega) p.entrega = toQuarter(p.entrega); });
   data.properties.forEach((p) => {
-    if (p.mesesEntrega === "" || p.mesesEntrega == null || !p.mesesEntregaDesde) return;
+    if (p.mesesFijos || p.mesesEntrega === "" || p.mesesEntrega == null || !p.mesesEntregaDesde) return;
     const d = new Date(String(p.mesesEntregaDesde).slice(0, 7) + "-15T12:00:00"); if (isNaN(d)) return;
     const now = new Date(), pas = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());
     if (pas > 0) { p.mesesEntrega = Math.max(0, Number(p.mesesEntrega) - pas); p.mesesEntregaDesde = now.toISOString().slice(0, 7) + "-01"; }

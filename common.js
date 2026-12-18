@@ -240,6 +240,7 @@
   function mesesRestantes(p) {
     const m = num(p.mesesEntrega);
     if (m == null) return monthsTo(p.entrega);
+    if (p.mesesFijos) return m; // plazo fijo desde el pago: no baja con los meses
     const d = new Date(String(p.mesesEntregaDesde || "").slice(0, 7) + "-15T12:00:00"); if (isNaN(d)) return m;
     // baja 1 cada día 1 de mes (meses de calendario desde la fecha en que se escribió)
     const now = new Date(); const pas = (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth());

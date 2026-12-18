@@ -637,3 +637,7 @@ h1,h2,h3{letter-spacing:-.01em}
   .cmpSum__c .svBtn,.cmpSum__c .svBtn--none{align-self:end}
   .cmpSum__c--na .cmpSum__na{margin:0 0 16px}
 }
+/* Comparativa detallada: cabeceras alineadas */
+.cmp__head{vertical-align:top}
+.cmp__head b{min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmp__head small{min-height:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

@@ -715,3 +715,6 @@ h1,h2,h3{letter-spacing:-.01em}
   .tgBtn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.tgBtn,.tgBtn::after,.tgLive i,.tgPlane,.tgCard__icon{animation:none}}
+/* patrón del logo EReal PY sobre los fondos azul marino */
+.tgBand,.tgSide,.tgCard{position:relative;isolation:isolate}
+.tgBand::before,.tgSide::before,.tgCard::before{content:"";position:absolute;inset:0;z-index:-1;background:url(patron.png) top left/80px 160px repeat;opacity:.9;pointer-events:none;border-radius:inherit}

@@ -626,3 +626,13 @@ h1,h2,h3{letter-spacing:-.01em}
 .amen li{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.35;color:var(--navy)}
 .amen__ic{flex:0 0 26px;height:26px;border-radius:8px;background:var(--hielo);display:grid;place-items:center;font-size:14px}
 .pd .amen{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 18px;margin-bottom:18px}
+
+/* Resumen de Comparar: todo alineado entre tarjetas */
+.cmpSum__k span{line-height:1.25;min-height:2.5em}
+.cmpSum__k b{white-space:nowrap;font-size:clamp(17px,1.5vw,22px)}
+@supports (grid-template-rows:subgrid){
+  .cmpSum__c{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  .cmpSum__c header{align-self:start}
+  .cmpSum__c .svBtn,.cmpSum__c .svBtn--none{align-self:end}
+  .cmpSum__c--na .cmpSum__na{margin:0 0 16px}
+}

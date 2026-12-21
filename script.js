@@ -85,7 +85,7 @@ document.addEventListener("ereal:content", (ev) => {
   const E = window.EREAL, c = ev.detail, pub = E.published(c.properties);
   paintLoc({ ...c, _final: true });
   const dest = pub.filter((p) => p.destacada);
-  const list = [...dest, ...pub.filter((p) => !p.destacada)].slice(0, 8);   // destacadas primero, luego el resto
+  const list = dest.length ? dest : pub.slice(0, 8);   // todas las destacadas (si no hay ninguna, las 8 primeras)
   if (list.length) { belt.innerHTML = list.map(E.slideCard).join(""); buildBelt(); belt.querySelectorAll("img").forEach((i) => i.addEventListener("load", buildBelt, { once: true })); }
   const obra = pub.filter((p) => p.obraNueva).slice(0, 6);
   const grid = $("#obra-grid");

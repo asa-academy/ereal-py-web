@@ -21,7 +21,7 @@
   /* ---------- Tipologías ---------- */
   const TIPOS = [["mono", "Monoambiente"], ["d1", "1 dormitorio"], ["d2", "2 dormitorios"], ["d3", "3 dormitorios"]];
   const TNAME = Object.fromEntries(TIPOS);
-  let tipo = params.has("t") ? (params.get("t") || null) : undefined, tipoUser = params.has("t");   // null = unidad más económica; undefined = elegir sola
+  let tipo = params.get("t") || null, tipoUser = true;   // por defecto: «Más económica» (null)
   const hasT = (p, k) => { const t = p.tipos && p.tipos[k]; return !!(t && Number(t.precio) > 0); };
   const cheapT = (p) => TIPOS.map(([k]) => k).filter((k) => hasT(p, k)).sort((a, b) => Number(p.tipos[a].precio) - Number(p.tipos[b].precio))[0];
   function applyT(p, k, label) {
@@ -158,13 +158,9 @@
 
   function render() {
     const base = picks.map((id) => all.find((p) => p.id === id)).filter(Boolean);
-    if (tipo === undefined || (tipo && !base.some((p) => hasT(p, tipo)))) {
-      const c = TIPOS.map(([k]) => [k, base.filter((p) => hasT(p, k)).length]).filter(([, n]) => n);
-      const top = Math.max(0, ...c.map(([, n]) => n));
-      tipo = top ? (c.find(([k, n]) => k === "d1" && n === top) || c.find(([, n]) => n === top))[0] : null;
-    }
+    if (tipo && base.length >= 2 && !base.some((p) => hasT(p, tipo))) { tipo = null; }
     const sel = base.map(view), selOk = sel.filter((p) => !p._noTipo);
-    const q = new URLSearchParams(); if (sel.length) q.set("p", sel.map((p) => p.id).join(",")); if (tipo !== undefined) q.set("t", tipo || "");
+    const q = new URLSearchParams(); if (sel.length) q.set("p", sel.map((p) => p.id).join(",")); if (tipo) q.set("t", tipo);
     history.replaceState(null, "", "/comparar" + (q.toString() ? "?" + q : ""));
     if (sel.length < 2) {
       $("#cmp-out").innerHTML = `<div class="cmp__empty">${all.length < 2 ? "Hace falta tener al menos dos proyectos publicados para comparar." : "Elige al menos dos proyectos arriba para compararlos."}</div>`;
@@ -195,8 +191,7 @@
   document.addEventListener("ereal:content", (ev) => {
     all = E.published(ev.detail.properties);
     const fromUrl = (params.get("p") || "").split(",").filter((id) => all.some((p) => p.id === id));
-    picks = fromUrl.length ? fromUrl.slice(0, 3) : all.slice(0, Math.min(3, all.length)).map((p) => p.id);
-    if (!tipoUser) tipo = undefined;
+    picks = fromUrl.slice(0, 3);   /* sin proyectos en el enlace: los tres selectores en «Elige un proyecto» */
     pickers(); render();
   });
 })();

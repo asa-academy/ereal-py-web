@@ -65,7 +65,7 @@ buildBelt();
 
 // Interés preseleccionado
 const cInteres = $("#c-interes");
-const setInteres = (v) => { const o = [...cInteres.options].find((x) => x.text === v); if (o) cInteres.value = o.text; };
+const setInteres = (v) => { if (!cInteres) return; const o = [...cInteres.options].find((x) => x.text === v); if (o) cInteres.value = o.text; };
 document.querySelectorAll("[data-interes]").forEach((a) => a.addEventListener("click", () => setInteres(a.dataset.interes)));
 
 // Buscador: una sola opción, la ubicación (ciudad en negrita y sus zonas)
@@ -100,7 +100,7 @@ document.addEventListener("ereal:content", (ev) => {
 });
 
 // Formulario -> WhatsApp
-$("#cform").addEventListener("submit", (e) => {
+$("#cform") && $("#cform").addEventListener("submit", (e) => {
   e.preventDefault();
   const f = new FormData(e.target), msg = $("#cform-msg");
   const nombre = (f.get("nombre") || "").trim(), email = (f.get("email") || "").trim();

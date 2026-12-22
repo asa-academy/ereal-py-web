@@ -16,14 +16,15 @@
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=55">
-<link rel="stylesheet" href="servicios.css?v=2">
+<link rel="stylesheet" href="agenda.css?v=1">
+<link rel="stylesheet" href="servicios.css?v=3">
 </head>
 <body class="inner">
 
 <!-- HEADER -->
 <header class="header solid header--inner" id="header">
   <div class="header__top">
-    <a href="/#contacto" data-interes="Valoración gratuita">Valoración gratuita</a>
+    <a class="hdrCta" href="/agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Llamada de diagnóstico gratuita</a>
     <span class="langs"><b>ES</b><span>CA</span><span>EN</span></span>
   </div>
   <div class="header__bot">
@@ -36,7 +37,8 @@
       <a href="/comparar">Comparar</a>
       <a href="/residencia">Residencia</a>
       <a href="/empresa">Empresa</a>
-      <a href="/#contacto">Contacto</a>
+      <a href="/sobre-ereal-py">Sobre EReal PY</a>
+      <a href="/agendar" class="nav__agenda">Llamada de diagnóstico gratuita</a>
     </nav>
     <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -48,7 +50,7 @@
   <span class="svEye">Personal shopper de inversión</span>
   <h1>Te buscamos la inversión <em>que encaja contigo</em>, no la que toca vender</h1>
   <p class="svHero__lead">Nos dices tu objetivo y tu presupuesto. Analizamos el mercado, descartamos lo que no cumple y te presentamos pocas opciones, con sus números y sus riesgos por escrito.</p>
-  <div class="svHero__cta"><a class="sxBtn " href="/#contacto" data-interes="Personal shopper" data-agenda="1"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar llamada personalizada</a><a class="sxBtn sxBtn--ghost" href="#analisis">Ver qué analizamos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  <div class="svHero__cta"><a class="sxBtn " href="/agendar?motivo=shopper"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar llamada personalizada</a><a class="sxBtn sxBtn--ghost" href="#analisis">Ver qué analizamos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <div class="svFacts">
     <div><b>5 filtros</b><span>Zona, precio por m², desarrolladora, papeles y números. Si falla uno, no te lo proponemos.</span></div>
     <div><b>3 opciones</b><span>Como máximo por propuesta, comparadas lado a lado con el mismo criterio.</span></div>
@@ -132,7 +134,7 @@
 
 <section class="svCta"><div class="container">
   <div><h2>Cuéntanos qué inversión buscas</h2><p>En una llamada de 30 minutos definimos tu encargo. La propuesta llega con números y sin compromiso.</p><ul><li>Gratuita</li><li>Por videollamada</li><li>Hasta 3 opciones comparadas</li></ul></div>
-  <a class="sxBtn " href="/#contacto" data-interes="Personal shopper" data-agenda="1"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar mi llamada</a>
+  <a class="sxBtn " href="/agendar?motivo=shopper"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar mi llamada</a>
 </div></section>
 <div class="svLegal"><div class="container">Esta página es informativa y no constituye asesoramiento financiero, legal ni fiscal. Toda inversión tiene riesgos.</div></div>
 
@@ -145,11 +147,11 @@
       <div><h4>Asunción</h4><a href="/#contacto">Departamentos en venta en Asunción</a><a href="/#contacto">Departamentos en preventa en Asunción</a><a href="/#contacto">Casas en venta en Asunción</a><a href="/#contacto">Dúplex en venta en Asunción</a><a href="/#contacto">Departamentos en alquiler en Asunción</a><a href="/#contacto">Obra nueva en venta en Asunción</a><a href="/#contacto">Terrenos en venta en Asunción</a><a href="/#contacto">Oficinas en venta en Asunción</a></div>
       <div><h4>Villa Morra</h4><a href="/#contacto">Departamentos en venta en Villa Morra</a><a href="/#contacto">Obra nueva en Villa Morra</a><a href="/#contacto">Oficinas en venta en Villa Morra</a><h4>Carmelitas</h4><a href="/#contacto">Departamentos en venta en Carmelitas</a><a href="/#contacto">Obra nueva en Carmelitas</a><a href="/#contacto">Departamentos en alquiler en Carmelitas</a></div>
       <div><h4>Recoleta</h4><a href="/#contacto">Departamentos en venta en Recoleta</a><a href="/#contacto">Obra nueva en Recoleta</a><a href="/#contacto">Lofts en venta en Recoleta</a><h4>Mburucuyá</h4><a href="/#contacto">Departamentos en venta en Mburucuyá</a><a href="/#contacto">Obra nueva en Mburucuyá</a></div>
-      <div><h4>Gran Asunción</h4><a href="/#contacto">Casas en venta en Luque</a><a href="/#contacto">Casas en venta en San Bernardino</a><a href="/#contacto">Terrenos en venta en Luque</a><h4>Servicios</h4><a href="/residencia">Residencia en Paraguay</a><a href="/empresa">Creación de empresa</a><a href="/personal-shopper">Personal shopper de inversión</a><a href="/#contacto" data-interes="Alquilar">Gestión de alquiler</a></div>
+      <div><h4>Gran Asunción</h4><a href="/#contacto">Casas en venta en Luque</a><a href="/#contacto">Casas en venta en San Bernardino</a><a href="/#contacto">Terrenos en venta en Luque</a><h4>Servicios</h4><a href="/residencia">Residencia en Paraguay</a><a href="/empresa">Creación de empresa</a><a href="/personal-shopper">Personal shopper de inversión</a><a href="/personal-shopper">Personal shopper de inversión</a><a href="/#contacto" data-interes="Alquilar">Gestión de alquiler</a></div>
     </div>
     <div class="footer__brand">
       <span class="logo logo--dark"><img class="logo__l" src="logo-claro.png" alt="EReal PY" width="228" height="54"></span>
-      <nav><a href="/#vender">Propietarios</a><a href="/#empresa">Paso a paso</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Actualidad</a><a href="/#contacto">FAQ</a><a href="/#contacto">Oficinas</a><a href="/#contacto">Contacto</a></nav>
+      <nav><a href="/#empresa">Paso a paso</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Actualidad</a><a href="/#contacto">FAQ</a><a href="/sobre-ereal-py">Sobre EReal PY</a><a href="/#contacto">Contacto</a></nav>
     </div>
   </div>
   <div class="footer__bot">

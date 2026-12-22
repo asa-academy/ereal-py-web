@@ -56,7 +56,7 @@
           '<label class="agw__f agw__f--full" data-k="budget" hidden><span>Presupuesto aproximado</span><select name="budget"><option value="">Elige un rango</option>' + BUDGETS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join("") + '</select></label>' +
           '<label class="agw__f agw__f--full"><span>Comentario <i>(opcional)</i></span><textarea name="comment" rows="3" placeholder="Cuéntanos brevemente qué buscas"></textarea></label>' +
           '<input name="website" tabindex="-1" autocomplete="off" class="agw__hp" aria-hidden="true">' +
-          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> Acepto que EReal PY use mis datos para gestionar esta llamada.</label>' +
+          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> <span>Acepto que EReal PY use mis datos para gestionar esta llamada, según la <a href="/privacidad" target="_blank" style="text-decoration:underline">política de privacidad</a>.</span></label>' +
         '</div>' +
         '<p class="agw__err" data-k="err" role="alert"></p>' +
         '<div class="agw__bar"><button type="button" class="agw__link" data-k="back">← Cambiar la hora</button><button type="submit" class="agw__btn" data-k="send">Confirmar mi llamada</button></div>' +

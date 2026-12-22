@@ -205,6 +205,25 @@ a{color:inherit;text-decoration:none}
 .cform button:hover{background:var(--coral2)}
 .cform__msg{font-size:12px;color:var(--gold);min-height:1em}
 
+/* EMPRESA (portada) */
+.emp__eye{display:inline-flex;align-items:center;gap:10px;font:700 13px var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.emp__eye::before{content:"";width:26px;height:3px;background:var(--coral)}
+.emp__h{font:800 clamp(26px,3vw,42px)/1.18 var(--serif);letter-spacing:-.02em;margin:16px 0 0;text-wrap:balance}
+.emp__cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.emp__btn{background:var(--coral);color:#fff;font:700 15.5px var(--serif);padding:15px 26px;border-radius:10px;border:1.5px solid var(--coral)}
+.emp__btn:hover{background:var(--coral2);border-color:var(--coral2)}
+.emp__btn--g{background:transparent}
+.emp__txt b{font-weight:700}.emp__txt a{text-decoration:underline;text-underline-offset:3px}
+.empA{background:#fff;padding-bottom:84px}
+.empA__top{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--navy) url(asuncion-atardecer.jpg) center/cover;padding:120px 0 190px}
+.empA__v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.empA__top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,31,58,.92) 0%,rgba(11,31,58,.72) 45%,rgba(11,31,58,.15) 100%)}
+.empA .emp__h{max-width:19em;color:#fff}.empA .emp__btn--g{border-color:rgba(255,255,255,.6)}.empA .emp__btn--g:hover{background:rgba(255,255,255,.14)}
+.empA .emp__txt{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:-110px;position:relative}
+.empA .emp__txt p{background:#fff;border-radius:16px;padding:28px 30px;font-size:16px;line-height:1.65;color:var(--text);box-shadow:0 14px 40px rgba(11,31,58,.12);border-top:4px solid var(--coral)}
+.empA .emp__txt b{color:var(--navy)}
+@media(max-width:900px){.empA__top{padding:80px 0 130px}.empA .emp__txt{grid-template-columns:1fr;margin-top:-80px;gap:14px}.empA__top::after{background:rgba(11,31,58,.78)}}
+
 /* FOOTER */
 .footer__top{background:var(--sand);padding:40px 0 30px}
 .footer__cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;width:min(980px,92%)}

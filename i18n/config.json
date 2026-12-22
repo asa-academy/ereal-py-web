@@ -31,7 +31,12 @@
   "residencia.html",
   "empresa.html",
   "personal-shopper.html",
-  "sobre-ereal-py.html"
+  "sobre-ereal-py.html",
+  "paso-a-paso.html",
+  "preguntas-frecuentes.html",
+  "aviso-legal.html",
+  "privacidad.html",
+  "cookies.html"
  ],
  "scripts": [
   "common.js",
@@ -50,7 +55,12 @@
   "empresa",
   "personal-shopper",
   "sobre-ereal-py",
-  "presentacion"
+  "presentacion",
+  "paso-a-paso",
+  "preguntas-frecuentes",
+  "aviso-legal",
+  "privacidad",
+  "cookies"
  ],
  "data": [
   "Preventa",
@@ -123,6 +133,7 @@
   "septiembre",
   "octubre",
   "noviembre",
-  "diciembre"
+  "diciembre",
+  " en "
  ]
 }

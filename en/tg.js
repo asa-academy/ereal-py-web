@@ -17,7 +17,7 @@
         '<p>Before publishing them on the website, we share them with our investor community.</p>' +
         '<ul><li>' + CHECK + 'Units at launch prices</li><li>' + CHECK + 'Data-driven analysis of each project</li><li>' + CHECK + 'Alerts for the last available units</li></ul>' +
         BTN("Join the channel for free") + '<small>Free · no spam · leave whenever you like</small></div>' +
-        '<div class="tgBand__qr"><div class="tgQr"><img src="tg-qr.svg" alt="Telegram channel QR @erealpy" width="190" height="190"><b>@EREALPY</b><span>Scan it with your phone</span></div>' +
+        '<div class="tgBand__qr"><div class="tgQr"><img src="/tg-qr.svg" alt="Telegram channel QR @erealpy" width="190" height="190"><b>@EREALPY</b><span>Scan it with your phone</span></div>' +
         '<span class="tgPlane tgPlane--1">' + PLANE + '</span><span class="tgPlane tgPlane--2">' + PLANE + "</span></div>" +
         "</div></section>";
     },

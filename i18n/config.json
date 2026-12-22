@@ -1,9 +1,9 @@
 {
  "site": "https://ereal-py-web.vercel.app",
  "langs": [
-  "en",
   "ca",
   "pt",
+  "en",
   "de",
   "fr"
  ],

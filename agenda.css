@@ -74,3 +74,8 @@
 .nav .nav__agenda{display:none}
 @media(max-width:960px){.nav .nav__agenda{display:block;color:#E03A2B!important;font-weight:700}}
 .agSec__in>*{min-width:0}
+/* La lista de confirmación del widget no hereda el estilo de la columna azul */
+.agSec .agw__done ul,.agw__done ul{display:grid;gap:10px}
+.agSec .agw__done li,.agw__done li{display:block;color:#33415C;font-size:15px;line-height:1.5}
+.agSec .agw__done li b,.agw__done li b{display:inline;color:#0B1F3A}
+.agSec .agw__done li a,.agw__done li a{display:inline;color:#0B1F3A;font-weight:700;white-space:nowrap}

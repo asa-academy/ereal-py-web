@@ -36,7 +36,7 @@
     const render = async () => {
       const list = filtered();
       $("#l-count").textContent = list.length + (list.length === 1 ? " proyecto" : " proyectos");
-      $("#l-title").textContent = (norm(tip) === "departamento" ? (est === "Preventa" ? "Departamentos en preventa" : "Departamentos") : norm(tip) === "casa" ? "Casas" : obra ? "Obra nueva" : "Inversiones inmobiliarias") + " en " + (E.locLabel(sel) || "Paraguay");
+      $("#l-title").textContent = (norm(tip) === "departamento" ? (norm(est) === "preventa" ? "Departamentos en preventa" : "Departamentos") : norm(tip) === "casa" ? "Casas" : obra ? "Obra nueva" : "Inversiones inmobiliarias") + " en " + (E.locLabel(sel) || "Paraguay");
       document.querySelectorAll(".vswitch button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
       $("#l-grid").hidden = view === "mapa";
       $("#l-mapwrap").hidden = view !== "mapa";

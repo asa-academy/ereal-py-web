@@ -56,7 +56,7 @@
           '<label class="agw__f agw__f--full" data-k="budget" hidden><span>Budget approximatif</span><select name="budget"><option value="">Choisissez une fourchette</option>' + BUDGETS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join("") + '</select></label>' +
           '<label class="agw__f agw__f--full"><span>Commentaire <i>(facultatif)</i></span><textarea name="comment" rows="3" placeholder="Dites-nous brièvement ce que vous recherchez"></textarea></label>' +
           '<input name="website" tabindex="-1" autocomplete="off" class="agw__hp" aria-hidden="true">' +
-          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> J\'accepte qu\'EReal PY utilise mes données pour organiser cet appel.</label>' +
+          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> <span>J\'accepte qu\'EReal PY utilise mes données pour organiser cet appel, conformément à la <a href="/fr/privacidad" target="_blank" style="text-decoration:underline">politique de confidentialité</a>.</span></label>' +
         '</div>' +
         '<p class="agw__err" data-k="err" role="alert"></p>' +
         '<div class="agw__bar"><button type="button" class="agw__link" data-k="back">← Changer l\'heure</button><button type="submit" class="agw__btn" data-k="send">Confirmer mon appel</button></div>' +
@@ -104,7 +104,7 @@
     function whenText(s) {
       var d = new Date(s), tz = clientTz();
       var py = cap(fmt(d, PY, { weekday: "long", day: "numeric", month: "long" })) + ' à <b>' + hm(d, PY) + '</b> (heure du Paraguay)';
-      return showClient() ? py + ' · <b>' + hm(d, tz) + '</b> en ' + esc(placeName(cSel.value, tz) === "votre fuseau horaire" ? "votre heure locale" : placeName(cSel.value, tz)) : py;
+      return showClient() ? py + ' · <b>' + hm(d, tz) + '</b>  ·  ' + esc(placeName(cSel.value, tz) === "votre fuseau horaire" ? "votre heure locale" : placeName(cSel.value, tz)) : py;
     }
     function picked() {
       q("next").disabled = !st.slot;

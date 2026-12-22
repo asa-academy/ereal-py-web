@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script>window.EREAL_LANG="de";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investmentprojekte vergleichen | EReal PY</title>
+<meta name="description" content="Vergleichen Sie Immobilienprojekte in Paraguay: Preis pro m², geschätzte Rendite, Zahlungsweise, Übergabe und mehr.">
+<meta property="og:title" content="EReal PY | Immobilien-Investmentfirma in Paraguay">
+<meta property="og:description" content="Anlageimmobilien, Neubauten im Vorverkauf, Aufenthalt und Unternehmensgründung in Paraguay.">
+<meta property="og:image" content="/og.jpg">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=55">
+<link rel="stylesheet" href="/agenda.css?v=4">
+<link rel="alternate" hreflang="es" href="https://ereal-py-web.vercel.app/comparar" data-i18n>
+<link rel="alternate" hreflang="en" href="https://ereal-py-web.vercel.app/en/comparar" data-i18n>
+<link rel="alternate" hreflang="ca" href="https://ereal-py-web.vercel.app/ca/comparar" data-i18n>
+<link rel="alternate" hreflang="pt" href="https://ereal-py-web.vercel.app/pt/comparar" data-i18n>
+<link rel="alternate" hreflang="de" href="https://ereal-py-web.vercel.app/de/comparar" data-i18n>
+<link rel="alternate" hreflang="fr" href="https://ereal-py-web.vercel.app/fr/comparar" data-i18n>
+<link rel="alternate" hreflang="x-default" href="https://ereal-py-web.vercel.app/comparar" data-i18n>
+</head>
+<body class="inner">
+
+<!-- HEADER -->
+<header class="header solid header--inner" id="header">
+  <div class="header__top">
+    <a class="hdrCta" href="/de/agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kostenloses Erstgespräch</a>
+    <span class="langs" translate="no"><a href="/comparar" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/en/comparar" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/ca/comparar" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><a href="/pt/comparar" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><b>DE</b><a href="/fr/comparar" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></span>
+  </div>
+  <div class="header__bot">
+    <a href="/de/" class="logo" aria-label="EReal PY, zur Startseite">
+      <img class="logo__l logo__l--w" src="/logo-oscuro.png" alt="EReal PY" width="194" height="46">
+      <img class="logo__l logo__l--c" src="/logo-claro.png" alt="EReal PY" width="194" height="46">
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/de/comprar" class="nav__cta">Immobilieninvestments</a> <a href="/de/comparar" class="is-on">Vergleichen</a> <a href="/de/residencia">Aufenthalt</a> <a href="/de/empresa">Unternehmen</a> <a href="/de/sobre-ereal-py">Über EReal PY</a> <a href="/de/agendar" class="nav__agenda">Kostenloses Erstgespräch</a>
+    <div class="nav__langs" translate="no"><a href="/comparar" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/en/comparar" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/ca/comparar" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><a href="/pt/comparar" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><b>DE</b><a href="/fr/comparar" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></div></nav>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="paper">
+<section class="cmpHero">
+  <div class="container">
+    <h1 data-k="cmp.title" data-label="título">Projekte vergleichen</h1>
+    <p data-k="cmp.sub" data-label="subtítulo">Wählen Sie bis zu drei Projekte und vergleichen Sie sie nebeneinander: Preis pro m², Zahlungsweise, geschätzte Rendite und Übergabe.</p>
+  </div>
+</section>
+<section class="cmp">
+  <div class="container">
+    <div class="cmp__pick" id="cmp-pick"></div>
+    <div id="cmp-out"><div class="cmp__empty">Projekte werden geladen…</div></div>
+    <p class="cmp__note" data-k="cmp.note" data-label="nota legal">Renditen, Mieten und Wertsteigerungen sind unverbindliche Schätzungen und nicht garantiert. Prüfen Sie vor einer Investition die Bedingungen jedes Projekts.</p>
+  </div>
+</section>
+
+<div data-tg="band"></div>
+
+<section class="ctaBand">
+  <div class="container ctaBand__in">
+    <div><h2 class="title" data-k="comprar.cta" data-label="Página Comprar · franja de contacto">Nicht gefunden, was Sie suchen?</h2>
+    <p data-k="comprar.ctaText" data-label="Página Comprar · texto franja contacto">Sagen Sie uns, welche Art von Investition Sie suchen, und wir senden Ihnen die Gelegenheiten, die wir nicht veröffentlichen.</p></div>
+    <a class="btn-gold" href="https://wa.me/595972900835?text=Hola%2C%20busco%20una%20propiedad%20de%20inversi%C3%B3n%20en%20Paraguay" target="_blank" rel="noopener">Schreiben Sie uns per WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="container footer__cols">
+      <div><h4>Asunción</h4><a href="/de/#contacto">Wohnungen zum Kauf in Asunción</a><a href="/de/#contacto">Wohnungen im Vorverkauf in Asunción</a><a href="/de/#contacto">Häuser zum Kauf in Asunción</a><a href="/de/#contacto">Maisonetten zum Kauf in Asunción</a><a href="/de/#contacto">Mietwohnungen in Asunción</a><a href="/de/#contacto">Neubauten zum Kauf in Asunción</a><a href="/de/#contacto">Grundstücke zum Kauf in Asunción</a><a href="/de/#contacto">Büros zum Kauf in Asunción</a></div>
+      <div><h4>Villa Morra</h4><a href="/de/#contacto">Wohnungen zum Kauf in Villa Morra</a><a href="/de/#contacto">Neubauten in Villa Morra</a><a href="/de/#contacto">Büros zum Kauf in Villa Morra</a><h4>Carmelitas</h4><a href="/de/#contacto">Wohnungen zum Kauf in Carmelitas</a><a href="/de/#contacto">Neubauten in Carmelitas</a><a href="/de/#contacto">Mietwohnungen in Carmelitas</a></div>
+      <div><h4>Recoleta</h4><a href="/de/#contacto">Wohnungen zum Kauf in Recoleta</a><a href="/de/#contacto">Neubauten in Recoleta</a><a href="/de/#contacto">Lofts zum Kauf in Recoleta</a><h4>Mburucuyá</h4><a href="/de/#contacto">Wohnungen zum Kauf in Mburucuyá</a><a href="/de/#contacto">Neubauten in Mburucuyá</a></div>
+      <div><h4>Großraum Asunción</h4><a href="/de/#contacto">Häuser zum Kauf in Luque</a><a href="/de/#contacto">Häuser zum Kauf in San Bernardino</a><a href="/de/#contacto">Grundstücke zum Kauf in Luque</a><h4>Leistungen</h4><a href="/de/residencia">Aufenthalt in Paraguay</a><a href="/de/empresa">Unternehmensgründung</a><a href="/de/personal-shopper">Investment-Personal-Shopper</a><a href="/de/#contacto" data-interes="Alquilar">Mietverwaltung</a></div>
+    </div>
+    <div class="footer__brand">
+      <span class="logo logo--dark"><img class="logo__l" src="/logo-claro.png" alt="EReal PY" width="228" height="54"></span>
+      <nav><a href="/de/#empresa">Schritt für Schritt</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Aktuelles</a><a href="/de/#contacto">FAQ</a><a href="/de/sobre-ereal-py">Über EReal PY</a><a href="/de/#contacto">Kontakt</a></nav>
+    </div>
+  </div>
+  <div class="footer__bot">
+    <div class="container footer__offices">
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Asunción</b><a href="/de/#contacto">Immobilienagentur in Asunción</a><span>Asunción, Paraguay</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Aufenthalt</b><a href="/de/residencia">Aufenthalt in Paraguay</a><span>Komplettes Verfahren</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Unternehmen</b><a href="/de/empresa">Unternehmensgründung</a><span>Gesellschaft, Steuernummer (RUC) und Bank</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+    </div>
+    <div class="container footer__legal">
+      <p>Copyright <span id="y"></span> © EReal PY Immobilien-Investmentfirma · Impressum · Datenschutz · Cookie-Richtlinie</p>
+      <p class="tiny">Die Informationen auf dieser Website dienen der Orientierung und stellen keine Rechts-, Steuer- oder Finanzberatung dar. Stimmungsbilder und -videos: Pexels und Pixabay.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/595972900835" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script src="/de/common.js?v=56"></script>
+<script src="/de/tg.js?v=56"></script>
+<script src="/de/inner.js?v=56"></script>
+<script src="/de/comparar.js?v=57"></script>
+<script src="/de/i18n-data.js"></script>
+</body>
+</html>

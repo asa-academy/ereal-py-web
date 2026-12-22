@@ -64,7 +64,8 @@
       if (t === "img") {
         if (el.tagName === "IMG") { el.src = v; el.removeAttribute("srcset"); }
         else el.style.backgroundImage = `url("${v}")`;
-      } else if (t === "rich") el.innerHTML = rich(v);
+      } else if (window.EREAL_LANG) return;   // en otros idiomas se queda el texto traducido de la página
+      else if (t === "rich") el.innerHTML = rich(v);
       else el.textContent = v;
     });
   }
@@ -311,7 +312,7 @@
     { g: "Ganancia estimada (unidad al precio desde)", k: "plusTotal", label: "Plusvalía hasta la entrega", type: "money", better: "high", fn: A("plusTotal") },
     { g: "Ganancia estimada (unidad al precio desde)", k: "rentaTotal", label: "Renta neta al año", type: "money", better: "high", fn: A("rentaTotal") },
     { g: "Forma de pago", k: "entrada", label: "Entrada para reservar", unit: "% del precio", type: "pct", better: "low" },
-    { g: "Forma de pago", k: "cuotas", label: "Cuotas durante la obra", unit: "meses", type: "num", better: "high" },
+    { g: "Forma de pago", k: "cuotas", label: "Cuotas durante la obra", unit: " meses", type: "num", better: "high" },
     { g: "Forma de pago", k: "contraEntrega", label: "Pago a la entrega", type: "text", fn: (p) => {
       const n = Number(String(p.contraEntrega ?? "").replace(",", "."));
       if (String(p.contraEntrega ?? "").trim() !== "" && n > 0) return { v: String(n).replace(".", ",") + " % del precio", calc: false };
@@ -319,7 +320,7 @@
       return { v: "", calc: false };
     } },
     { g: "Obra y entrega", k: "entrega", label: "Entrega estimada", type: "text" },
-    { g: "Obra y entrega", k: "meses", label: "Meses hasta la entrega", unit: "meses", type: "num", better: "low", fn: A("meses") },
+    { g: "Obra y entrega", k: "meses", label: "Meses hasta la entrega", unit: " meses", type: "num", better: "low", fn: A("meses") },
     { g: "Obra y entrega", k: "avance", label: "Estado de la obra", type: "text", fn: (p) => {
       const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
       if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Inicio de obra: " + MES[Number(m[2]) - 1] + " " + m[1] : "Obra sin empezar", calc: false }; }
@@ -332,10 +333,10 @@
     { g: "Seguridad de la inversión", k: "obrasEntregadas", label: "Proyectos ya entregados por la desarrolladora", type: "num", better: "high" },
     { g: "Seguridad de la inversión", k: "obrasEnConstruccion", label: "Proyectos de la desarrolladora en construcción o por empezar", type: "num" },
     { g: "Demanda de la zona (Censo 2022)", k: "demLectura", label: "Lectura de la demanda", help: "demanda", type: "text" },
-    { g: "Demanda de la zona (Censo 2022)", k: "demHabitantes", label: "Habitantes del distrito", unit: "personas", type: "num" },
-    { g: "Demanda de la zona (Censo 2022)", k: "demPersonas", label: "Personas por vivienda", unit: "personas", type: "num" },
+    { g: "Demanda de la zona (Censo 2022)", k: "demHabitantes", label: "Habitantes del distrito", unit: " personas", type: "num" },
+    { g: "Demanda de la zona (Censo 2022)", k: "demPersonas", label: "Personas por vivienda", unit: " personas", type: "num" },
     { g: "Producto", k: "segmento", label: "Segmento de calidad", type: "text", help: "segmento", better: "rank", rank: { AA: 5, A: 4, BBB: 3, BB: 2, B: 1 }, fn: (p) => ({ v: p.segmento ? p.segmento + (SEGMENTOS[p.segmento] ? " · " + SEGMENTOS[p.segmento] : "") : "", calc: false, r: p.segmento }) },
-    { g: "Producto", k: "servicios", label: "Servicios a menos de 1 km", unit: "lugares", type: "num", better: "high", fn: (p) => { const n = servItems(p).length; return { v: n || "", calc: false }; } },
+    { g: "Producto", k: "servicios", label: "Servicios a menos de 1 km", unit: " lugares", type: "num", better: "high", fn: (p) => { const n = servItems(p).length; return { v: n || "", calc: false }; } },
     { g: "Producto", k: "superficie", label: "Superficie", unit: "m²", type: "text" },
     { g: "Producto", k: "tipologias", label: "Tipologías", type: "text" },
     { g: "Producto", k: "alquilerTemporal", label: "Permite alquiler temporal (Airbnb)", type: "text" },

@@ -16,7 +16,14 @@
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=55">
-<link rel="stylesheet" href="agenda.css?v=3">
+<link rel="stylesheet" href="agenda.css?v=4">
+<link rel="alternate" hreflang="es" href="https://ereal-py-web.vercel.app/" data-i18n>
+<link rel="alternate" hreflang="en" href="https://ereal-py-web.vercel.app/en/" data-i18n>
+<link rel="alternate" hreflang="ca" href="https://ereal-py-web.vercel.app/ca/" data-i18n>
+<link rel="alternate" hreflang="pt" href="https://ereal-py-web.vercel.app/pt/" data-i18n>
+<link rel="alternate" hreflang="de" href="https://ereal-py-web.vercel.app/de/" data-i18n>
+<link rel="alternate" hreflang="fr" href="https://ereal-py-web.vercel.app/fr/" data-i18n>
+<link rel="alternate" hreflang="x-default" href="https://ereal-py-web.vercel.app/" data-i18n>
 </head>
 <body>
 
@@ -24,7 +31,7 @@
 <header class="header" id="header">
   <div class="header__top">
     <a class="hdrCta" href="/agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Llamada de diagnóstico gratuita</a>
-    <span class="langs"><b>ES</b><span>CA</span><span>EN</span></span>
+    <span class="langs" translate="no"><b>ES</b><a href="/en/" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/ca/" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><a href="/pt/" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><a href="/de/" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><a href="/fr/" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></span>
   </div>
   <div class="header__bot">
     <a href="/" class="logo" aria-label="EReal PY, ir a la portada">
@@ -38,7 +45,7 @@
       <a href="/empresa">Empresa</a>
       <a href="/sobre-ereal-py">Sobre EReal PY</a>
       <a href="/agendar" class="nav__agenda">Llamada de diagnóstico gratuita</a>
-    </nav>
+    <div class="nav__langs" translate="no"><b>ES</b><a href="/en/" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/ca/" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><a href="/pt/" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><a href="/de/" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><a href="/fr/" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></div></nav>
     <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -105,10 +112,10 @@
 <section class="sec sec--big cities" id="zonas">
   <div class="container"><h2 class="title center" data-k="zonas.title" data-label="Zonas · título">EReal PY dispone de una extensa cartera de propiedades en las mejores ubicaciones de Asunción, Gran Asunción, Ciudad del Este y Encarnación.</h2></div>
   <div class="cities__row">
-    <a href="/comprar?zona=Asunción" class="city" data-zona-link="zona1.name"><img src="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Asunción" loading="lazy" data-k="zona1.img" data-label="Zonas · foto 1"><span><small>Propiedades en</small><span data-k="zona1.name" data-label="Zonas · nombre 1">Asunción</span></span></a>
-    <a href="/comprar?ciudad=Gran Asunción" class="city" data-zona-link="zona2.name"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia_de_Luque_120623_HDR.jpg?width=900" alt="Gran Asunción" loading="lazy" data-k="zona2.img" data-label="Zonas · foto 2"><span><small>Propiedades en</small><span data-k="zona2.name" data-label="Zonas · nombre 2">Gran Asunción</span></span></a>
-    <a href="/comprar?ciudad=Ciudad del Este" class="city" data-zona-link="zona3.name"><img src="https://images.pexels.com/photos/5382674/pexels-photo-5382674.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Ciudad del Este" loading="lazy" data-k="zona3.img" data-label="Zonas · foto 3"><span><small>Propiedades en</small><span data-k="zona3.name" data-label="Zonas · nombre 3">Ciudad del Este</span></span></a>
-    <a href="/comprar?ciudad=Encarnación" class="city" data-zona-link="zona4.name"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crepúsculo_sobre_la_costanera_de_Encarnación_con_Posadas_en_el_horizonte.jpg?width=900" alt="Encarnación" loading="lazy" data-k="zona4.img" data-label="Zonas · foto 4"><span><small>Propiedades en</small><span data-k="zona4.name" data-label="Zonas · nombre 4">Encarnación</span></span></a>
+    <a href="/comprar?zona=Asunción" class="city" data-zona-link="zona1.name"><img src="https://images.pexels.com/photos/34298766/pexels-photo-34298766.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Asunción" loading="lazy" data-k="zona1.img" data-label="Zonas · foto 1"><span><small>Propiedades en</small><span data-k="zona1.name" data-loc="Asunción" data-label="Zonas · nombre 1">Asunción</span></span></a>
+    <a href="/comprar?ciudad=Gran Asunción" class="city" data-zona-link="zona2.name"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Iglesia_de_Luque_120623_HDR.jpg?width=900" alt="Gran Asunción" loading="lazy" data-k="zona2.img" data-label="Zonas · foto 2"><span><small>Propiedades en</small><span data-k="zona2.name" data-loc="Gran Asunción" data-label="Zonas · nombre 2">Gran Asunción</span></span></a>
+    <a href="/comprar?ciudad=Ciudad del Este" class="city" data-zona-link="zona3.name"><img src="https://images.pexels.com/photos/5382674/pexels-photo-5382674.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Ciudad del Este" loading="lazy" data-k="zona3.img" data-label="Zonas · foto 3"><span><small>Propiedades en</small><span data-k="zona3.name" data-loc="Ciudad del Este" data-label="Zonas · nombre 3">Ciudad del Este</span></span></a>
+    <a href="/comprar?ciudad=Encarnación" class="city" data-zona-link="zona4.name"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crepúsculo_sobre_la_costanera_de_Encarnación_con_Posadas_en_el_horizonte.jpg?width=900" alt="Encarnación" loading="lazy" data-k="zona4.img" data-label="Zonas · foto 4"><span><small>Propiedades en</small><span data-k="zona4.name" data-loc="Encarnación" data-label="Zonas · nombre 4">Encarnación</span></span></a>
   </div>
 </section>
 
@@ -185,9 +192,9 @@
 
 <a class="wa" href="https://wa.me/595972900835" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
-<script src="common.js?v=55"></script>
-<script src="tg.js?v=55"></script>
-<script src="script.js?v=57"></script>
-<script src="agenda.js?v=1"></script>
+<script src="common.js?v=56"></script>
+<script src="tg.js?v=56"></script>
+<script src="script.js?v=58"></script>
+<script src="agenda.js?v=2"></script>
 </body>
 </html>

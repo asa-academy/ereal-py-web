@@ -52,9 +52,9 @@
         <header><i></i><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small></header>
         <div class="cmpSum__g">
           ${kpi("Inviertes desde", pr.val ? pr.val : null, a.pm2 ? E.money(a.pm2) + "/m²" : "")}
-          ${kpi("Valor estimado a la entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? "en " + a.meses + " meses" : "")}
+          ${kpi("Valor estimado a la entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? a.meses + " meses hasta la entrega" : "")}
           ${kpi("Plusvalía estimada", a.plusvalia != null ? (a.plusvalia >= 0 ? "+" : "") + pct(a.plusvalia, a.plusvalia % 1 !== 0 && Math.abs(a.plusvalia * 10 - Math.round(a.plusvalia * 10)) < 1e-9 ? 1 : 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " al año" : "")}
-          ${kpi("Renta neta en alquiler", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "bruta " + pct(a.bruta) : "larga duración")}
+          ${kpi("Renta neta en alquiler", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "Rentabilidad bruta: " + pct(a.bruta) : "larga duración")}
         </div>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Qué hay cerca<span>${E.servItems(p).length} lugares a 1 km</span></button>` : `<span class="svBtn--none"></span>`}</article>`;
     }).join("")}</div>`;
   }
@@ -150,7 +150,7 @@
         <li><b>Valor a la entrega:</b> m² de pisos terminados recientes (a estrenar o de menos de 5 años) del mismo segmento y tipología en la zona, más una prima de obra nueva (por defecto ${A.prima} %) por mejores calidades y amenities, actualizado con la subida anual estimada hasta la entrega (por defecto 4,5 %: inflación objetivo del BCP del 3,5 % más el crecimiento real de la zona).</li>
         <li><b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).</li>
         <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("es-ES")} % al año, objetivo del BCP) hasta la fecha de entrega, que es cuando empieza a cobrarse.</li>
-        <li><b>Rentabilidad neta del alquiler:</b> descuenta ${A.vacancia} mes sin inquilino al año, ${A.admin ? A.admin * 100 + " % de gestión del alquiler, " : ""}un ${(A.impMant * 100).toLocaleString("es-ES")} % del valor para impuesto inmobiliario y mantenimiento, y suma un ${A.gastosCompra * 100} % de gastos de compra a la inversión.</li>
+        <li><b>Rentabilidad neta del alquiler:</b> descuenta ${A.vacancia} mes sin inquilino al año, ${A.admin ? A.admin * 100 + " % de gestión del alquiler, " : ""}${(A.impMant * 100).toLocaleString("es-ES")} % del valor para impuesto inmobiliario y mantenimiento, y suma un ${A.gastosCompra * 100} % de gastos de compra a la inversión.</li>
         <li><b>Rentabilidad total:</b> renta neta más la subida anual estimada de la zona.</li>
       </ul>
       <p>${fuentes.length ? "Datos de mercado: " + E.esc(fuentes.join(" · ")) + ". " : ""}Son estimaciones de EReal PY con datos de mercado, no rentabilidades garantizadas.</p></details>`;

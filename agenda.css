@@ -98,3 +98,7 @@
 .agWho__t li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:#FF4D3D}
 .agWhy__cta{text-align:center;margin-top:30px}
 @media(max-width:860px){.agWhy__g,.agWho{grid-template-columns:1fr}.agWho{padding:24px}}
+/* Selector de idioma dentro del menú del móvil */
+.nav__langs{display:none}
+@media (max-width:960px){.nav__langs{display:flex;justify-content:center;gap:14px;padding:14px 0 4px;font-size:13px;letter-spacing:.04em}.nav__langs a{opacity:.7}.nav__langs b{color:#FF4D3D}}
+@media (max-width:960px){.nav .nav__langs{align-items:center}.nav .nav__langs a,.nav .nav__langs b{border:0!important;padding:4px 2px!important;margin:0!important;width:auto!important;line-height:1.2;font-size:13px}}

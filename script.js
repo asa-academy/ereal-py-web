@@ -92,11 +92,11 @@ document.addEventListener("ereal:content", (ev) => {
   if (grid) { if (obra.length) grid.innerHTML = obra.map(E.newCard).join(""); else grid.closest("section").style.display = "none"; }
   document.querySelectorAll("[data-zona-link]").forEach((a) => {
     const n = a.querySelector("[data-k]") && a.querySelector('[data-k$=".name"]');
-    if (n) { const q = E.locQuery(E.resolveLoc(pub, n.textContent.trim())); a.href = "/comprar" + (q.toString() ? "?" + q : ""); }
+    if (n) { const q = E.locQuery(E.resolveLoc(pub, (window.EREAL_LANG && n.dataset.loc) || n.textContent.trim())); a.href = "/comprar" + (q.toString() ? "?" + q : ""); }
   });
   // frases del vídeo de portada
   const s = c.site || {};
-  if (window.EREAL_REEL) window.EREAL_REEL.forEach((sc, i) => { if (s["hero.w" + (i + 1)]) sc.word = s["hero.w" + (i + 1)]; });
+  if (window.EREAL_REEL && !window.EREAL_LANG) window.EREAL_REEL.forEach((sc, i) => { if (s["hero.w" + (i + 1)]) sc.word = s["hero.w" + (i + 1)]; });
 });
 
 // Formulario -> WhatsApp

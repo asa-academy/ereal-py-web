@@ -39,7 +39,7 @@
       '<div class="agw__card">' +
       '<div class="agw__steps"><span class="on" data-s="1">1 · Día y hora</span><span data-s="2">2 · Tus datos</span><span data-s="3">3 · Confirmación</span></div>' +
       '<div class="agw__pane" data-p="1">' +
-        '<label class="agw__f agw__f--inline"><span>¿Desde qué país nos llamas?</span><select data-k="country"><option value="">Elige tu país</option>' + COUNTRIES.map(function (c) { return '<option>' + esc(c[0]) + '</option>'; }).join("") + '</select></label>' +
+        '<label class="agw__f agw__f--inline"><span>¿Desde qué país nos llamas?</span><select data-k="country"><option value="">Elige tu país</option>' + COUNTRIES.map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[0]) + '</option>'; }).join("") + '</select></label>' +
         '<p class="agw__tz" data-k="tzline"></p>' +
         '<div class="agw__days" data-k="days"><p class="agw__msg">Cargando la agenda…</p></div>' +
         '<div class="agw__times" data-k="times"></div>' +
@@ -51,9 +51,9 @@
           '<label class="agw__f agw__f--full"><span>Nombre completo</span><input name="name" autocomplete="name" required></label>' +
           '<label class="agw__f"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>' +
           '<label class="agw__f"><span>Teléfono de WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="+34 600 000 000" required></label>' +
-          '<label class="agw__f"><span>País de residencia</span><select name="country" required><option value="">Elige tu país</option>' + COUNTRIES.map(function (c) { return '<option>' + esc(c[0]) + '</option>'; }).join("") + '</select></label>' +
+          '<label class="agw__f"><span>País de residencia</span><select name="country" required><option value="">Elige tu país</option>' + COUNTRIES.map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[0]) + '</option>'; }).join("") + '</select></label>' +
           '<label class="agw__f"><span>Motivo de la consulta</span><select name="service" required><option value="">Elige un servicio</option>' + SERVICES.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join("") + '</select></label>' +
-          '<label class="agw__f agw__f--full" data-k="budget" hidden><span>Presupuesto aproximado</span><select name="budget"><option value="">Elige un rango</option>' + BUDGETS.map(function (b) { return '<option>' + esc(b) + '</option>'; }).join("") + '</select></label>' +
+          '<label class="agw__f agw__f--full" data-k="budget" hidden><span>Presupuesto aproximado</span><select name="budget"><option value="">Elige un rango</option>' + BUDGETS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join("") + '</select></label>' +
           '<label class="agw__f agw__f--full"><span>Comentario <i>(opcional)</i></span><textarea name="comment" rows="3" placeholder="Cuéntanos brevemente qué buscas"></textarea></label>' +
           '<input name="website" tabindex="-1" autocomplete="off" class="agw__hp" aria-hidden="true">' +
           '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> Acepto que EReal PY use mis datos para gestionar esta llamada.</label>' +
@@ -119,7 +119,7 @@
       e.preventDefault();
       var err = q("err"); err.textContent = "";
       if (!form.ok.checked) { err.textContent = "Marca la casilla para poder agendar la llamada."; return; }
-      var data = { slot: st.slot, name: form.name.value, email: form.email.value, phone: form.phone.value, country: form.country.value, service: form.service.value, budget: form.service.value === "inversion" ? form.budget.value : "", comment: form.comment.value, website: form.website.value, tz: clientTz() };
+      var data = { slot: st.slot, name: form.name.value, email: form.email.value, phone: form.phone.value, country: form.country.value, service: form.service.value, budget: form.service.value === "inversion" ? form.budget.value : "", comment: form.comment.value, website: form.website.value, tz: clientTz(), lang: window.EREAL_LANG || "es" };
       var btn = q("send"); btn.disabled = true; btn.textContent = "Agendando…";
       fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })

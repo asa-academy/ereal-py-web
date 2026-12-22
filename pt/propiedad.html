@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<script>window.EREAL_LANG="pt";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imóvel | EReal PY</title>
+<meta name="description" content="Apresentação do projeto imobiliário no Paraguai.">
+<meta property="og:title" content="EReal PY | Imobiliária de investimento no Paraguai">
+<meta property="og:description" content="Imóveis para investimento, lançamentos na planta, residência e abertura de empresa no Paraguai.">
+<meta property="og:image" content="/og.jpg">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=55">
+<link rel="stylesheet" href="/agenda.css?v=4">
+<link rel="alternate" hreflang="es" href="https://ereal-py-web.vercel.app/propiedad" data-i18n>
+<link rel="alternate" hreflang="en" href="https://ereal-py-web.vercel.app/en/propiedad" data-i18n>
+<link rel="alternate" hreflang="ca" href="https://ereal-py-web.vercel.app/ca/propiedad" data-i18n>
+<link rel="alternate" hreflang="pt" href="https://ereal-py-web.vercel.app/pt/propiedad" data-i18n>
+<link rel="alternate" hreflang="de" href="https://ereal-py-web.vercel.app/de/propiedad" data-i18n>
+<link rel="alternate" hreflang="fr" href="https://ereal-py-web.vercel.app/fr/propiedad" data-i18n>
+<link rel="alternate" hreflang="x-default" href="https://ereal-py-web.vercel.app/propiedad" data-i18n>
+</head>
+<body class="inner">
+
+<!-- HEADER -->
+<header class="header solid header--inner" id="header">
+  <div class="header__top">
+    <a class="hdrCta" href="/pt/agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Chamada de diagnóstico gratuita</a>
+    <span class="langs" translate="no"><a href="/propiedad" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/en/propiedad" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/ca/propiedad" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><b>PT</b><a href="/de/propiedad" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><a href="/fr/propiedad" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></span>
+  </div>
+  <div class="header__bot">
+    <a href="/pt/" class="logo" aria-label="EReal PY, ir para a página inicial">
+      <img class="logo__l logo__l--w" src="/logo-oscuro.png" alt="EReal PY" width="194" height="46">
+      <img class="logo__l logo__l--c" src="/logo-claro.png" alt="EReal PY" width="194" height="46">
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/pt/comprar" class="nav__cta is-on">Investimentos imobiliários</a> <a href="/pt/comparar">Comparar</a> <a href="/pt/residencia">Residência</a> <a href="/pt/empresa">Empresa</a> <a href="/pt/sobre-ereal-py">Sobre a EReal PY</a> <a href="/pt/agendar" class="nav__agenda">Chamada de diagnóstico gratuita</a>
+    <div class="nav__langs" translate="no"><a href="/propiedad" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/en/propiedad" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/ca/propiedad" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><b>PT</b><a href="/de/propiedad" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><a href="/fr/propiedad" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></div></nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="paper">
+<section class="pd" id="pd">
+  <div class="container">
+    <nav class="crumbs" id="pd-crumbs"><a href="/pt/comprar">Investimentos imobiliários</a></nav>
+    <div class="pd__head">
+      <div>
+        <h1 class="pd__title" id="pd-title">Carregando…</h1>
+        <div class="pd__stats" id="pd-stats"></div>
+      </div>
+      <div class="pd__price"><small id="pd-pricepre"></small><b id="pd-price"></b><span id="pd-ref"></span></div>
+    </div>
+    <div class="pd__grid">
+      <div class="pd__main">
+        <div class="gal" id="gal">
+          <div class="gal__stage" id="gal-stage"></div>
+          <button class="gal__nav gal__nav--l" id="gal-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="gal__nav gal__nav--r" id="gal-next" aria-label="Próxima foto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="gal__count" id="gal-count"></span>
+          <button class="gal__full" id="gal-full" aria-label="Ver em tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+        <div class="gal__thumbs" id="gal-thumbs"></div>
+
+        <div class="pd__body">
+          <h2 class="pd__h" id="pd-h"></h2>
+          <div class="pd__text" id="pd-text"></div>
+          <div id="pd-blocks"></div>
+        </div>
+      </div>
+
+      <aside class="pd__side">
+        <div class="pd__box">
+          <h3>Solicite mais informações</h3>
+          <span class="pd__boxref" id="pd-boxref"></span>
+          <textarea id="pd-msg" rows="4"></textarea>
+          <a class="btn-gold btn-gold--full" id="pd-send" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+          <a class="pd__brochure" id="pd-brochure" href="#" target="_blank" rel="noopener" download hidden>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg>
+            <span><b>Baixar folheto</b><small id="pd-brochure-name">PDF do projeto</small></span>
+          </a>
+        </div>
+        <div data-tg="side"></div>
+        <div class="pd__agent">
+          <img data-k="agent.img" data-label="Ficha propiedad · foto del asesor" src="/eduardo-hero.jpg" alt="">
+          <div><b data-k="agent.name" data-label="Ficha propiedad · nombre del asesor">Eduardo Castilla</b> <span data-k="agent.role" data-label="Ficha propiedad · cargo del asesor">Fundador · EReal PY</span> <a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="related" id="related" hidden>
+  <div class="container">
+    <h2 class="title center">Outros imóveis que podem interessar a você</h2>
+    <div class="lgrid" id="related-grid"></div>
+  </div>
+</section>
+</main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__x" id="lb-x" aria-label="Fechar">✕</button>
+  <button class="gal__nav gal__nav--l" id="lb-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <img id="lb-img" alt="">
+  <button class="gal__nav gal__nav--r" id="lb-next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="container footer__cols">
+      <div><h4>Assunção</h4><a href="/pt/#contacto">Apartamentos à venda em Assunção</a><a href="/pt/#contacto">Apartamentos na planta em Assunção</a><a href="/pt/#contacto">Casas à venda em Assunção</a><a href="/pt/#contacto">Duplex à venda em Assunção</a><a href="/pt/#contacto">Apartamentos para alugar em Assunção</a><a href="/pt/#contacto">Lançamentos à venda em Assunção</a><a href="/pt/#contacto">Terrenos à venda em Assunção</a><a href="/pt/#contacto">Escritórios à venda em Assunção</a></div>
+      <div><h4>Villa Morra</h4><a href="/pt/#contacto">Apartamentos à venda em Villa Morra</a><a href="/pt/#contacto">Lançamentos em Villa Morra</a><a href="/pt/#contacto">Escritórios à venda em Villa Morra</a><h4>Carmelitas</h4><a href="/pt/#contacto">Apartamentos à venda em Carmelitas</a><a href="/pt/#contacto">Lançamentos em Carmelitas</a><a href="/pt/#contacto">Apartamentos para alugar em Carmelitas</a></div>
+      <div><h4>Recoleta</h4><a href="/pt/#contacto">Apartamentos à venda em Recoleta</a><a href="/pt/#contacto">Lançamentos em Recoleta</a><a href="/pt/#contacto">Lofts à venda em Recoleta</a><h4>Mburucuyá</h4><a href="/pt/#contacto">Apartamentos à venda em Mburucuyá</a><a href="/pt/#contacto">Lançamentos em Mburucuyá</a></div>
+      <div><h4>Grande Assunção</h4><a href="/pt/#contacto">Casas à venda em Luque</a><a href="/pt/#contacto">Casas à venda em San Bernardino</a><a href="/pt/#contacto">Terrenos à venda em Luque</a><h4>Serviços</h4><a href="/pt/residencia">Residência no Paraguai</a><a href="/pt/empresa">Abertura de empresa</a><a href="/pt/personal-shopper">Personal shopper de investimento</a><a href="/pt/#contacto" data-interes="Alquilar">Administração de aluguel</a></div>
+    </div>
+    <div class="footer__brand">
+      <span class="logo logo--dark"><img class="logo__l" src="/logo-claro.png" alt="EReal PY" width="228" height="54"></span>
+      <nav><a href="/pt/#empresa">Passo a passo</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Atualidade</a><a href="/pt/#contacto">FAQ</a><a href="/pt/sobre-ereal-py">Sobre a EReal PY</a><a href="/pt/#contacto">Contato</a></nav>
+    </div>
+  </div>
+  <div class="footer__bot">
+    <div class="container footer__offices">
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Asunción</b><a href="/pt/#contacto">Imobiliária em Assunção</a><span>Assunção, Paraguai</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Residências</b><a href="/pt/residencia">Residência no Paraguai</a><span>Processo completo</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Empresas</b><a href="/pt/empresa">Abertura de empresa</a><span>Sociedade, RUC e banco</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+    </div>
+    <div class="container footer__legal">
+      <p>Copyright <span id="y"></span> © EReal PY Imobiliária de investimento · Aviso legal · Política de privacidade · Política de cookies</p>
+      <p class="tiny">As informações deste site são orientativas e não constituem assessoria jurídica, tributária nem financeira. Fotos e vídeos de ambiente: Pexels e Pixabay.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/595972900835" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script src="/pt/common.js?v=56"></script>
+<script src="/pt/tg.js?v=56"></script>
+<script src="/pt/inner.js?v=56"></script>
+<script src="/pt/i18n-data.js"></script>
+</body>
+</html>

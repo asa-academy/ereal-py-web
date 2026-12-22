@@ -17,9 +17,9 @@
   /* ---------------- LISTADO (lista o mapa) ---------------- */
   if ($("#l-grid")) {
     let all = [], sel = { ciudad: params.get("ciudad") || "", zona: params.get("zona") || "" }, view = params.get("vista") === "mapa" ? "mapa" : "lista", pmap = null;
-    const obra = params.get("obra") === "1", est = params.get("estado") || "";
+    const obra = params.get("obra") === "1", est = params.get("estado") || "", tip = params.get("tipo") || "";
     const filtered = () => {
-      let list = all.filter((p) => E.matchLoc(p, sel) && (!obra || p.obraNueva) && (!est || p.estado === est));
+      let list = all.filter((p) => E.matchLoc(p, sel) && (!obra || p.obraNueva) && (!est || p.estado === est) && (!tip || norm(p.tipo) === norm(tip)));
       const sort = $("#l-sort").value;
       if (sort) list = list.slice().sort((a, b) => {
         const pa = Number(a.precio) || (sort === "asc" ? Infinity : -1), pb = Number(b.precio) || (sort === "asc" ? Infinity : -1);
@@ -30,13 +30,13 @@
     };
     const syncUrl = () => {
       const q = E.locQuery(sel);
-      if (obra) q.set("obra", "1"); if (est) q.set("estado", est); if (view === "mapa") q.set("vista", "mapa");
+      if (obra) q.set("obra", "1"); if (est) q.set("estado", est); if (tip) q.set("tipo", tip); if (view === "mapa") q.set("vista", "mapa");
       history.replaceState(null, "", "/de/comprar" + (q.toString() ? "?" + q : ""));
     };
     const render = async () => {
       const list = filtered();
       $("#l-count").textContent = list.length + (list.length === 1 ? " Projekt" : " Projekte");
-      $("#l-title").textContent = (obra ? "Neubau" : "Immobilieninvestments") + " en " + (E.locLabel(sel) || "Paraguay");
+      $("#l-title").textContent = (norm(tip) === "departamento" ? (norm(est) === "preventa" ? "Wohnungen im Vorverkauf" : "Wohnungen") : norm(tip) === "casa" ? "Häuser" : obra ? "Neubau" : "Immobilieninvestments") + "  in  " + (E.locLabel(sel) || "Paraguay");
       document.querySelectorAll(".vswitch button").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
       $("#l-grid").hidden = view === "mapa";
       $("#l-mapwrap").hidden = view !== "mapa";

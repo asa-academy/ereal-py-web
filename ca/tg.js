@@ -17,7 +17,7 @@
         '<p>Abans de publicar-les al web, les compartim amb la nostra comunitat d\'inversors.</p>' +
         '<ul><li>' + CHECK + 'Unitats a preu de llançament</li><li>' + CHECK + 'Anàlisi amb dades de cada projecte</li><li>' + CHECK + 'Avís de les últimes unitats disponibles</li></ul>' +
         BTN("Unir-me gratis al canal") + '<small>Gratis · sense spam · surts quan vulguis</small></div>' +
-        '<div class="tgBand__qr"><div class="tgQr"><img src="tg-qr.svg" alt="QR del canal de Telegram @erealpy" width="190" height="190"><b>@EREALPY</b><span>Escaneja\'l amb el mòbil</span></div>' +
+        '<div class="tgBand__qr"><div class="tgQr"><img src="/tg-qr.svg" alt="QR del canal de Telegram @erealpy" width="190" height="190"><b>@EREALPY</b><span>Escaneja\'l amb el mòbil</span></div>' +
         '<span class="tgPlane tgPlane--1">' + PLANE + '</span><span class="tgPlane tgPlane--2">' + PLANE + "</span></div>" +
         "</div></section>";
     },

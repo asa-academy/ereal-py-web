@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<script>window.EREAL_LANG="ca";</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar projectes d'inversió | EReal PY</title>
+<meta name="description" content="Compara projectes immobiliaris al Paraguai: preu per m², rendibilitat estimada, forma de pagament, entrega i més.">
+<meta property="og:title" content="EReal PY | Immobiliària d'inversió al Paraguai">
+<meta property="og:description" content="Propietats d'inversió, obra nova en prevenda, residència i creació d'empresa al Paraguai.">
+<meta property="og:image" content="/og.jpg">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=55">
+<link rel="stylesheet" href="/agenda.css?v=4">
+<link rel="alternate" hreflang="es" href="https://ereal-py-web.vercel.app/comparar" data-i18n>
+<link rel="alternate" hreflang="en" href="https://ereal-py-web.vercel.app/en/comparar" data-i18n>
+<link rel="alternate" hreflang="ca" href="https://ereal-py-web.vercel.app/ca/comparar" data-i18n>
+<link rel="alternate" hreflang="pt" href="https://ereal-py-web.vercel.app/pt/comparar" data-i18n>
+<link rel="alternate" hreflang="de" href="https://ereal-py-web.vercel.app/de/comparar" data-i18n>
+<link rel="alternate" hreflang="fr" href="https://ereal-py-web.vercel.app/fr/comparar" data-i18n>
+<link rel="alternate" hreflang="x-default" href="https://ereal-py-web.vercel.app/comparar" data-i18n>
+</head>
+<body class="inner">
+
+<!-- HEADER -->
+<header class="header solid header--inner" id="header">
+  <div class="header__top">
+    <a class="hdrCta" href="/ca/agendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Trucada de diagnòstic gratuïta</a>
+    <span class="langs" translate="no"><a href="/comparar" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/en/comparar" hreflang="en" lang="en" title="English" data-lang-link>EN</a><b>CA</b><a href="/pt/comparar" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><a href="/de/comparar" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><a href="/fr/comparar" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></span>
+  </div>
+  <div class="header__bot">
+    <a href="/ca/" class="logo" aria-label="EReal PY, anar a la portada">
+      <img class="logo__l logo__l--w" src="/logo-oscuro.png" alt="EReal PY" width="194" height="46">
+      <img class="logo__l logo__l--c" src="/logo-claro.png" alt="EReal PY" width="194" height="46">
+    </a>
+    <nav class="nav" id="nav">
+      <a href="/ca/comprar" class="nav__cta">Inversions immobiliàries</a> <a href="/ca/comparar" class="is-on">Comparar</a> <a href="/ca/residencia">Residència</a> <a href="/ca/empresa">Empresa</a> <a href="/ca/sobre-ereal-py">Sobre EReal PY</a> <a href="/ca/agendar" class="nav__agenda">Trucada de diagnòstic gratuïta</a>
+    <div class="nav__langs" translate="no"><a href="/comparar" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/en/comparar" hreflang="en" lang="en" title="English" data-lang-link>EN</a><b>CA</b><a href="/pt/comparar" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><a href="/de/comparar" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><a href="/fr/comparar" hreflang="fr" lang="fr" title="Français" data-lang-link>FR</a></div></nav>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="paper">
+<section class="cmpHero">
+  <div class="container">
+    <h1 data-k="cmp.title" data-label="título">Compara projectes</h1>
+    <p data-k="cmp.sub" data-label="subtítulo">Tria fins a tres projectes i compara'ls l'un al costat de l'altre: preu per m², forma de pagament, rendibilitat estimada i entrega.</p>
+  </div>
+</section>
+<section class="cmp">
+  <div class="container">
+    <div class="cmp__pick" id="cmp-pick"></div>
+    <div id="cmp-out"><div class="cmp__empty">Carregant projectes…</div></div>
+    <p class="cmp__note" data-k="cmp.note" data-label="nota legal">Les rendibilitats, els lloguers i les revaloracions són estimacions orientatives, no garantides. Consulta les condicions de cada projecte abans d'invertir.</p>
+  </div>
+</section>
+
+<div data-tg="band"></div>
+
+<section class="ctaBand">
+  <div class="container ctaBand__in">
+    <div><h2 class="title" data-k="comprar.cta" data-label="Página Comprar · franja de contacto">No trobes el que busques?</h2>
+    <p data-k="comprar.ctaText" data-label="Página Comprar · texto franja contacto">Explica'ns quin tipus d'inversió busques i t'enviarem les oportunitats que no publiquem.</p></div>
+    <a class="btn-gold" href="https://wa.me/595972900835?text=Hola%2C%20busco%20una%20propiedad%20de%20inversi%C3%B3n%20en%20Paraguay" target="_blank" rel="noopener">Escriu-nos per WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="container footer__cols">
+      <div><h4>Asunción</h4><a href="/ca/#contacto">Pisos en venda a Asunción</a><a href="/ca/#contacto">Pisos en prevenda a Asunción</a><a href="/ca/#contacto">Cases en venda a Asunción</a><a href="/ca/#contacto">Dúplex en venda a Asunción</a><a href="/ca/#contacto">Pisos de lloguer a Asunción</a><a href="/ca/#contacto">Obra nova en venda a Asunción</a><a href="/ca/#contacto">Terrenys en venda a Asunción</a><a href="/ca/#contacto">Oficines en venda a Asunción</a></div>
+      <div><h4>Villa Morra</h4><a href="/ca/#contacto">Pisos en venda a Villa Morra</a><a href="/ca/#contacto">Obra nova a Villa Morra</a><a href="/ca/#contacto">Oficines en venda a Villa Morra</a><h4>Carmelitas</h4><a href="/ca/#contacto">Pisos en venda a Carmelitas</a><a href="/ca/#contacto">Obra nova a Carmelitas</a><a href="/ca/#contacto">Pisos de lloguer a Carmelitas</a></div>
+      <div><h4>Recoleta</h4><a href="/ca/#contacto">Pisos en venda a Recoleta</a><a href="/ca/#contacto">Obra nova a Recoleta</a><a href="/ca/#contacto">Lofts en venda a Recoleta</a><h4>Mburucuyá</h4><a href="/ca/#contacto">Pisos en venda a Mburucuyá</a><a href="/ca/#contacto">Obra nova a Mburucuyá</a></div>
+      <div><h4>Gran Asunción</h4><a href="/ca/#contacto">Cases en venda a Luque</a><a href="/ca/#contacto">Cases en venda a San Bernardino</a><a href="/ca/#contacto">Terrenys en venda a Luque</a><h4>Serveis</h4><a href="/ca/residencia">Residència al Paraguai</a><a href="/ca/empresa">Creació d'empresa</a><a href="/ca/personal-shopper">Personal shopper d'inversió</a><a href="/ca/#contacto" data-interes="Alquilar">Gestió del lloguer</a></div>
+    </div>
+    <div class="footer__brand">
+      <span class="logo logo--dark"><img class="logo__l" src="/logo-claro.png" alt="EReal PY" width="228" height="54"></span>
+      <nav><a href="/ca/#empresa">Pas a pas</a><a href="https://www.youtube.com/@ERealPY" target="_blank" rel="noopener">Actualitat</a><a href="/ca/#contacto">FAQ</a><a href="/ca/sobre-ereal-py">Sobre EReal PY</a><a href="/ca/#contacto">Contacte</a></nav>
+    </div>
+  </div>
+  <div class="footer__bot">
+    <div class="container footer__offices">
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Asunción</b><a href="/ca/#contacto">Immobiliària a Asunción</a><span>Asunción, Paraguai</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Residències</b><a href="/ca/residencia">Residència al Paraguai</a><span>Tràmit complet</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+      <div class="office"><img src="/mark.png" alt=""><div><b>EReal PY Empreses</b><a href="/ca/empresa">Creació d'empresa</a><span>Societat, RUC i banc</span><a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a></div></div>
+    </div>
+    <div class="container footer__legal">
+      <p>Copyright <span id="y"></span> © EReal PY Immobiliària d'inversió · Avís legal · Política de privacitat · Política de galetes</p>
+      <p class="tiny">La informació d'aquest web és orientativa i no constitueix assessorament legal, fiscal ni financer. Fotografies i vídeos d'ambient: Pexels i Pixabay.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/595972900835" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script src="/ca/common.js?v=56"></script>
+<script src="/ca/tg.js?v=56"></script>
+<script src="/ca/inner.js?v=56"></script>
+<script src="/ca/comparar.js?v=57"></script>
+<script src="/ca/i18n-data.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@
         '<p>Antes de publicá-las no site, compartilhamos com nossa comunidade de investidores.</p>' +
         '<ul><li>' + CHECK + 'Unidades a preço de lançamento</li><li>' + CHECK + 'Análise com dados de cada projeto</li><li>' + CHECK + 'Aviso das últimas unidades disponíveis</li></ul>' +
         BTN("Entrar grátis no canal") + '<small>Grátis · sem spam · saia quando quiser</small></div>' +
-        '<div class="tgBand__qr"><div class="tgQr"><img src="tg-qr.svg" alt="QR do canal do Telegram @erealpy" width="190" height="190"><b>@EREALPY</b><span>Escaneie com o celular</span></div>' +
+        '<div class="tgBand__qr"><div class="tgQr"><img src="/tg-qr.svg" alt="QR do canal do Telegram @erealpy" width="190" height="190"><b>@EREALPY</b><span>Escaneie com o celular</span></div>' +
         '<span class="tgPlane tgPlane--1">' + PLANE + '</span><span class="tgPlane tgPlane--2">' + PLANE + "</span></div>" +
         "</div></section>";
     },

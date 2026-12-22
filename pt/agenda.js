@@ -56,7 +56,7 @@
           '<label class="agw__f agw__f--full" data-k="budget" hidden><span>Orçamento aproximado</span><select name="budget"><option value="">Escolha uma faixa</option>' + BUDGETS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join("") + '</select></label>' +
           '<label class="agw__f agw__f--full"><span>Comentário <i>(opcional)</i></span><textarea name="comment" rows="3" placeholder="Conte brevemente o que você procura"></textarea></label>' +
           '<input name="website" tabindex="-1" autocomplete="off" class="agw__hp" aria-hidden="true">' +
-          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> Aceito que a EReal PY use meus dados para gerenciar esta chamada.</label>' +
+          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> <span>Aceito que a EReal PY use meus dados para gerenciar esta chamada, conforme a <a href="/pt/privacidad" target="_blank" style="text-decoration:underline">política de privacidade</a>.</span></label>' +
         '</div>' +
         '<p class="agw__err" data-k="err" role="alert"></p>' +
         '<div class="agw__bar"><button type="button" class="agw__link" data-k="back">← Mudar o horário</button><button type="submit" class="agw__btn" data-k="send">Confirmar minha chamada</button></div>' +
@@ -104,7 +104,7 @@
     function whenText(s) {
       var d = new Date(s), tz = clientTz();
       var py = cap(fmt(d, PY, { weekday: "long", day: "numeric", month: "long" })) + ' às <b>' + hm(d, PY) + '</b> (horário do Paraguai)';
-      return showClient() ? py + ' · <b>' + hm(d, tz) + '</b> em ' + esc(placeName(cSel.value, tz) === "seu fuso horário" ? "seu horário local" : placeName(cSel.value, tz)) : py;
+      return showClient() ? py + ' · <b>' + hm(d, tz) + '</b>  ·  ' + esc(placeName(cSel.value, tz) === "seu fuso horário" ? "seu horário local" : placeName(cSel.value, tz)) : py;
     }
     function picked() {
       q("next").disabled = !st.slot;

@@ -56,7 +56,7 @@
           '<label class="agw__f agw__f--full" data-k="budget" hidden><span>Pressupost aproximat</span><select name="budget"><option value="">Tria un rang</option>' + BUDGETS.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join("") + '</select></label>' +
           '<label class="agw__f agw__f--full"><span>Comentari <i>(opcional)</i></span><textarea name="comment" rows="3" placeholder="Explica\'ns breument què busques"></textarea></label>' +
           '<input name="website" tabindex="-1" autocomplete="off" class="agw__hp" aria-hidden="true">' +
-          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> Accepto que EReal PY faci servir les meves dades per gestionar aquesta trucada.</label>' +
+          '<label class="agw__chk agw__f--full"><input type="checkbox" name="ok" required> <span>Accepto que EReal PY faci servir les meves dades per gestionar aquesta trucada, segons la <a href="/ca/privacidad" target="_blank" style="text-decoration:underline">política de privacitat</a>.</span></label>' +
         '</div>' +
         '<p class="agw__err" data-k="err" role="alert"></p>' +
         '<div class="agw__bar"><button type="button" class="agw__link" data-k="back">← Canviar l\'hora</button><button type="submit" class="agw__btn" data-k="send">Confirmar la meva trucada</button></div>' +
@@ -104,7 +104,7 @@
     function whenText(s) {
       var d = new Date(s), tz = clientTz();
       var py = cap(fmt(d, PY, { weekday: "long", day: "numeric", month: "long" })) + ' a les <b>' + hm(d, PY) + '</b> (hora del Paraguai)';
-      return showClient() ? py + ' · <b>' + hm(d, tz) + '</b> a ' + esc(placeName(cSel.value, tz) === "la teva zona horària" ? "la teva hora local" : placeName(cSel.value, tz)) : py;
+      return showClient() ? py + ' · <b>' + hm(d, tz) + '</b>  ·  ' + esc(placeName(cSel.value, tz) === "la teva zona horària" ? "la teva hora local" : placeName(cSel.value, tz)) : py;
     }
     function picked() {
       q("next").disabled = !st.slot;

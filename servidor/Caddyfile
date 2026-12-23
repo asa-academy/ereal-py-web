@@ -1,0 +1,55 @@
+(web) {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	@api path /api/* /sitemap.xml
+	handle @api {
+		reverse_proxy 127.0.0.1:3000
+	}
+	handle /blob-upload.js {
+		root * /srv/ereal/web/servidor
+		header Cache-Control no-cache
+		file_server
+	}
+	handle_path /archivos/* {
+		root * /srv/ereal/archivos
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+	handle /alta {
+		root * /srv/ereal/web/servidor
+		rewrite * /alta.html
+		header Cache-Control no-store
+		file_server
+	}
+	handle {
+		root * /srv/ereal/web
+		@privado path /.* /servidor/* /i18n/* /blog/_generador/* /package.json /vercel.json /raw_*
+		respond @privado 404
+		@indice path_regexp i ^(.*/)index(\.html)?$
+		redir @indice {re.i.1} 308
+		@html path_regexp h ^(.+)\.html$
+		redir @html {re.h.1} 308
+		try_files {path} {path}.html {path}/index.html
+		header Cache-Control "public, max-age=0, must-revalidate"
+		file_server
+	}
+	handle_errors {
+		respond "{err.status_code} · Página no encontrada" {err.status_code}
+	}
+}
+# Dirección de pruebas (no aparece en Google)
+ns556331.ip-54-39-28.net {
+	header X-Robots-Tag "noindex, nofollow"
+	import web
+}
+# Estado de la instalación, solo mientras dura la migración
+http://54.39.28.136 {
+	root * /srv/ereal/estado
+	header Content-Type "text/plain; charset=utf-8"
+	header X-Robots-Tag noindex
+	file_server browse
+}

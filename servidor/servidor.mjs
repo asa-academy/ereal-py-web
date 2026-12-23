@@ -1,0 +1,76 @@
+// API de la web de EReal PY en el servidor propio. Caddy sirve las páginas y pasa aquí solo /api, el mapa del sitio y las subidas.
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { pipeline } from "node:stream/promises";
+import { Transform } from "node:stream";
+import { pathToFileURL } from "node:url";
+
+const WEB = process.env.EREAL_WEB, DATOS = process.env.EREAL_DATOS, ARCH = process.env.EREAL_ARCHIVOS, PRIV = process.env.EREAL_PRIVADO;
+const PORT = Number(process.env.PORT || 3000);
+const CLAVE = path.join(PRIV, "clave-intranet"), ALTA = path.join(PRIV, "codigo-alta");
+const read = (f) => { try { return fs.readFileSync(f, "utf8").trim(); } catch { return ""; } };
+process.env.ADMIN_PASSWORD = read(CLAVE);
+process.env.BLOB_READ_WRITE_TOKEN = "local";
+const api = (n) => import(pathToFileURL(path.join(WEB, "api", n + ".js")).href);
+const { checkToken } = await api("_auth");
+const RUTAS = { "/api/content": "content", "/api/login": "login", "/api/save": "save", "/api/servicios": "servicios", "/sitemap.xml": "sitemap", "/api/sitemap": "sitemap" };
+const MAXJSON = 25e6, MAXFILE = 300 * 1024 * 1024;
+const EXT = new Set("jpg jpeg png webp gif avif svg pdf mp4 webm mov html htm mp3 m4a wav woff woff2 ttf otf json".split(" "));
+const send = (res, s, o, h = {}) => { res.writeHead(s, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...h }); res.end(JSON.stringify(o)); };
+const fallos = new Map();
+const frenado = (ip) => { const f = (fallos.get(ip) || []).filter((t) => Date.now() - t < 9e5); fallos.set(ip, f); return f.length >= 10; };
+
+async function cuerpo(req) {
+  const b = []; let n = 0;
+  for await (const c of req) { n += c.length; if (n > MAXJSON) throw Object.assign(new Error("Demasiado grande"), { status: 413 }); b.push(c); }
+  return Buffer.concat(b);
+}
+async function subir(req, res, u) {
+  if (!checkToken((req.headers.authorization || "").replace(/^Bearer /, ""))) return send(res, 401, { error: "Sesión caducada. Vuelve a entrar." });
+  const m = (u.searchParams.get("nombre") || "").match(/^([a-z0-9-]{1,40})\/([a-z0-9-]{0,120})\.([a-z0-9]{2,5})$/i);
+  if (!m || !EXT.has(m[3].toLowerCase())) return send(res, 400, { error: "Tipo de archivo no permitido" });
+  const rel = `${m[1]}/${m[2] || "archivo"}-${crypto.randomBytes(9).toString("hex")}.${m[3].toLowerCase()}`.toLowerCase();
+  const f = path.join(ARCH, rel), tmp = f + ".parte"; let n = 0;
+  await fs.promises.mkdir(path.dirname(f), { recursive: true });
+  try {
+    await pipeline(req, new Transform({ transform(c, _, cb) { n += c.length; cb(n > MAXFILE ? new Error("El archivo supera 300 MB") : null, c); } }), fs.createWriteStream(tmp, { mode: 0o644 }));
+    if (!n) throw new Error("El archivo está vacío");
+    await fs.promises.rename(tmp, f);
+  } catch (e) { await fs.promises.unlink(tmp).catch(() => {}); if (!res.headersSent) send(res, 400, { error: e.message }); return; }
+  send(res, 200, { url: "/archivos/" + rel, pathname: rel });
+}
+async function alta(req, res) {
+  const codigo = read(ALTA);
+  if (!codigo) return send(res, 403, { error: "La contraseña ya está creada." });
+  let j = {}; try { j = JSON.parse(await cuerpo(req)); } catch {}
+  const h = (s) => crypto.createHash("sha256").update(String(s || "")).digest();
+  if (!crypto.timingSafeEqual(h(j.codigo), h(codigo))) { fallos.get(req.ip).push(Date.now()); return send(res, 401, { error: "El código no es correcto." }); }
+  if (typeof j.clave !== "string" || j.clave.length < 12) return send(res, 400, { error: "La contraseña debe tener 12 caracteres o más." });
+  if (j.clave !== j.clave.trim()) return send(res, 400, { error: "La contraseña no puede empezar ni acabar con un espacio." });
+  fs.writeFileSync(CLAVE, j.clave, { mode: 0o600 }); process.env.ADMIN_PASSWORD = j.clave; fs.unlinkSync(ALTA);
+  send(res, 200, { ok: true });
+}
+
+http.createServer(async (req, res) => {
+  try {
+    const host = req.headers["x-forwarded-host"] || req.headers.host, proto = req.headers["x-forwarded-proto"] || "http";
+    const u = new URL(req.url, `${proto}://${host}`), ext = !!req.headers["x-forwarded-for"];
+    req.ip = (req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",").pop().trim();
+    if (u.pathname.startsWith("/_interno/") && !ext) {
+      const f = path.resolve(DATOS, "." + u.pathname.slice(9)); if (!f.startsWith(path.resolve(DATOS) + path.sep)) return send(res, 404, {});
+      return fs.createReadStream(f).on("error", () => { res.statusCode = 404; res.end(); }).pipe(res);
+    }
+    if (u.pathname === "/api/salud") return send(res, 200, { ok: true, clave: !!process.env.ADMIN_PASSWORD });
+    if (req.method === "POST" && (u.pathname === "/api/login" || u.pathname === "/api/alta") && frenado(req.ip)) return send(res, 429, { error: "Demasiados intentos. Espera 15 minutos." });
+    if (u.pathname === "/api/subir" && req.method === "POST") return await subir(req, res, u);
+    if (u.pathname === "/api/alta" && req.method === "POST") return await alta(req, res);
+    const h = RUTAS[u.pathname] && (await api(RUTAS[u.pathname]))[req.method === "HEAD" ? "GET" : req.method];
+    if (!h) return send(res, 404, { error: "No existe" });
+    const body = req.method === "POST" ? await cuerpo(req) : undefined;
+    const r = await h(new Request(u, { method: req.method === "HEAD" ? "GET" : req.method, headers: req.headers, body }));
+    if (u.pathname === "/api/login" && r.status === 401) fallos.get(req.ip).push(Date.now());
+    res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(req.method === "HEAD" ? undefined : Buffer.from(await r.arrayBuffer()));
+  } catch (e) { console.error(e); if (!res.headersSent) send(res, e.status || 500, { error: "Error del servidor" }); }
+}).listen(PORT, "127.0.0.1", () => console.log("API lista en " + PORT));

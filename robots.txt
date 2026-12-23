@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /api/login
+Disallow: /api/save
+Disallow: /api/upload
+
+Sitemap: https://ereal-py-web.vercel.app/sitemap.xml

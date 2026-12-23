@@ -105,7 +105,7 @@ setTimeout(fall,900);
 document.addEventListener("fullscreenchange",function(){document.querySelectorAll(".v3d").forEach(function(v){var el=v.parentElement||v;if(!el.classList.contains("er-fs"))lab(el,document.fullscreenElement===el);});});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var el=document.querySelector(".er-fs");if(el)pfs(el,false);}});
 })();
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:)/i.test(h)&&a.closest("#ereal-fab")===null&&!/^https?:\\/\\/(www\\.)?ereal-py/i.test(h)){a.target="_blank";a.rel="noopener";}},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:)/i.test(h)&&a.closest("#ereal-fab")===null&&!/^https?:\\/\\/(www\\.)?(ereal-py|erealpy\\.com)/i.test(h)){a.target="_blank";a.rel="noopener";}},true);
 </script>`;
   html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => ui + "</body>") : html + ui;
 

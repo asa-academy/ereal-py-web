@@ -40,6 +40,7 @@ W=/srv/ereal/web; g() { runuser -u ereal -- git -C $W "$@"; }
 a=$(g rev-parse HEAD); g fetch -q origin main; b=$(g rev-parse origin/main)
 if [ "$a" != "$b" ]; then
   g reset -q --hard origin/main
+  runuser -u ereal -- /usr/local/sbin/ereal-dominio
   g diff --quiet "$a" "$b" -- api servidor || systemctl restart ereal-api
 fi
 if [ "$a" != "$b" ] && ! g diff --quiet "$a" "$b" -- servidor/instalar.sh; then
@@ -48,6 +49,14 @@ fi
 if ! cmp -s $W/servidor/Caddyfile /etc/caddy/Caddyfile && caddy validate --adapter caddyfile --config $W/servidor/Caddyfile >/dev/null 2>&1; then
   install -m 644 $W/servidor/Caddyfile /etc/caddy/Caddyfile; systemctl reload caddy
 fi
+E
+cat > /usr/local/sbin/ereal-dominio <<'E'
+#!/bin/bash
+# Pone el dominio propio en las páginas publicadas y envía las reservas a través de este servidor.
+cd /srv/ereal/web
+grep -rlE 'ereal-py-web\.vercel\.app|erealpy-crm\.vercel\.app/api/public/booking' --include=*.html --include=*.js --include=robots.txt --exclude-dir=.git --exclude-dir=servidor --exclude-dir=api . \
+ | xargs -r sed -i -e 's#ereal-py-web\.vercel\.app#www.erealpy.com#g' -e 's#https://erealpy-crm\.vercel\.app/api/public/booking#/api/agenda#g'
+exit 0
 E
 cat > /usr/local/sbin/ereal-copia <<'E'
 #!/bin/bash
@@ -63,6 +72,7 @@ chmod 755 /usr/local/sbin/ereal-*
 for t in "actualizar|*:*:00" "copia|*-*-* 04:20:00"; do n=${t%%|*}
 printf '[Unit]\nDescription=EReal PY %s\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/ereal-%s\n' $n $n > /etc/systemd/system/ereal-$n.service
 printf '[Unit]\nDescription=EReal PY %s\n[Timer]\nOnCalendar=%s\nPersistent=true\n[Install]\nWantedBy=timers.target\n' $n "${t#*|}" > /etc/systemd/system/ereal-$n.timer; done
+runuser -u ereal -- /usr/local/sbin/ereal-dominio
 install -m 644 $W/servidor/Caddyfile /etc/caddy/Caddyfile
 systemctl daemon-reload
 [ -n "$(ls $R/datos/data 2>/dev/null)" ] || runuser -u ereal -- env $(cat $R/entorno) node $W/servidor/migrar.mjs

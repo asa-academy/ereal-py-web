@@ -5,6 +5,15 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		-Server
 	}
+	# Reservas de llamadas: se envían al CRM (solo acepta la dirección antigua de la web)
+	handle /api/agenda {
+		rewrite * /api/public/booking?{query}
+		reverse_proxy https://erealpy-crm.vercel.app {
+			header_up Host erealpy-crm.vercel.app
+			header_up Origin https://ereal-py-web.vercel.app
+			header_down -Access-Control-Allow-Origin
+		}
+	}
 	@api path /api/* /sitemap.xml
 	handle @api {
 		reverse_proxy 127.0.0.1:3000
@@ -40,6 +49,12 @@
 	handle_errors {
 		respond "{err.status_code} · Página no encontrada" {err.status_code}
 	}
+}
+www.erealpy.com {
+	import web
+}
+erealpy.com {
+	redir https://www.erealpy.com{uri} 308
 }
 # Dirección de pruebas (no aparece en Google)
 ns556331.ip-54-39-28.net {

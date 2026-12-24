@@ -112,6 +112,8 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 </script>`;
   html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => ui + "</body>") : html + ui;
 
+  html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => '<script src="/medicion.js?v=1"><\/script></body>');
+
   document.open();
   document.write(html);
   document.close();

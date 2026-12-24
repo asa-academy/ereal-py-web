@@ -131,6 +131,7 @@
             '<h3>¡Llamada agendada!</h3><p class="agw__when">' + whenText(st.slot) + '</p>' +
             '<ul><li>Te escribiremos por <b>WhatsApp</b> unos minutos antes con el <b>enlace de Google Meet</b>.</li><li>La llamada dura <b>45 minutos</b> y es gratuita.</li><li>Si necesitas cambiar la hora, escríbenos por WhatsApp al <a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a>.</li></ul>';
           step(3);
+          document.dispatchEvent(new CustomEvent("ereal:reserva", { detail: { servicio: form.service.value } }));
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Confirmar mi llamada"; err.textContent = "No hay conexión. Inténtalo de nuevo en unos segundos."; });
     });

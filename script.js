@@ -107,6 +107,7 @@ $("#cform") && $("#cform").addEventListener("submit", (e) => {
   if (!nombre || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = "Revisa tu nombre y tu email."; return; }
   if (!f.get("ok")) { msg.textContent = "Debes aceptar los términos y condiciones."; return; }
   const texto = `Hola, soy ${nombre} ${f.get("apellidos") || ""}.\nInterés: ${f.get("interes") || "-"}\nEmail: ${email}\nTel: ${f.get("tel") || "-"}\n${f.get("msg") || ""}`;
+  if (window.erealMedir) erealMedir("clic_whatsapp", { pagina: location.pathname, origen: "formulario" });
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
   msg.textContent = "Gracias. Se ha abierto WhatsApp con tu mensaje.";
   e.target.reset();

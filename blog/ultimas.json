@@ -1,29 +1,29 @@
 [
  {
+  "slug": "espana-hipoteca-mas-barata-que-alquiler",
+  "titulo": "En España la hipoteca cuesta un 22 % menos que el alquiler, pero antes hay que ahorrar US$ 82.000",
+  "entradilla": "Pagar el piso propio sale de media más barato cada mes que alquilar uno parecido. El problema está en la entrada, sobre todo en Madrid, Palma y Barcelona.",
+  "categoria": "España",
+  "alt": "Mano con las llaves de una vivienda y un llavero en forma de casa",
+  "fecha": "24 de diciembre de 2026",
+  "min": 2
+ },
+ {
+  "slug": "alemania-baja-precio-vivienda",
+  "titulo": "La vivienda baja en Alemania por primera vez en dos años",
+  "entradilla": "El descenso medio es pequeño, un 0,3 %, pero en Berlín, Múnich y otras grandes ciudades supera el 2 %. Qué hay detrás del dato y qué conviene vigilar.",
+  "categoria": "Real estate",
+  "alt": "Edificios de viviendas de varias alturas en Berlín",
+  "fecha": "24 de diciembre de 2026",
+  "min": 2
+ },
+ {
   "slug": "espana-impuesto-banca-vivienda-2027",
   "titulo": "España mantiene el impuesto a la banca y lo destina a vivienda: US$ 1.500 millones en 2027",
   "entradilla": "El Congreso alarga un año más el tributo a los grandes bancos. El dinero irá a las comunidades autónomas para casas asequibles, reformas y ayudas al inquilino.",
   "categoria": "España",
   "alt": "Edificio de viviendas nuevo junto a una grúa de obra",
   "fecha": "23 de diciembre de 2026",
-  "min": 2
- },
- {
-  "slug": "gasto-inteligencia-artificial-techo-2028",
-  "titulo": "¿Toca techo la IA? El 73 % de los inversores ve el pico de gasto en 2028 o antes",
-  "entradilla": "Barclays ha preguntado a 288 inversores por la fiebre de los centros de datos. Confían en que será rentable, pero dudan de que el ritmo aguante.",
-  "categoria": "Tecnología e IA",
-  "alt": "Servidores en un centro de datos con luz azul y roja",
-  "fecha": "23 de diciembre de 2026",
-  "min": 2
- },
- {
-  "slug": "paraguay-record-exportaciones-maquila",
-  "titulo": "Paraguay bate su récord industrial: US$ 1.430 millones exportados en once meses",
-  "entradilla": "Autopartes, ropa y aluminio salen cada mes hacia Brasil, Argentina y Europa. Detrás hay un régimen que cobra un impuesto único del 1 %.",
-  "categoria": "Paraguay",
-  "alt": "Interior de una fábrica con cinta de producción",
-  "fecha": "22 de diciembre de 2026",
   "min": 2
  }
 ]

@@ -65,6 +65,18 @@ async function altaCrm(req, res) {
     if (!/^[\w.:/,+=~@%-]+$/.test(x)) return send(res, 400, { error: `El valor de ${m[1]} tiene caracteres que no esperaba. Vuelve a copiarlo.` });
     v[m[1]] = x;
   }
+  // La dirección y la clave pública ya se ven en la página de entrada del CRM: se toman de ahí si no se escriben.
+  if (!v.NEXT_PUBLIC_SUPABASE_URL || !v.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    try {
+      const o = "https://erealpy-crm.vercel.app", h = await (await fetch(o + "/login")).text();
+      for (const x of new Set(h.match(/\/_next\/static\/[^"'\\ ]+?\.js/g) || [])) {
+        const t = await (await fetch(o + x)).text();
+        v.NEXT_PUBLIC_SUPABASE_URL ||= t.match(/https:\/\/[a-z0-9]{15,25}\.supabase\.co/)?.[0];
+        v.NEXT_PUBLIC_SUPABASE_ANON_KEY ||= t.match(/sb_publishable_[\w-]{20,}|eyJ[\w-]{10,}\.eyJ[\w-]{20,}\.[\w-]{20,}/)?.[0];
+      }
+    } catch (e) { console.error("alta-crm", e.message); }
+    for (const k of Object.keys(v)) if (!v[k]) delete v[k];
+  }
   const falta = Object.keys(CRM).filter((k) => CRM[k] && !v[k]);
   if (falta.length) return send(res, 400, { error: "Falta: " + falta.join(", ") });
   if (!/^https:\/\/[a-z0-9.-]+$/.test(v.NEXT_PUBLIC_SUPABASE_URL)) return send(res, 400, { error: "La dirección de Supabase no es correcta (https://….supabase.co)." });

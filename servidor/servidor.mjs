@@ -71,9 +71,9 @@ async function altaCrm(req, res) {
   if (v.SUPABASE_SERVICE_ROLE_KEY === v.NEXT_PUBLIC_SUPABASE_ANON_KEY) return send(res, 400, { error: "Las dos claves de Supabase son iguales; tienen que ser distintas." });
   const prueba = await fetch(v.NEXT_PUBLIC_SUPABASE_URL + "/rest/v1/profiles?select=id&limit=1", { headers: { apikey: v.SUPABASE_SERVICE_ROLE_KEY, authorization: "Bearer " + v.SUPABASE_SERVICE_ROLE_KEY }, signal: AbortSignal.timeout(15000) }).catch(() => null);
   if (!prueba) return send(res, 400, { error: "No he podido conectar con Supabase. Revisa la dirección." });
-  if (!prueba.ok) return send(res, 400, { error: `Supabase no acepta la clave SUPABASE_SERVICE_ROLE_KEY (${prueba.status}).` });
+  if (!prueba.ok) return send(res, 400, { error: `Supabase no acepta la clave secreta (${prueba.status}).` });
   const anon = await fetch(v.NEXT_PUBLIC_SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: v.NEXT_PUBLIC_SUPABASE_ANON_KEY }, signal: AbortSignal.timeout(15000) }).catch(() => null);
-  if (!anon || !anon.ok) return send(res, 400, { error: "Supabase no acepta la clave NEXT_PUBLIC_SUPABASE_ANON_KEY." });
+  if (!anon || !anon.ok) return send(res, 400, { error: "Supabase no acepta la clave pública." });
   const f = path.join(PRIV, "crm.env");
   fs.writeFileSync(f + ".tmp", Object.entries(v).map(([k, x]) => `${k}=${x}`).join("\n") + "\n", { mode: 0o600 }); fs.renameSync(f + ".tmp", f);
   send(res, 200, { ok: true, guardadas: Object.keys(v) });

@@ -1,7 +1,9 @@
 {
+ "Con Google, si aceptas las cookies de medición, para saber cómo se usa la web. Más detalles en la <a href=\"/cookies\">política de cookies</a>.": "Avec Google, si vous acceptez les cookies de mesure, pour savoir comment le site est utilisé. Plus de détails dans la <a href=\"/cookies\">politique de cookies</a>.",
  "Con el despacho colaborador, si nos encargas un trámite de residencia o de empresa.": "Avec le cabinet partenaire, si vous nous confiez une démarche de résidence ou de société.",
  "Con la desarrolladora, si decides reservar o comprar una unidad.": "Avec le promoteur, si vous décidez de réserver ou d'acheter un lot.",
  "Con los proveedores técnicos que alojan la web y nuestra base de datos (Vercel y Supabase), que pueden tener servidores fuera de Paraguay.": "Avec les prestataires techniques qui hébergent le site et notre base de données (Vercel et Supabase), dont les serveurs peuvent se trouver hors du Paraguay.",
+ "Con los proveedores técnicos que alojan la web, la agenda y nuestra base de datos (OVHcloud, Vercel y Supabase), que pueden tener servidores fuera de Paraguay.": "Avec les prestataires techniques qui hébergent le site, l'agenda et notre base de données (OVHcloud, Vercel et Supabase), qui peuvent avoir des serveurs hors du Paraguay.",
  "Con quién los compartimos": "Avec qui nous les partageons",
  "Cuando agendas una llamada nos das:": "Lorsque vous réservez un appel, vous nous donnez :",
  "Cuánto tiempo los guardamos": "Combien de temps nous les conservons",
@@ -10,6 +12,7 @@
  "Guardamos también el día y la hora elegidos y el idioma en que visitas la web. Si nos escribes por WhatsApp, correo o redes sociales, recibimos lo que nos envíes.": "Nous conservons aussi le jour et l'heure choisis ainsi que la langue dans laquelle vous visitez le site. Si vous nous écrivez par WhatsApp, e-mail ou réseaux sociaux, nous recevons ce que vous nous envoyez.",
  "Mientras atendemos tu consulta o mantenemos una relación contigo, y después solo si una obligación legal lo exige. Puedes pedirnos antes que los eliminemos.": "Tant que nous traitons votre demande ou que nous sommes en relation avec vous, puis uniquement si une obligation légale l'exige. Vous pouvez nous demander de les supprimer avant.",
  "Nombre, correo electrónico y teléfono de WhatsApp.": "Nom, adresse e-mail et numéro WhatsApp.",
+ "Para cualquier consulta sobre tus datos, escribe a <a href=\"mailto:erealpy@gmail.com\">erealpy@gmail.com</a>.": "Pour toute question sur vos données, écrivez à <a href=\"mailto:erealpy@gmail.com\">erealpy@gmail.com</a>.",
  "Para gestionar la llamada, enviarte el enlace, responder a tu consulta y hacer el seguimiento de tu caso. Lo hacemos con el consentimiento que das al enviar el formulario.": "Pour organiser l'appel, vous envoyer le lien, répondre à votre demande et assurer le suivi de votre cas. Nous le faisons avec le consentement que vous donnez en envoyant le formulaire.",
  "Para qué los usamos": "À quoi elles nous servent",
  "País de residencia y motivo de la consulta.": "Pays de résidence et motif de la demande.",

@@ -1,18 +1,25 @@
 {
  "Algunas partes de la web se cargan desde otros proveedores. Al hacerlo reciben datos técnicos, como tu dirección IP, y pueden aplicar sus propias políticas:": "Certaines parties du site sont chargées depuis d'autres fournisseurs. Ils reçoivent alors des données techniques, comme votre adresse IP, et peuvent appliquer leurs propres politiques :",
  "Cambios": "Modifications",
+ "Cookies de medición": "Cookies de mesure",
  "Cómo controlarlo": "Comment les contrôler",
  "Esta web no instala cookies propias de publicidad ni de seguimiento.": "Ce site n'installe pas de cookies propres de publicité ou de suivi.",
  "Esta web no usa cookies propias de publicidad ni de seguimiento. Qué guarda tu navegador y qué servicios externos se cargan.": "Ce site n'utilise pas de cookies propres de publicité ou de suivi. Ce que votre navigateur conserve et quels services externes sont chargés.",
  "Google Fonts, para las tipografías.": "Google Fonts, pour les polices de caractères.",
  "Google Maps y YouTube, cuando una página muestra un mapa o un vídeo suyo.": "Google Maps et YouTube, lorsqu'une page affiche une de leurs cartes ou vidéos.",
  "Guardamos en tu navegador una copia de los textos y proyectos públicos para que las páginas carguen más rápido. No contiene datos personales tuyos y puedes borrarla desde los ajustes del navegador.": "Nous conservons dans votre navigateur une copie des textes et projets publics pour que les pages se chargent plus vite. Elle ne contient aucune donnée personnelle vous concernant et vous pouvez la supprimer dans les réglages du navigateur.",
+ "Guardamos tu elección en este navegador. Puedes cambiarla cuando quieras: <a href=\"#\" data-cookies>elegir de nuevo</a>.": "Nous enregistrons votre choix dans ce navigateur. Vous pouvez le modifier quand vous le souhaitez : <a href=\"#\" data-cookies>choisir à nouveau</a>.",
  "OpenStreetMap y Cloudflare, para los mapas.": "OpenStreetMap et Cloudflare, pour les cartes.",
  "Pexels y Pixabay, para fotos y vídeos de ambiente.": "Pexels et Pixabay, pour les photos et vidéos d'ambiance.",
  "Política de cookies": "Politique de cookies",
  "Política de cookies | EReal PY": "Politique de cookies | EReal PY",
  "Puedes borrar o bloquear las cookies y los datos guardados en los ajustes de tu navegador. La web seguirá funcionando, aunque puede tardar algo más en cargar.": "Vous pouvez supprimer ou bloquer les cookies et les données enregistrées dans les réglages de votre navigateur. Le site continuera de fonctionner, même s'il peut être un peu plus lent à charger.",
+ "Qué cookies de medición usa la web si las aceptas, qué guarda tu navegador y qué servicios externos se cargan.": "Quels cookies de mesure le site utilise si vous les acceptez, ce que votre navigateur enregistre et quels services externes sont chargés.",
  "Qué guarda la web en tu navegador": "Ce que le site conserve dans votre navigateur",
  "Servicios externos": "Services externes",
- "Si más adelante añadimos herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Si nous ajoutons plus tard des outils d'analyse ou de publicité, nous mettrons cette page à jour et vous demanderons votre accord le cas échéant."
+ "Si añadimos otras herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Si nous ajoutons d'autres outils d'analyse ou de publicité, nous mettrons cette page à jour et vous demanderons votre autorisation si nécessaire.",
+ "Si las aceptas, usamos Google Analytics para saber cuántas personas visitan la web, desde qué país llegan y qué proyectos y botones interesan más. Google instala cookies que empiezan por «_ga» y que duran hasta dos años. Si las rechazas, Google Analytics no se carga.": "Si vous les acceptez, nous utilisons Google Analytics pour savoir combien de personnes visitent le site, de quel pays elles viennent et quels projets et boutons les intéressent le plus. Google installe des cookies qui commencent par « _ga » et durent jusqu'à deux ans. Si vous les refusez, Google Analytics n'est pas chargé.",
+ "Si más adelante añadimos herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Si nous ajoutons plus tard des outils d'analyse ou de publicité, nous mettrons cette page à jour et vous demanderons votre accord le cas échéant.",
+ "Solo usamos cookies de medición si nos das permiso. No usamos cookies de publicidad.": "Nous n'utilisons des cookies de mesure qu'avec votre autorisation. Nous n'utilisons pas de cookies publicitaires.",
+ "Última actualización: 23 de diciembre de 2026.": "Dernière mise à jour : 23 décembre 2026."
 }

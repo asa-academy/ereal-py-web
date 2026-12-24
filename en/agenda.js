@@ -131,6 +131,7 @@
             '<h3>Call booked!</h3><p class="agw__when">' + whenText(st.slot) + '</p>' +
             '<ul><li>We\'ll message you on <b>WhatsApp</b> a few minutes before with the <b>Google Meet link</b>.</li><li>The call lasts <b>45 minutes</b> and is free.</li><li>If you need to change the time, message us on WhatsApp at <a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a>.</li></ul>';
           step(3);
+          document.dispatchEvent(new CustomEvent("ereal:reserva", { detail: { servicio: form.service.value } }));
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Confirm my call"; err.textContent = "No connection. Please try again in a few seconds."; });
     });

@@ -48,6 +48,7 @@ def page(t,d,url,img,body,ld,js):
 <link rel="stylesheet" href="/{VER("agenda.css")}">
 <link rel="stylesheet" href="/blog/blog.css?v=1">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace("</","<\\/")}</script>
+<script src="/medicion.js?v=1" defer></script>
 </head>
 <body class="inner blog">
 {HEADER}

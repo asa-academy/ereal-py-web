@@ -1,18 +1,25 @@
 {
  "Algunas partes de la web se cargan desde otros proveedores. Al hacerlo reciben datos técnicos, como tu dirección IP, y pueden aplicar sus propias políticas:": "Algumas partes do site são carregadas de outros provedores. Ao fazer isso, eles recebem dados técnicos, como o seu endereço IP, e podem aplicar suas próprias políticas:",
  "Cambios": "Alterações",
+ "Cookies de medición": "Cookies de medição",
  "Cómo controlarlo": "Como controlar isso",
  "Esta web no instala cookies propias de publicidad ni de seguimiento.": "Este site não instala cookies próprios de publicidade nem de rastreamento.",
  "Esta web no usa cookies propias de publicidad ni de seguimiento. Qué guarda tu navegador y qué servicios externos se cargan.": "Este site não usa cookies próprios de publicidade nem de rastreamento. O que o seu navegador guarda e quais serviços externos são carregados.",
  "Google Fonts, para las tipografías.": "Google Fonts, para as tipografias.",
  "Google Maps y YouTube, cuando una página muestra un mapa o un vídeo suyo.": "Google Maps e YouTube, quando uma página mostra um mapa ou vídeo deles.",
  "Guardamos en tu navegador una copia de los textos y proyectos públicos para que las páginas carguen más rápido. No contiene datos personales tuyos y puedes borrarla desde los ajustes del navegador.": "Guardamos no seu navegador uma cópia dos textos e projetos públicos para que as páginas carreguem mais rápido. Ela não contém dados pessoais seus e você pode apagá-la nas configurações do navegador.",
+ "Guardamos tu elección en este navegador. Puedes cambiarla cuando quieras: <a href=\"#\" data-cookies>elegir de nuevo</a>.": "Guardamos a sua escolha neste navegador. Você pode mudá-la quando quiser: <a href=\"#\" data-cookies>escolher novamente</a>.",
  "OpenStreetMap y Cloudflare, para los mapas.": "OpenStreetMap e Cloudflare, para os mapas.",
  "Pexels y Pixabay, para fotos y vídeos de ambiente.": "Pexels e Pixabay, para fotos e vídeos de ambientação.",
  "Política de cookies": "Política de cookies",
  "Política de cookies | EReal PY": "Política de cookies | EReal PY",
  "Puedes borrar o bloquear las cookies y los datos guardados en los ajustes de tu navegador. La web seguirá funcionando, aunque puede tardar algo más en cargar.": "Você pode apagar ou bloquear os cookies e os dados guardados nas configurações do seu navegador. O site continuará funcionando, embora possa demorar um pouco mais para carregar.",
+ "Qué cookies de medición usa la web si las aceptas, qué guarda tu navegador y qué servicios externos se cargan.": "Quais cookies de medição o site usa se você os aceitar, o que o seu navegador guarda e quais serviços externos são carregados.",
  "Qué guarda la web en tu navegador": "O que o site guarda no seu navegador",
  "Servicios externos": "Serviços externos",
- "Si más adelante añadimos herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Se mais adiante acrescentarmos ferramentas de análise ou publicidade, atualizaremos esta página e pediremos sua permissão quando for o caso."
+ "Si añadimos otras herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Se adicionarmos outras ferramentas de análise ou publicidade, atualizaremos esta página e pediremos a sua permissão quando for o caso.",
+ "Si las aceptas, usamos Google Analytics para saber cuántas personas visitan la web, desde qué país llegan y qué proyectos y botones interesan más. Google instala cookies que empiezan por «_ga» y que duran hasta dos años. Si las rechazas, Google Analytics no se carga.": "Se você os aceitar, usamos o Google Analytics para saber quantas pessoas visitam o site, de que país chegam e quais projetos e botões interessam mais. O Google instala cookies que começam com “_ga” e duram até dois anos. Se você os recusar, o Google Analytics não é carregado.",
+ "Si más adelante añadimos herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Se mais adiante acrescentarmos ferramentas de análise ou publicidade, atualizaremos esta página e pediremos sua permissão quando for o caso.",
+ "Solo usamos cookies de medición si nos das permiso. No usamos cookies de publicidad.": "Só usamos cookies de medição se você nos der permissão. Não usamos cookies de publicidade.",
+ "Última actualización: 23 de diciembre de 2026.": "Última atualização: 23 de dezembro de 2026."
 }

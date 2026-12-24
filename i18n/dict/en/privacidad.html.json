@@ -1,7 +1,9 @@
 {
+ "Con Google, si aceptas las cookies de medición, para saber cómo se usa la web. Más detalles en la <a href=\"/cookies\">política de cookies</a>.": "With Google, if you accept the analytics cookies, to understand how the website is used. More details in the <a href=\"/cookies\">cookie policy</a>.",
  "Con el despacho colaborador, si nos encargas un trámite de residencia o de empresa.": "With the partner law firm, if you engage us for a residency or company procedure.",
  "Con la desarrolladora, si decides reservar o comprar una unidad.": "With the developer, if you decide to reserve or buy a unit.",
  "Con los proveedores técnicos que alojan la web y nuestra base de datos (Vercel y Supabase), que pueden tener servidores fuera de Paraguay.": "With the technical providers that host the website and our database (Vercel and Supabase), which may have servers outside Paraguay.",
+ "Con los proveedores técnicos que alojan la web, la agenda y nuestra base de datos (OVHcloud, Vercel y Supabase), que pueden tener servidores fuera de Paraguay.": "With the technical providers that host the website, the booking calendar and our database (OVHcloud, Vercel and Supabase), which may have servers outside Paraguay.",
  "Con quién los compartimos": "Who we share it with",
  "Cuando agendas una llamada nos das:": "When you book a call you give us:",
  "Cuánto tiempo los guardamos": "How long we keep it",
@@ -10,6 +12,7 @@
  "Guardamos también el día y la hora elegidos y el idioma en que visitas la web. Si nos escribes por WhatsApp, correo o redes sociales, recibimos lo que nos envíes.": "We also store the day and time you choose and the language in which you visit the website. If you write to us by WhatsApp, email or social media, we receive whatever you send us.",
  "Mientras atendemos tu consulta o mantenemos una relación contigo, y después solo si una obligación legal lo exige. Puedes pedirnos antes que los eliminemos.": "For as long as we are handling your enquiry or have a relationship with you, and afterwards only if a legal obligation requires it. You can ask us to delete it sooner.",
  "Nombre, correo electrónico y teléfono de WhatsApp.": "Name, email address and WhatsApp number.",
+ "Para cualquier consulta sobre tus datos, escribe a <a href=\"mailto:erealpy@gmail.com\">erealpy@gmail.com</a>.": "For any question about your data, write to <a href=\"mailto:erealpy@gmail.com\">erealpy@gmail.com</a>.",
  "Para gestionar la llamada, enviarte el enlace, responder a tu consulta y hacer el seguimiento de tu caso. Lo hacemos con el consentimiento que das al enviar el formulario.": "To manage the call, send you the link, answer your enquiry and follow up on your case. We do so with the consent you give when you submit the form.",
  "Para qué los usamos": "What we use it for",
  "País de residencia y motivo de la consulta.": "Country of residence and reason for your enquiry.",

@@ -131,6 +131,7 @@
             '<h3>Appel réservé !</h3><p class="agw__when">' + whenText(st.slot) + '</p>' +
             '<ul><li>Nous vous écrirons sur <b>WhatsApp</b> quelques minutes avant avec le <b>lien Google Meet</b>.</li><li>L\'appel dure <b>45 minutes</b> et il est gratuit.</li><li>Si vous devez changer l\'heure, écrivez-nous sur WhatsApp au <a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a>.</li></ul>';
           step(3);
+          document.dispatchEvent(new CustomEvent("ereal:reserva", { detail: { servicio: form.service.value } }));
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Confirmer mon appel"; err.textContent = "Pas de connexion. Réessayez dans quelques secondes."; });
     });

@@ -1,18 +1,25 @@
 {
  "Algunas partes de la web se cargan desde otros proveedores. Al hacerlo reciben datos técnicos, como tu dirección IP, y pueden aplicar sus propias políticas:": "Algunes parts del web es carreguen des d'altres proveïdors. En fer-ho reben dades tècniques, com la teva adreça IP, i poden aplicar les seves pròpies polítiques:",
  "Cambios": "Canvis",
+ "Cookies de medición": "Galetes de mesurament",
  "Cómo controlarlo": "Com controlar-ho",
  "Esta web no instala cookies propias de publicidad ni de seguimiento.": "Aquest web no instal·la galetes pròpies de publicitat ni de seguiment.",
  "Esta web no usa cookies propias de publicidad ni de seguimiento. Qué guarda tu navegador y qué servicios externos se cargan.": "Aquest web no fa servir galetes pròpies de publicitat ni de seguiment. Què guarda el teu navegador i quins serveis externs es carreguen.",
  "Google Fonts, para las tipografías.": "Google Fonts, per a les tipografies.",
  "Google Maps y YouTube, cuando una página muestra un mapa o un vídeo suyo.": "Google Maps i YouTube, quan una pàgina mostra un mapa o un vídeo seu.",
  "Guardamos en tu navegador una copia de los textos y proyectos públicos para que las páginas carguen más rápido. No contiene datos personales tuyos y puedes borrarla desde los ajustes del navegador.": "Guardem al teu navegador una còpia dels textos i projectes públics perquè les pàgines carreguin més ràpid. No conté dades personals teves i la pots esborrar des de la configuració del navegador.",
+ "Guardamos tu elección en este navegador. Puedes cambiarla cuando quieras: <a href=\"#\" data-cookies>elegir de nuevo</a>.": "Guardem la teva elecció en aquest navegador. La pots canviar quan vulguis: <a href=\"#\" data-cookies>tornar a triar</a>.",
  "OpenStreetMap y Cloudflare, para los mapas.": "OpenStreetMap i Cloudflare, per als mapes.",
  "Pexels y Pixabay, para fotos y vídeos de ambiente.": "Pexels i Pixabay, per a fotos i vídeos d'ambient.",
  "Política de cookies": "Política de galetes",
  "Política de cookies | EReal PY": "Política de galetes | EReal PY",
  "Puedes borrar o bloquear las cookies y los datos guardados en los ajustes de tu navegador. La web seguirá funcionando, aunque puede tardar algo más en cargar.": "Pots esborrar o bloquejar les galetes i les dades guardades a la configuració del teu navegador. El web continuarà funcionant, tot i que pot trigar una mica més a carregar.",
+ "Qué cookies de medición usa la web si las aceptas, qué guarda tu navegador y qué servicios externos se cargan.": "Quines galetes de mesurament fa servir el web si les acceptes, què guarda el teu navegador i quins serveis externs es carreguen.",
  "Qué guarda la web en tu navegador": "Què guarda el web al teu navegador",
  "Servicios externos": "Serveis externs",
- "Si más adelante añadimos herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Si més endavant afegim eines d'anàlisi o publicitat, actualitzarem aquesta pàgina i et demanarem permís quan correspongui."
+ "Si añadimos otras herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Si afegim altres eines d'anàlisi o publicitat, actualitzarem aquesta pàgina i et demanarem permís quan correspongui.",
+ "Si las aceptas, usamos Google Analytics para saber cuántas personas visitan la web, desde qué país llegan y qué proyectos y botones interesan más. Google instala cookies que empiezan por «_ga» y que duran hasta dos años. Si las rechazas, Google Analytics no se carga.": "Si les acceptes, fem servir Google Analytics per saber quantes persones visiten el web, des de quin país arriben i quins projectes i botons interessen més. Google instal·la galetes que comencen per «_ga» i que duren fins a dos anys. Si les rebutges, Google Analytics no es carrega.",
+ "Si más adelante añadimos herramientas de análisis o publicidad, actualizaremos esta página y te pediremos permiso cuando corresponda.": "Si més endavant afegim eines d'anàlisi o publicitat, actualitzarem aquesta pàgina i et demanarem permís quan correspongui.",
+ "Solo usamos cookies de medición si nos das permiso. No usamos cookies de publicidad.": "Només fem servir galetes de mesurament si ens dones permís. No fem servir galetes de publicitat.",
+ "Última actualización: 23 de diciembre de 2026.": "Última actualització: 23 de desembre de 2026."
 }

@@ -488,6 +488,10 @@ def cmd_build():
                 continue
             with open(os.path.join(ROOT, p), encoding="utf-8") as fh:
                 h = fh.read()
+            # El blog es solo en español: se quita de las páginas traducidas
+            h = re.sub(r'[ \t]*<div class="navBlog".*?</div>\n?', "", h, flags=re.S)
+            h = re.sub(r'<!-- BLOG:.*?-->\s*<section class="bHome".*?</section>\n*', "", h, flags=re.S)
+            h = re.sub(r'<link rel="stylesheet" href="/blog/blog\.css[^>]*>\n|<script src="/blog/portada\.js[^>]*></script>\n?', "", h)
             h2 = segment_html(h, tr, tr)
             h2 = inline_scripts(h2, tr, skip, set(c.get("js_force", [])))
             h2 = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', h2, count=1)

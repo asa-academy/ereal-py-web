@@ -21,6 +21,9 @@
     html = html.replace(re, (m, a, b) => a + f.url + b);
   });
 
+  // Enlaces a la dirección antigua de la web → dirección actual
+  html = html.replace(/ereal-py-web\.vercel\.app/g, () => location.host);
+
   // Botones flotantes de EReal PY: volver y descargar brochure
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sv = (p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];

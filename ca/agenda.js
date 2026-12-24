@@ -131,6 +131,7 @@
             '<h3>Trucada agendada!</h3><p class="agw__when">' + whenText(st.slot) + '</p>' +
             '<ul><li>T\'escriurem per <b>WhatsApp</b> uns minuts abans amb l\'<b>enllaç de Google Meet</b>.</li><li>La trucada dura <b>45 minuts</b> i és gratuïta.</li><li>Si necessites canviar l\'hora, escriu-nos per WhatsApp al <a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a>.</li></ul>';
           step(3);
+          document.dispatchEvent(new CustomEvent("ereal:reserva", { detail: { servicio: form.service.value } }));
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Confirmar la meva trucada"; err.textContent = "No hi ha connexió. Torna-ho a provar d'aquí a uns segons."; });
     });

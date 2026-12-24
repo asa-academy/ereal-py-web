@@ -28,6 +28,12 @@
 		header Cache-Control "public, max-age=31536000, immutable"
 		file_server
 	}
+	handle /alta-crm {
+		root * /srv/ereal/web/servidor
+		rewrite * /alta-crm.html
+		header Cache-Control no-store
+		file_server
+	}
 	handle /alta {
 		root * /srv/ereal/web/servidor
 		rewrite * /alta.html
@@ -56,9 +62,34 @@ www.erealpy.com {
 erealpy.com {
 	redir https://www.erealpy.com{uri} 308
 }
+crm.erealpy.com {
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Las tareas diarias solo se lanzan desde el propio servidor
+	respond /api/cron/* 404
+	reverse_proxy 127.0.0.1:3001 {
+		header_down Location "^https?://(127\.0\.0\.1|localhost|crm\.erealpy\.com):3001" "https://crm.erealpy.com"
+	}
+	handle_errors {
+		header Content-Type "text/html; charset=utf-8"
+		respond "<!DOCTYPE html><meta charset=utf-8><title>CRM EReal PY</title><p style='font:18px Arial;margin:15vh auto;max-width:420px;text-align:center'>El CRM se está preparando. Vuelve a intentarlo en unos minutos.</p>" {err.status_code}
+	}
+}
 # Dirección de pruebas (no aparece en Google)
 ns556331.ip-54-39-28.net {
 	header X-Robots-Tag "noindex, nofollow"
+	handle_path /estado/* {
+		root * /srv/ereal/estado
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control no-store
+		file_server
+	}
 	import web
 }
 # Estado de la instalación, solo mientras dura la migración

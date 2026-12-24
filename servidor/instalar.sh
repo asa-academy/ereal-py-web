@@ -69,6 +69,70 @@ rsync -a ${U:+--link-dest=$U} /srv/ereal/archivos/ $D/archivos/
 ls -d /srv/ereal/copias/20* | head -n -14 | xargs -r rm -rf
 E
 chmod 755 /usr/local/sbin/ereal-*
+# ---- CRM (código privado en GitHub; se lee con una llave de solo lectura) ----
+C=/srv/crm
+id crm >/dev/null 2>&1 || useradd --system --home $C --shell /usr/sbin/nologin crm
+install -d -o crm -g crm -m 750 $C; install -d -o crm -g crm -m 700 $C/.ssh $C/privado
+[ -f $C/.ssh/id_ed25519 ] || runuser -u crm -- ssh-keygen -q -t ed25519 -N "" -C "servidor-ovh-erealpy" -f $C/.ssh/id_ed25519
+cat > $C/.ssh/known_hosts <<'E'
+github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+E
+chown crm:crm $C/.ssh/known_hosts
+install -m 644 $C/.ssh/id_ed25519.pub $R/estado/crm-llave-publica.txt
+cat > /etc/systemd/system/ereal-crm.service <<E
+[Unit]
+Description=CRM de EReal PY
+After=network-online.target
+ConditionPathExists=$C/actual
+[Service]
+User=crm
+WorkingDirectory=$C/actual
+EnvironmentFile=$C/privado/crm.env
+Environment=NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOME=$C
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3001
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+ReadWritePaths=$C
+[Install]
+WantedBy=multi-user.target
+E
+cat > /usr/local/sbin/ereal-crm-actualizar <<'E'
+#!/bin/bash
+# Construye la última versión del CRM y la activa solo si la construcción sale bien.
+set -uo pipefail
+C=/srv/crm; L=/srv/ereal/estado/crm.txt; P=/srv/ereal/privado/crm.env
+di() { echo "$(date '+%F %T') $*" > $L; }
+u() { runuser -u crm -- env HOME=$C NEXT_TELEMETRY_DISABLED=1 "$@"; }
+[ -f $P ] && ! cmp -s $P $C/privado/crm.env && install -o crm -g crm -m 600 $P $C/privado/crm.env
+v=$(u git ls-remote git@github.com:asa-academy/5fc-crm.git refs/heads/main 2>/dev/null | cut -c1-40)
+[ -n "$v" ] || { [ -e $C/actual ] || di "ESPERANDO la llave de lectura en GitHub"; exit 0; }
+[ -f $C/privado/crm.env ] || { di "ESPERANDO las claves de conexión"; exit 0; }
+id=${v:0:10}-$(sha256sum $C/privado/crm.env | cut -c1-8)
+[ "$(readlink $C/actual 2>/dev/null)" = "$C/v-$id" ] && exit 0
+[ -e $C/fallo-$id ] && exit 0
+di "CONSTRUYENDO $id"; D=$C/v-$id; rm -rf $D
+if u git clone -q --depth 1 git@github.com:asa-academy/5fc-crm.git $D 2>$C/registro.txt \
+  && (cd $D && u env $(cat $C/privado/crm.env) bash -c "npm ci --no-audit --no-fund && npx next build") >> $C/registro.txt 2>&1; then
+  ln -sfn $D $C/actual.n && mv -T $C/actual.n $C/actual; systemctl restart ereal-crm; di "OK $id"
+  ls -dt $C/v-* | tail -n +4 | xargs -r rm -rf; rm -f $C/fallo-*
+else touch $C/fallo-$id; di "ERROR al construir $id"; fi
+E
+cat > /usr/local/sbin/ereal-crm-tarea <<'E'
+#!/bin/bash
+# Tareas diarias del CRM. Solo cuando el CRM de este servidor es el oficial (archivo servidor/crm-activo).
+[ -e /srv/ereal/web/servidor/crm-activo ] || exit 0
+exec curl -fsS -m 300 -A "vercel-cron/1.0" -o /dev/null http://127.0.0.1:3001/api/cron/$1
+E
+chmod 755 /usr/local/sbin/ereal-crm-*
+printf '[Unit]\nDescription=Tarea del CRM %%i\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/ereal-crm-tarea %%i\n' > /etc/systemd/system/ereal-crm-tarea@.service
+for t in "task-due-reminders|11:00" "seguimiento-ventas|11:05" "task-automations|13:00"; do n=${t%%|*}
+printf '[Timer]\nOnCalendar=*-*-* %s:00 UTC\nUnit=ereal-crm-tarea@%s.service\n[Install]\nWantedBy=timers.target\n' "${t#*|}" $n > /etc/systemd/system/ereal-crm-$n.timer; done
+printf '[Unit]\nDescription=Actualizar el CRM\n[Service]\nType=oneshot\nTimeoutStartSec=1800\nExecStart=/usr/local/sbin/ereal-crm-actualizar\n' > /etc/systemd/system/ereal-crm-actualizar.service
+printf '[Timer]\nOnBootSec=60\nOnUnitInactiveSec=60\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/ereal-crm-actualizar.timer
+# ---- fin CRM ----
 for t in "actualizar|*:*:00" "copia|*-*-* 04:20:00"; do n=${t%%|*}
 printf '[Unit]\nDescription=EReal PY %s\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/ereal-%s\n' $n $n > /etc/systemd/system/ereal-$n.service
 printf '[Unit]\nDescription=EReal PY %s\n[Timer]\nOnCalendar=%s\nPersistent=true\n[Install]\nWantedBy=timers.target\n' $n "${t#*|}" > /etc/systemd/system/ereal-$n.timer; done
@@ -77,4 +141,5 @@ install -m 644 $W/servidor/Caddyfile /etc/caddy/Caddyfile
 systemctl daemon-reload
 [ -n "$(ls $R/datos/data 2>/dev/null)" ] || runuser -u ereal -- env $(cat $R/entorno) node $W/servidor/migrar.mjs
 systemctl enable --now ereal-api ereal-actualizar.timer ereal-copia.timer
+systemctl enable ereal-crm; systemctl enable --now ereal-crm-actualizar.timer ereal-crm-task-due-reminders.timer ereal-crm-seguimiento-ventas.timer ereal-crm-task-automations.timer
 systemctl restart ereal-api; systemctl enable caddy; systemctl restart caddy

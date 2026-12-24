@@ -53,6 +53,32 @@ async function alta(req, res) {
   send(res, 200, { ok: true });
 }
 
+// Claves de conexión del CRM: las pega Eduardo con la sesión de la intranet; nunca se devuelven.
+const CRM = { NEXT_PUBLIC_SUPABASE_URL: 1, NEXT_PUBLIC_SUPABASE_ANON_KEY: 1, SUPABASE_SERVICE_ROLE_KEY: 1, SLACK_WEBHOOK_URL: 0, BOOKING_OWNER_ID: 0, BOOKING_HOLIDAYS: 0 };
+async function altaCrm(req, res) {
+  if (!checkToken((req.headers.authorization || "").replace(/^Bearer /, ""))) return send(res, 401, { error: "Sesión caducada. Vuelve a poner la contraseña." });
+  let j = {}; try { j = JSON.parse(await cuerpo(req)); } catch {}
+  const v = {};
+  for (const l of String(j.texto || "").split(/\r?\n/)) {
+    const m = l.trim().match(/^(?:export\s+)?([A-Z_0-9]+)\s*=\s*(.*)$/); if (!m || !(m[1] in CRM)) continue;
+    const x = m[2].trim().replace(/^(["'])(.*)\1$/, "$2"); if (!x) continue;
+    if (!/^[\w.:/,+=~@%-]+$/.test(x)) return send(res, 400, { error: `El valor de ${m[1]} tiene caracteres que no esperaba. Vuelve a copiarlo.` });
+    v[m[1]] = x;
+  }
+  const falta = Object.keys(CRM).filter((k) => CRM[k] && !v[k]);
+  if (falta.length) return send(res, 400, { error: "Falta: " + falta.join(", ") });
+  if (!/^https:\/\/[a-z0-9.-]+$/.test(v.NEXT_PUBLIC_SUPABASE_URL)) return send(res, 400, { error: "La dirección de Supabase no es correcta (https://….supabase.co)." });
+  if (v.SUPABASE_SERVICE_ROLE_KEY === v.NEXT_PUBLIC_SUPABASE_ANON_KEY) return send(res, 400, { error: "Las dos claves de Supabase son iguales; tienen que ser distintas." });
+  const prueba = await fetch(v.NEXT_PUBLIC_SUPABASE_URL + "/rest/v1/profiles?select=id&limit=1", { headers: { apikey: v.SUPABASE_SERVICE_ROLE_KEY, authorization: "Bearer " + v.SUPABASE_SERVICE_ROLE_KEY }, signal: AbortSignal.timeout(15000) }).catch(() => null);
+  if (!prueba) return send(res, 400, { error: "No he podido conectar con Supabase. Revisa la dirección." });
+  if (!prueba.ok) return send(res, 400, { error: `Supabase no acepta la clave SUPABASE_SERVICE_ROLE_KEY (${prueba.status}).` });
+  const anon = await fetch(v.NEXT_PUBLIC_SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: v.NEXT_PUBLIC_SUPABASE_ANON_KEY }, signal: AbortSignal.timeout(15000) }).catch(() => null);
+  if (!anon || !anon.ok) return send(res, 400, { error: "Supabase no acepta la clave NEXT_PUBLIC_SUPABASE_ANON_KEY." });
+  const f = path.join(PRIV, "crm.env");
+  fs.writeFileSync(f + ".tmp", Object.entries(v).map(([k, x]) => `${k}=${x}`).join("\n") + "\n", { mode: 0o600 }); fs.renameSync(f + ".tmp", f);
+  send(res, 200, { ok: true, guardadas: Object.keys(v) });
+}
+
 http.createServer(async (req, res) => {
   try {
     const host = req.headers["x-forwarded-host"] || req.headers.host, proto = req.headers["x-forwarded-proto"] || "http";
@@ -62,10 +88,11 @@ http.createServer(async (req, res) => {
       const f = path.resolve(DATOS, "." + u.pathname.slice(9)); if (!f.startsWith(path.resolve(DATOS) + path.sep)) return send(res, 404, {});
       return fs.createReadStream(f).on("error", () => { res.statusCode = 404; res.end(); }).pipe(res);
     }
-    if (u.pathname === "/api/salud") return send(res, 200, { ok: true, clave: !!process.env.ADMIN_PASSWORD });
+    if (u.pathname === "/api/salud") return send(res, 200, { ok: true, clave: !!process.env.ADMIN_PASSWORD, crm: fs.existsSync(path.join(PRIV, "crm.env")) });
     if (req.method === "POST" && (u.pathname === "/api/login" || u.pathname === "/api/alta") && frenado(req.ip)) return send(res, 429, { error: "Demasiados intentos. Espera 15 minutos." });
     if (u.pathname === "/api/subir" && req.method === "POST") return await subir(req, res, u);
     if (u.pathname === "/api/alta" && req.method === "POST") return await alta(req, res);
+    if (u.pathname === "/api/alta-crm" && req.method === "POST") return await altaCrm(req, res);
     const h = RUTAS[u.pathname] && (await api(RUTAS[u.pathname]))[req.method === "HEAD" ? "GET" : req.method];
     if (!h) return send(res, 404, { error: "No existe" });
     const body = req.method === "POST" ? await cuerpo(req) : undefined;

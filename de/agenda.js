@@ -131,6 +131,7 @@
             '<h3>Gespräch gebucht!</h3><p class="agw__when">' + whenText(st.slot) + '</p>' +
             '<ul><li>Wir schreiben Ihnen einige Minuten vorher per <b>WhatsApp</b> mit dem <b>Google-Meet-Link</b>.</li><li>Das Gespräch dauert <b>45 Minuten</b> und ist kostenlos.</li><li>Wenn Sie die Uhrzeit ändern müssen, schreiben Sie uns per WhatsApp an <a href="https://wa.me/595972900835" target="_blank" rel="noopener">+595 972 900 835</a>.</li></ul>';
           step(3);
+          document.dispatchEvent(new CustomEvent("ereal:reserva", { detail: { servicio: form.service.value } }));
         })
         .catch(function () { btn.disabled = false; btn.textContent = "Gespräch bestätigen"; err.textContent = "Keine Verbindung. Bitte versuchen Sie es in einigen Sekunden erneut."; });
     });

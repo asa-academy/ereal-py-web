@@ -155,4 +155,4 @@ systemctl enable --now ereal-api ereal-actualizar.timer ereal-copia.timer
 systemctl enable ereal-crm; systemctl enable --now ereal-crm-actualizar.timer ereal-crm-seguimiento-ventas.timer ereal-crm-task-automations.timer
 systemctl restart ereal-api; systemctl enable caddy; systemctl restart caddy
 systemctl start --no-block ereal-copia.service
-# revisión de copias: 2
+# revisión de copias: 3

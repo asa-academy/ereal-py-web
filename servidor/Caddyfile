@@ -39,6 +39,11 @@
 		header Cache-Control no-store
 		file_server
 	}
+	# Verificación de Google Search Console: sin redirección
+	handle /googleb07476940ac5de24.html {
+		root * /srv/ereal/web
+		file_server
+	}
 	handle {
 		root * /srv/ereal/web
 		@privado path /.* /servidor/* /i18n/* /blog/_generador/* /package.json /vercel.json /raw_*

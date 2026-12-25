@@ -85,7 +85,7 @@ def genera(L):
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{VER("styles.css")}">
 <link rel="stylesheet" href="{VER("agenda.css")}">
-<link rel="stylesheet" href="/blog/blog.css?v=2">
+<link rel="stylesheet" href="/blog/blog.css?v=3">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace("</","<\\/")}</script>
 <script src="/medicion.js?v=1" defer></script>
 </head>
@@ -133,5 +133,5 @@ def genera(L):
   viejos={f for f in os.listdir(PB[1:]) if f.endswith(".html")}-{a["url"].split("/")[-1]+".html" for a in A}
   if viejos: print("AVISO, páginas que ya no se generan:",L,viejos)
   guias.genera(L,LANGS,page,pega,fecha,SITE,ORG,T)
-  print(L,len(A),"artículos y la guía")
+  print(L,len(A),"artículos y las guías")
 for l in LANGS: genera(l)

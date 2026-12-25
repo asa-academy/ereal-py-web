@@ -1,0 +1,331 @@
+=== extranjero
+@ comprar-departamento-paraguay-extranjero | COMPRAR EN PARAGUAY | SIENDO EXTRANJERO
+S Comprar un departamento en Paraguay siendo extranjero (2026)
+T Cómo comprar un departamento en Paraguay siendo extranjero
+D Qué documentos necesitas, qué se firma a distancia, cuánto cuestan los trámites y qué comprobar antes de pagar.
+* Un extranjero puede comprar un departamento en Paraguay **con su pasaporte**, sin ser residente.
+* La compra en pozo **se firma a distancia**. Solo la escritura final pide venir o dar un poder.
+* Suma **hasta un 3 %** de gastos de transferencia al precio.
+# ¿Puede comprar un extranjero? | ¿Puede comprar un extranjero?
+Sí. Paraguay no pone límites a los extranjeros para comprar inmuebles urbanos, como un departamento. No hace falta ser residente ni tener una empresa.
+La excepción está en el campo. En la franja de 50 km junto a la frontera, los ciudadanos de países limítrofes (Argentina, Brasil y Bolivia) no pueden ser dueños de inmuebles rurales sin autorización. A un departamento en la ciudad no le afecta.
+# Documentos | Qué documentos necesitas
+- **Pasaporte vigente.** Es el documento con el que firmas.
+- **Datos personales:** estado civil, profesión y domicilio. Si estás casado, pregunta cómo debe figurar tu cónyuge.
+- **Origen del dinero.** La desarrolladora o el banco pueden pedirte que lo justifiques: nóminas, venta de otro inmueble o ahorros.
+- **Un poder**, solo si no vas a venir a firmar la escritura.
+# Pasos | La compra, paso a paso
+1. **Eliges con datos.** Precio por m², zona, desarrolladora y forma de pago. Puedes [comparar proyectos](pag:comparar) lado a lado.
+2. **Reservas la unidad.** Pide por escrito cuánto es, a qué se descuenta y cuándo se devuelve.
+3. **Firmas el contrato.** Se hace por DocuSign, con tu pasaporte.
+4. **Pagas la entrada y las cuotas.** Siempre a la cuenta que figura en el contrato.
+5. **Revisas el departamento** cuando está terminado.
+6. **Firmas la escritura** ante escribano: vienes tú o firma tu representante con un poder.
+7. **Se inscribe a tu nombre** en el registro público. Sin inscripción, la compra no está completa.
+# Cuánto cuesta | Cuánto cuesta además del precio
+| Gasto | Cuánto | Cuándo
+| Transferencia: escribanía, impuestos y registro | Hasta un 3 % del valor de la escritura | Una vez, al escriturar
+| Impuesto inmobiliario | Un 1 % al año sobre el valor fiscal, no sobre el de mercado | Cada año
+| Expensas del edificio | Según el edificio y los m² | Cada mes, desde la entrega
+> Pregunta si el precio lleva el IVA incluido. Lo explicamos en la [guía de impuestos y gastos](guia:impuestos).
+# Qué comprobar | Qué comprobar antes de pagar
+- Que el terreno está a nombre de quien vende y si tiene hipoteca.
+- Que existe permiso municipal de obra.
+- Qué obras ha entregado ya la desarrolladora.
+- Qué pasa si se retrasa la entrega: fecha y penalización por escrito.
+! Un consejo si compras desde lejos | Pide ver el terreno o la obra por videollamada y que un abogado que no trabaje para el vendedor lea el contrato. Cuesta poco comparado con lo que protege.
+? ¿Necesito residencia para comprar un departamento en Paraguay? | No. Compras con tu pasaporte. La residencia es un trámite aparte y voluntario.
+? ¿Puedo comprar sin viajar a Paraguay? | Sí. El contrato se firma por DocuSign. Solo para la escritura final tienes que venir o dar un poder a un representante.
+? ¿Comprar un departamento me da la residencia? | No de forma automática. Una inversión inmobiliaria desde [[200000]], que no sea para uso propio, permite pedir la residencia permanente como inversor.
+? ¿Puedo alquilarlo si vivo fuera? | Sí. Lo habitual es contratar una administración que busca inquilino, cobra y te rinde cuentas.
+~ InfoNegocios: invertir en departamentos en Paraguay
+~ Ley 2532/2005 de zona de seguridad fronteriza
+~ Rio Times: comprar en Paraguay siendo extranjero (2026)
+=== pozo
+@ comprar-en-pozo-paraguay-riesgos | COMPRAR EN POZO | RIESGOS Y PROTECCIÓN
+S Comprar en pozo en Paraguay: riesgos y cómo protegerte (2026)
+T Comprar en pozo en Paraguay: riesgos y cómo protegerte
+D Qué puede salir mal al comprar sobre plano, qué protege de verdad un fideicomiso y ocho preguntas para hacer antes de firmar.
+* Comprar en pozo permite **pagar en cuotas** y entrar a menor precio en muchos casos, pero pagas algo que aún no existe.
+* El riesgo se reduce antes de firmar: **desarrolladora, terreno, permiso y contrato**.
+* Un fideicomiso ayuda, pero **no todos protegen al comprador**.
+# Qué es | Qué significa comprar en pozo
+Compras un departamento que todavía no está construido. Pagas una entrada, después cuotas durante la obra y, según el proyecto, una parte a la entrega.
+A cambio de esperar, el precio suele ser menor. No siempre: en nuestro [estudio de precios por barrio](guia:m2), tres de cinco proyectos en pozo salían entre un 12 % y un 13 % más baratos que un piso terminado parecido. Los otros dos costaban algo más.
+# Riesgos | Los cinco riesgos y cómo reducirlos
+| Riesgo | Qué puede pasar | Cómo te proteges
+| Retraso | Recibes el departamento más tarde y tardas más en alquilar | Fecha de entrega y penalización en el contrato
+| La obra se para | Tu dinero queda atrapado | Desarrolladora con obras entregadas y financiación clara
+| Problemas con el terreno | Una hipoteca o un embargo impiden escriturar | Informe del registro antes de pagar
+| Calidad menor | Los acabados no son los prometidos | Memoria de calidades anexa al contrato
+| Venta lenta | Quieres salir y no encuentras comprador | Comprar a buen precio por m² y no necesitar ese dinero
+# Fideicomiso | Qué protege un fideicomiso y qué no
+Los bienes que entran en un fideicomiso forman un **patrimonio separado**. La Ley 921/96 impide que los acreedores de quien los aporta los persigan. Si la desarrolladora tiene deudas por otro lado, el terreno queda aparte.
+Pero hay que leer a quién beneficia. Un fideicomiso **de garantía** puede proteger al banco que financia la obra, no a ti. Uno **de administración** controla en qué se gasta el dinero. Y un simple **encargo fiduciario** no crea ese patrimonio separado.
+> No es obligatorio y muchos proyectos serios no lo tienen. Algunos de los que vendemos lo tienen y otros no: cada [ficha de proyecto](pag:comprar) lo indica. Si no lo hay, el historial y el contrato pesan más.
+# Ocho preguntas | Ocho preguntas antes de firmar
+1. ¿Qué edificios ha entregado la desarrolladora? Visita uno.
+2. ¿A nombre de quién está el terreno? ¿Tiene hipoteca?
+3. ¿Está aprobado el permiso municipal?
+4. ¿Con qué dinero se construye: ventas, banco o fondos propios?
+5. ¿Hay fideicomiso? ¿De qué tipo y quién es el beneficiario?
+6. ¿Qué fecha de entrega y qué penalización figuran en el contrato?
+7. ¿Las cuotas son fijas o se actualizan con algún índice?
+8. ¿Puedo ceder o vender mi contrato antes de la entrega? ¿Cuánto cuesta?
+! Cuándo no comprar en pozo | Si vas a necesitar ese dinero antes de la entrega, si no puedes asumir un retraso o si la cuota te aprieta desde el primer mes. En esos casos encaja mejor un piso terminado.
+? ¿Es seguro comprar en pozo en Paraguay? | Puede serlo si se comprueba antes de firmar quién construye, de quién es el terreno, si hay permiso y qué dice el contrato. Ningún proyecto en obra tiene riesgo cero.
+? ¿Qué pasa si la obra se retrasa? | Depende del contrato. Por eso conviene que fije una fecha concreta y una penalización, no solo una fecha aproximada.
+? ¿Es obligatorio el fideicomiso? | No. Es una herramienta que algunos proyectos usan. Si existe, pregunta qué tipo es y quién es el beneficiario.
+? ¿Quién responde si el edificio tiene defectos graves? | La ley paraguaya protege al comprador ante la ruina del edificio durante 10 años. Los defectos como filtraciones o humedad también se pueden reclamar.
+~ InfoNegocios: contratos en pozo, qué dice la ley y cómo protegerse
+~ Ley 921/96 de negocios fiduciarios
+~ EReal PY: estudios propios con anuncios de InfoCasas (dic 2026)
+=== rentabilidad
+@ rentabilidad-alquiler-paraguay-como-calcular | ¿CUÁNTO DEJA DE VERDAD | UN ALQUILER?
+S Rentabilidad de un alquiler en Paraguay: de bruta a neta (2026)
+T Rentabilidad de un alquiler en Paraguay: de la bruta a la que cobras
+D Un ejemplo completo con vacíos, gestión, gastos e impuestos para saber qué queda de un alquiler en Asunción.
+* La rentabilidad **bruta** que se anuncia no es la que cobras.
+* En nuestro ejemplo, un **9 % bruto se queda en un 6,5 % neto** para un dueño que vive fuera.
+* Desconfía de cualquier cifra que no diga **qué gastos ha restado**.
+# El ejemplo | El ejemplo, paso a paso
+Un departamento de 1 dormitorio que cuesta [[100000]] y se alquila por [[750]] al mes. Son cifras prudentes: en los barrios de nuestra [guía de precios](guia:m2) se piden entre [[678]] y [[1000]] al mes por un dormitorio.
+| Concepto | Al año | Cómo se calcula
+| Alquiler de 12 meses | [[9000]] | Rentabilidad bruta: 9 %
+| Un mes vacío | −[[750]] | Cambio de inquilino o reparaciones
+| Gestión del alquiler | −[[660]] | 8 % de lo cobrado
+| Impuesto inmobiliario y mantenimiento | −[[300]] | 0,3 % del precio (estimación)
+| Impuesto a la renta, no residente | −[[619]] | 7,5 % de lo cobrado
+| **Queda para ti** | **[[6671]]** | **6,5 % sobre [[103000]]** (precio más un 3 % de gastos)
+> Ejemplo orientativo de EReal PY, no una promesa. Supone que las expensas las paga el inquilino y que el IVA del alquiler se cobra aparte.
+Si eres residente fiscal en Paraguay, el impuesto baja a un máximo del 4 % de lo cobrado y la rentabilidad neta sube a cerca del 6,8 %.
+# Tabla rápida | Tabla rápida de rentabilidad bruta
+Busca el precio del departamento y el alquiler mensual que esperas:
+| Precio | [[600]] | [[700]] | [[800]] | [[900]]
+| [[80000]] | 9,0 % | 10,5 % | 12,0 % | 13,5 %
+| [[100000]] | 7,2 % | 8,4 % | 9,6 % | 10,8 %
+| [[120000]] | 6,0 % | 7,0 % | 8,0 % | 9,0 %
+> Como regla rápida para un dueño no residente, resta entre 2 y 3 puntos a la bruta.
+# Errores | Los errores que inflan la cifra
+- **Contar 12 meses de alquiler.** Un mes vacío al año es una previsión razonable.
+- **Usar el alquiler de un piso mayor.** Compara con pisos de los mismos m².
+- **Olvidar las expensas** de los meses sin inquilino: esas las pagas tú.
+- **Mezclar alquiler y revalorización.** Son dos ganancias distintas. La segunda solo existe si vendes.
+- **No sumar los muebles.** Un piso amueblado se alquila por más, pero amueblarlo cuesta.
+# Qué sube la rentabilidad | Qué hace que un alquiler rinda más
+Comprar a buen precio por m² pesa más que ninguna otra cosa. Después cuentan el tamaño (los pisos pequeños suelen rendir más por m²), la cercanía a oficinas, universidades y supermercados, y unas expensas contenidas.
+! La pregunta que lo aclara todo | Cuando te digan «renta un 10 %», pregunta: ¿bruto o neto, con cuántos meses vacíos y con qué alquiler de referencia? Si no hay respuesta, la cifra no sirve para decidir.
+? ¿Qué rentabilidad da un departamento en Asunción? | Depende del precio y del alquiler. Un piso de [[100000]] alquilado por [[750]] da un 9 % bruto y cerca de un 6,5 % neto para un propietario no residente.
+? ¿Cuál es la diferencia entre rentabilidad bruta y neta? | La bruta divide el alquiler de un año entre el precio. La neta resta meses vacíos, gestión, mantenimiento e impuestos, y suma los gastos de compra al precio.
+? ¿Qué impuesto paga el alquiler? | Un residente paga como máximo un 4 % de lo cobrado. Un no residente, un 7,5 %. El alquiler de vivienda lleva además un 5 % de IVA.
+? ¿Quién paga las expensas? | Suele pagarlas el inquilino, pero debe decirlo el contrato. Si el piso está vacío, las paga el propietario.
+~ DNIT: cartilla del IRP, rentas y ganancias del capital
+~ Ley 6380/2019, artículo 75 (no residentes)
+~ EReal PY: estudios propios con anuncios de InfoCasas (dic 2026)
+=== impuestos
+@ impuestos-gastos-vivienda-paraguay | IMPUESTOS Y GASTOS | DE UNA VIVIENDA
+S Impuestos de una vivienda en Paraguay: comprar, alquilar y vender (2026)
+T Impuestos y gastos de una vivienda en Paraguay: comprar, alquilar y vender
+D Qué se paga en cada momento, si vives en Paraguay o fuera, y cuándo compensa comprar con una sociedad.
+* Al comprar: gastos de transferencia de **hasta un 3 %**.
+* Al alquilar: **hasta un 4 %** de lo cobrado si eres residente y **un 7,5 %** si no lo eres.
+* Al vender: **hasta un 2,4 %** del precio si eres residente y **un 6 %**, IVA incluido, si no lo eres.
+# Resumen | Todo en una tabla
+| Momento | Residente en Paraguay | No residente
+| Comprar | Hasta un 3 % de gastos | Hasta un 3 % de gastos
+| Tenerla | 1 % al año del valor fiscal | 1 % al año del valor fiscal
+| Alquilarla | Hasta un 4 % de lo cobrado | 7,5 % de lo cobrado
+| Venderla | Hasta un 2,4 % del precio | 4,5 % de renta + 1,5 % de IVA
+> Porcentajes efectivos para personas físicas a diciembre de 2026. Con una sociedad, las reglas cambian.
+# Comprar | Al comprar
+Los costos de transferencia (escribanía, impuestos y registro) no suelen superar el 3 % del valor de la escritura.
+La venta de un inmueble lleva un IVA del 5 %, pero solo sobre el 30 % del precio: en la práctica, un 1,5 %. Pregunta si ya está incluido en el precio que te dan.
+# Mientras es tuya | Mientras es tuya
+Cada año se paga a la municipalidad el **impuesto inmobiliario**: un 1 % del valor fiscal, que no es el valor de mercado. Además están las expensas del edificio.
+# Alquilar | Al alquilarla
+**Si eres residente**, tributas por IRP al 8 %. Eliges la base: la mitad del alquiler, o el alquiler menos impuesto inmobiliario, mantenimiento y administración con factura. Con la primera opción pagas un 4 % de lo cobrado.
+**Si no eres residente**, se aplica el INR: un 15 % sobre la mitad del alquiler, es decir, un 7,5 %.
+En los dos casos, el alquiler de vivienda lleva un 5 % de IVA. El de oficinas, locales y otros usos, un 10 %.
+# Vender | Al venderla
+**Si eres residente**, pagas un 8 % sobre la menor de estas dos cifras: el 30 % del precio de venta o tu ganancia real con facturas. Como máximo, un 2,4 % del precio.
+**Si no eres residente**, pagas un 15 % sobre el 30 % del precio (un 4,5 %) y el IVA (un 1,5 %). Los retiene el escribano al firmar.
+Ejemplo: vendes por [[120000]] un departamento que te costó [[100000]].
+| | Residente | No residente
+| Base del impuesto | [[20000]] de ganancia real | [[36000]] (30 % del precio)
+| Impuesto a la renta | [[1600]] | [[5400]]
+| IVA | Consulta tu caso | [[1800]]
+> Cifras redondeadas, con el precio sin IVA y sin restar gastos de venta. Ceder un contrato en pozo antes de la escritura puede tributar de otra forma: consúltalo antes.
+# Sociedad | ¿Y si compras con una sociedad?
+La sociedad paga un 10 % de su beneficio. Al repartir lo que queda, el socio paga un 8 % si vive en Paraguay y un 15 % si vive fuera. De cada [[100]] de beneficio llegan a tu bolsillo unos [[83]] o unos [[77]].
+Para uno o dos departamentos suele salir mejor a tu nombre. Con varios inmuebles, socios o gastos altos, la sociedad puede compensar. Lo comparamos en [empresa y fiscalidad](pag:empresa).
+! No olvides tu país | Si vives fuera, tu país puede pedirte que declares el alquiler o la venta. España tiene convenio con Paraguay para no pagar dos veces por lo mismo, pero declarar puede seguir siendo obligatorio.
+? ¿Qué impuestos paga un extranjero por alquilar en Paraguay? | Si no es residente fiscal, un 15 % sobre la mitad del alquiler, es decir, un 7,5 % de lo cobrado. El alquiler de vivienda lleva además un 5 % de IVA.
+? ¿Cuánto se paga al vender un departamento? | Un residente paga como máximo un 2,4 % del precio. Un no residente, un 4,5 % de impuesto a la renta y un 1,5 % de IVA.
+? ¿Hay impuesto anual por tener una vivienda? | Sí, el impuesto inmobiliario municipal: un 1 % al año sobre el valor fiscal, que no es el valor de mercado.
+? ¿España y Paraguay tienen convenio de doble imposición? | Sí. Se publicó en el BOE en julio de 2024.
+~ DNIT: cartilla del IRP, rentas y ganancias del capital
+~ Ley 6380/2019, artículo 75 (no residentes)
+~ DNIT: Resolución General 35/2020
+~ InfoNegocios: gastos de transferencia
+~ BOE-A-2024-15573: convenio España-Paraguay
+=== residencia
+@ residencia-paraguay-inversion-inmobiliaria | RESIDENCIA EN PARAGUAY | COMPRANDO INMUEBLES
+S Residencia en Paraguay por inversión inmobiliaria (2026)
+T Residencia en Paraguay comprando inmuebles: cuánto y cómo
+D Desde qué importe una compra te permite pedir la residencia permanente, qué no cuenta y qué hacer si inviertes menos.
+* La vía inmobiliaria del Investor Pass pide **desde [[200000]]**.
+* La vivienda **para uso propio no cuenta**: tiene que ser para alquilar o revalorizar.
+* Si inviertes menos, puedes pedir la **residencia temporal** por la vía general.
+# Cuánto | Cuánto hay que invertir
+Desde abril de 2026, Paraguay reúne las residencias por inversión en el **Paraguay Investor Pass**. Hay cuatro modalidades:
+| Modalidad | Mínimo | Plan de negocio | Empleos
+| Inmobiliaria | [[200000]] | No | No
+| Productiva | [[70000]] | Sí | 5 formales
+| Turística | [[150000]] | Sí | No
+| Financiera | [[200000]], mantenidos 2 años | No | No
+> Resolución MIC 283/2026. Datos a diciembre de 2026: confirma los requisitos antes de invertir, porque pueden cambiar.
+# Qué cuenta | Qué compra cuenta y cuál no
+- **Cuenta:** comprar, desarrollar o explotar inmuebles para alquilar o revalorizar.
+- **No cuenta:** la casa en la que vas a vivir tú o tu familia.
+- **Pago inicial:** al presentar la solicitud tiene que estar pagado al menos el 30 %, y el resto, acreditado con documentos.
+- **Varios inmuebles:** despachos que llevan estos expedientes indican que se puede llegar al mínimo sumando varios. Confírmalo para tu caso antes de comprar.
+# Pasos | Cómo es el trámite
+1. **Compruebas que la compra encaja** antes de firmarla, no después.
+2. **Reúnes tus documentos:** pasaporte, nacimiento, estado civil y antecedentes penales, apostillados.
+3. **Pides la constancia de inversionista** en el Ministerio de Industria y Comercio.
+4. **Solicitas la residencia permanente** en Migraciones. Es un trámite personal y presencial.
+5. **Obtienes el carnet** y, después, la cédula paraguaya.
+> El trámite lo lleva un despacho de abogados colaborador; EReal PY lo coordina. La decisión siempre es de la administración.
+# Si inviertes menos | Si inviertes menos de [[200000]]
+Puedes comprar igualmente: no hace falta ser residente. Y si quieres vivir en Paraguay, la **residencia temporal** no pide una inversión mínima. Vale hasta 2 años, se puede prorrogar y es el paso previo a la permanente.
+Tienes las vías, los documentos y las etapas en la página de [residencia](pag:residencia).
+# Impuestos | Residencia no es lo mismo que pagar impuestos aquí
+La residencia migratoria te permite vivir en Paraguay. Dónde pagas impuestos depende de otras reglas, también de las del país que dejas. Míralo antes de mudarte, no después.
+! No compres solo por la residencia | Un inmueble caro o mal situado sigue siendo una mala compra aunque te dé el papel. Primero, que la inversión tenga sentido. Después, que sirva para la residencia.
+? ¿Cuánto hay que invertir en inmuebles para la residencia en Paraguay? | Desde [[200000]] en inmuebles para alquilar o revalorizar, por la modalidad inmobiliaria del Investor Pass.
+? ¿Sirve la vivienda en la que voy a vivir? | No. La norma excluye los inmuebles de uso exclusivamente personal o familiar.
+? ¿Puedo pedir la residencia sin invertir? | Sí, la residencia temporal por la vía general, con tu documentación y antecedentes en regla.
+? ¿Tengo que viajar a Paraguay? | Sí. La solicitud de residencia es personal y presencial, aunque la compra se pueda firmar a distancia.
+~ Paraguay Residence: Investor Pass 2026, modalidades y montos
+~ Legal Migration Paraguay: requisitos de la Resolución MIC 283/2026
+~ Golden Harbors: suma de varios inmuebles
+=== ciudades
+@ donde-invertir-paraguay-ciudades | ¿DÓNDE INVERTIR | EN PARAGUAY?
+S Dónde invertir en Paraguay: Asunción, Encarnación o Ciudad del Este (2026)
+T Dónde invertir en Paraguay: Asunción, Gran Asunción, Encarnación o Ciudad del Este
+D Precio por m², precio más bajo y tipo de inquilino en seis ciudades, para elegir según lo que buscas.
+* **Asunción** tiene el mercado más amplio y más fácil para alquilar y vender.
+* **Luque, Fernando de la Mora y Limpio** permiten entrar con menos dinero.
+* **Encarnación y Ciudad del Este** tienen su propia demanda, pero un mercado más pequeño.
+# Comparativa | Las seis ciudades, en una tabla
+| Ciudad | m² terminado | Precio total en nuestra cartera | Quién suele alquilar
+| Asunción | [[1630]] a [[2533]] | Desde [[53150]] | Profesionales, empresas y extranjeros
+| Fernando de la Mora | [[1603]] | Desde [[42000]] | Familias y trabajadores de la capital
+| Luque | [[1571]] | Desde [[39200]] | Familias y personal ligado al aeropuerto
+| Limpio | [[1362]] | Desde [[37200]] | Familias que buscan precio y espacio
+| Encarnación | [[1906]] | Desde [[44500]] | Estudiantes, turismo y trabajadores locales
+| Ciudad del Este | [[1947]] | Desde [[44600]] | Comercio, empresas y estudiantes
+> Precio por m² de pisos terminados recientes: estudios propios de EReal PY con anuncios de InfoCasas (2026). En Limpio y Ciudad del Este la muestra es pequeña. El precio total es el de la unidad más barata que vendemos allí, en diciembre de 2026.
+# Asunción | Asunción: la opción más líquida
+Concentra oficinas, embajadas, clínicas y universidades. Hay más inquilinos, pero también más edificios nuevos compitiendo por ellos. El barrio lo cambia todo: mira el [precio del m² por barrio](guia:m2).
+**Encaja si** es tu primera compra o quieres poder vender con más facilidad.
+# Gran Asunción | Luque, Fernando de la Mora y Limpio
+Pegadas a la capital y más baratas por m². Fernando de la Mora es una ciudad consolidada. Luque tiene el aeropuerto internacional. Limpio crece con barrios cerrados y más zonas verdes.
+**Encaja si** tu presupuesto es menor y aceptas un inquilino más familiar y sensible al precio.
+# Encarnación | Encarnación: río, playa y turismo
+Su costanera y sus playas sobre el Paraná atraen turismo, sobre todo en verano y en carnaval. También es ciudad universitaria y vecina de Posadas, en Argentina.
+**Encaja si** te interesa combinar estancias cortas en temporada con alquiler el resto del año. Cuenta con meses flojos.
+# Ciudad del Este | Ciudad del Este: comercio y frontera
+Es el gran centro comercial del país, junto a Brasil. Su demanda depende del comercio fronterizo, que sube y baja con el tipo de cambio.
+**Encaja si** ya tienes inversiones en la capital y quieres repartir el riesgo.
+# Cómo elegir | Cómo elegir en tres preguntas
+1. **¿Alquilar o revender?** Para revender con facilidad, mejor un mercado grande.
+2. **¿Larga duración o temporal?** El temporal pide turismo o negocios cerca. Mira [cuál te conviene](guia:temporal).
+3. **¿Una compra o varias?** Con dos o más, repartir entre ciudades reduce el riesgo.
+! Más barato no es mejor | Un m² barato en una zona donde nadie alquila sale caro. Antes de comprar, comprueba cuántos pisos parecidos se alquilan cerca y a qué precio.
+? ¿Cuál es la mejor ciudad para invertir en Paraguay? | Para una primera compra, Asunción suele ser la opción más sencilla: tiene más inquilinos y más compradores. Las otras ciudades encajan según presupuesto y tipo de alquiler.
+? ¿Dónde es más barato comprar un departamento? | De las seis ciudades de esta guía, Limpio tiene el m² terminado más bajo, con [[1362]], seguido de Luque, con [[1571]].
+? ¿Merece la pena invertir en Encarnación? | Puede encajar si buscas turismo y temporada de verano, contando con meses de menos demanda.
+? ¿Con cuánto dinero puedo empezar? | En nuestra cartera hay departamentos en pozo desde [[37200]], que se pagan con una entrada y cuotas durante la obra.
+~ EReal PY: estudios propios con anuncios de InfoCasas (2026)
+~ EReal PY: cartera de proyectos (dic 2026)
+=== temporal
+@ alquiler-temporal-o-larga-duracion-paraguay | ¿ALQUILER TEMPORAL | O LARGA DURACIÓN?
+S Airbnb o alquiler de larga duración en Paraguay: qué conviene (2026)
+T Alquiler temporal o de larga duración en Paraguay: cuál te conviene
+D Cuánta ocupación necesita un alquiler tipo Airbnb para ganar a un inquilino fijo, y qué permisos hay que mirar.
+* El temporal **ingresa más por noche**, pero gasta más y pide más trabajo.
+* Con un precio de [[50]] la noche, necesita **una ocupación del 74 %** para igualar a un inquilino de [[750]] al mes.
+* Antes de comprar, mira el **reglamento del edificio**: algunos lo prohíben.
+# Comparación | Las dos opciones, lado a lado
+| | Temporal | Larga duración
+| Ingresos | Variables, según temporada | Fijos cada mes
+| Gestión | Reservas, limpieza y llaves | Un contrato y un cobro
+| Suministros e internet | Los pagas tú | Los paga el inquilino
+| Muebles | Imprescindibles | Opcionales
+| IVA del alquiler | 10 % | 5 % si es solo vivienda
+| Uso propio | Puedes reservarte fechas | No
+# Punto de equilibrio | Cuánta ocupación hace falta
+Comparamos con un inquilino fijo que paga [[750]] al mes. Con un mes vacío y un 8 % de gestión, deja [[7590]] al año antes de impuestos. Para ganar lo mismo, el temporal necesita:
+| Precio por noche | Noches al año | Ocupación
+| [[40]] | 335 | 92 %
+| [[50]] | 268 | 74 %
+| [[60]] | 224 | 61 %
+| [[70]] | 192 | 53 %
+> Ejemplo de EReal PY. Supone que plataforma, gestión y limpieza se llevan el 30 % de lo cobrado y que suministros, internet y reposición cuestan [[150]] al mes. Cambia estos datos por los tuyos.
+La conclusión: el temporal gana si tu piso puede cobrar [[60]] o más por noche buena parte del año. Por debajo, el inquilino fijo suele dejar lo mismo con menos trabajo.
+# Permisos | Qué permisos hay que mirar
+- **Reglamento de copropiedad.** Algunos edificios limitan o prohíben las plataformas tipo Airbnb. Pídelo antes de comprar.
+- **Registro de turismo.** Inscribir el alojamiento en el Registro Nacional de Turismo, de la Senatur, es obligatorio. A los extranjeros les pide cédula paraguaya.
+- **Impuestos.** El alquiler temporal también tributa. Mira la [guía de impuestos](guia:impuestos).
+# Cuál elegir | Cuál te conviene
+**Temporal,** si el piso está cerca de oficinas, clínicas, centros comerciales o de la costanera, el edificio lo permite y tienes a alguien que lo gestione allí.
+**Larga duración,** si vives lejos, no tienes cédula paraguaya, quieres ingresos previsibles o es tu primera inversión.
+**Mixto,** si estás en una ciudad con temporada, como Encarnación: verano por noches y el resto del año por meses.
+! Compra pensando en el peor caso | Haz las cuentas con el alquiler de larga duración. Si así salen, el temporal es un extra. Si solo salen con la ocupación perfecta de Airbnb, el riesgo es alto.
+? ¿Está permitido Airbnb en Paraguay? | Sí, pero el reglamento del edificio puede prohibirlo y es obligatorio inscribir el alojamiento en el Registro Nacional de Turismo. A los extranjeros se les pide cédula paraguaya.
+? ¿Qué da más dinero, Airbnb o alquiler fijo? | Depende del precio por noche y de la ocupación. A [[50]] la noche hace falta un 74 % de ocupación para igualar un alquiler fijo de [[750]] al mes.
+? ¿Puedo gestionarlo desde otro país? | Sí, con una empresa de gestión en la ciudad. Su comisión en el temporal es bastante mayor que en el alquiler de larga duración.
+? ¿Puedo usar yo el departamento? | Con alquiler temporal puedes bloquear fechas para ti. Con un inquilino fijo, no.
+~ InfoNegocios: reglamentos de copropiedad y alquiler temporal
+~ La Nación: inscripción de alojamientos turísticos alternativos
+~ EReal PY: cálculo propio (dic 2026)
+=== financiacion
+@ financiar-departamento-paraguay-cuotas-hipoteca | ¿CUOTAS O HIPOTECA | EN PARAGUAY?
+S Financiar un departamento en Paraguay: cuotas o hipoteca (2026)
+T Cómo financiar un departamento en Paraguay: cuotas, hipoteca o contado
+D Cómo funcionan las cuotas de la desarrolladora, qué cobra un banco y qué opciones tiene un extranjero.
+* Lo más habitual para un inversor extranjero son las **cuotas de la desarrolladora**, sin banco.
+* La hipoteca es cara: en agosto de 2026, de media, **un 9,27 % en guaraníes** y **un 8,81 % en dólares**.
+* Para la mayoría de los créditos, el banco pide **residencia en Paraguay**.
+# Opciones | Las tres formas de pagar
+| | Cuotas de la desarrolladora | Hipoteca | Contado
+| Para qué | Pisos en pozo | Pisos terminados | Cualquiera
+| Entrada | Del 15 % al 50 % en nuestra cartera | Un 20 % o más | Todo
+| Intereses | Pregunta si hay ajuste | Alrededor del 9 % | No hay
+| Residencia | No hace falta | Suele exigirse | No hace falta
+| Ventaja | Pagas poco a poco | Entras antes | Mejor precio al negociar
+# Cuotas | Cómo funcionan las cuotas en pozo
+Pagas una entrada, después cuotas durante la obra y, en algunos proyectos, una parte a la entrega de llaves. Ejemplo con un departamento de [[60000]]:
+- Entrada del 20 %: [[12000]].
+- 30 cuotas de [[1200]], que suman el 60 %: [[36000]].
+- A la entrega, el 20 %: [[12000]].
+> Ejemplo ficticio para explicar el sistema. Cada desarrolladora tiene su plan: lo ves en la [ficha de cada proyecto](pag:comprar).
+Pregunta siempre si la cuota es fija o se actualiza con un índice, qué pasa si te retrasas en un pago y si puedes adelantar cuotas.
+# Hipoteca | Cuánto cuesta una hipoteca
+Con un 8,81 % en dólares a 20 años, cada [[70000]] prestados cuestan unos [[621]] al mes. El tipo cambia rápido: en julio la media en dólares era del 6,32 %. Un alquiler de [[750]] cubriría la cuota, pero deja poco margen para meses vacíos, gestión e impuestos.
+Para un inversor, eso significa que endeudarse a estos tipos apenas mejora la rentabilidad. Tiene más sentido para quien compra su casa.
+# Extranjeros | Qué puede pedir un extranjero
+- **No residente:** lo normal es pagar con las cuotas de la desarrolladora o con fondos de su país.
+- **Residente:** ya puede pedir crédito, con ingresos demostrables. Cada banco pone sus condiciones.
+- **Programas públicos:** el préstamo de primera vivienda del Banco Nacional de Fomento pide a los extranjeros residencia permanente y cédula paraguaya, y tiene un tope de ingresos.
+# Moneda | Cuidado con la moneda
+Casi todos los departamentos se venden en dólares. Si ganas en euros o en otra moneda, tu cuota sube o baja con el cambio. Deja un margen y no comprometas todo tu ahorro en la entrada.
+! La cuenta que hay que hacer antes de reservar | Suma lo que falta por pagar hasta la entrega y divídelo entre los meses que quedan. Si esa cifra supera lo que ahorras al mes con holgura, busca un piso más pequeño.
+? ¿Puede un extranjero pedir una hipoteca en Paraguay? | Sin residencia es difícil. Con residencia y con ingresos demostrables puede solicitarla, según las condiciones de cada banco.
+? ¿Qué interés tienen las hipotecas en Paraguay? | En agosto de 2026, la media para vivienda fue del 9,27 % en guaraníes y del 8,81 % en dólares.
+? ¿Las cuotas en pozo tienen intereses? | Depende de la desarrolladora. Algunas las mantienen fijas y otras las actualizan con un índice. Tiene que estar en el contrato.
+? ¿Cuánto dinero necesito para empezar? | Lo que suma la entrada. En un departamento de [[60000]] con un 20 % de entrada, [[12000]].
+~ Ahendu: crédito hipotecario en Paraguay 2026, con datos del BCP
+~ Banco Nacional de Fomento: Mi Primera Vivienda
+~ EReal PY: planes de pago de su cartera (dic 2026)

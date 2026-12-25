@@ -1,0 +1,331 @@
+=== extranjero
+@ wohnung-paraguay-kaufen-als-auslaender | IN PARAGUAY KAUFEN | ALS AUSLÄNDER
+S Als Ausländer eine Wohnung in Paraguay kaufen (2026)
+T So kaufen Sie als Ausländer eine Wohnung in Paraguay
+D Welche Unterlagen Sie brauchen, was Sie aus der Ferne unterschreiben, was die Formalitäten kosten und was Sie vor der Zahlung prüfen.
+* Ausländer können in Paraguay **mit dem Reisepass** eine Wohnung kaufen, ohne dort ansässig zu sein.
+* Der Kauf vom Plan **wird aus der Ferne unterschrieben**. Nur für die endgültige Urkunde müssen Sie kommen oder eine Vollmacht erteilen.
+* Rechnen Sie **bis zu 3 %** Übertragungskosten zum Preis hinzu.
+# Darf ein Ausländer kaufen? | Darf ein Ausländer kaufen?
+Ja. Paraguay beschränkt den Kauf städtischer Immobilien wie Wohnungen für Ausländer nicht. Sie müssen weder ansässig sein noch eine Firma haben.
+Die Ausnahme betrifft das Land. In einem 50 km breiten Streifen an der Grenze dürfen Bürger der Nachbarländer (Argentinien, Brasilien und Bolivien) ohne Genehmigung keine ländlichen Immobilien besitzen. Für eine Wohnung in der Stadt gilt das nicht.
+# Unterlagen | Welche Unterlagen Sie brauchen
+- **Gültiger Reisepass.** Mit diesem Dokument unterschreiben Sie.
+- **Persönliche Daten:** Familienstand, Beruf und Anschrift. Wenn Sie verheiratet sind, fragen Sie, wie Ihr Ehepartner aufzuführen ist.
+- **Herkunft des Geldes.** Bauträger oder Bank können einen Nachweis verlangen: Gehaltsabrechnungen, Verkauf einer anderen Immobilie oder Ersparnisse.
+- **Eine Vollmacht**, nur wenn Sie nicht zur Unterzeichnung der Urkunde kommen.
+# Schritte | Der Kauf, Schritt für Schritt
+1. **Sie wählen anhand von Zahlen.** Preis pro m², Lage, Bauträger und Zahlungsweise. Sie können [Projekte vergleichen](pag:comparar).
+2. **Sie reservieren die Einheit.** Lassen Sie sich schriftlich geben, wie hoch der Betrag ist, worauf er angerechnet und wann er erstattet wird.
+3. **Sie unterschreiben den Vertrag.** Das geschieht über DocuSign, mit Ihrem Reisepass.
+4. **Sie zahlen Anzahlung und Raten.** Immer auf das im Vertrag genannte Konto.
+5. **Sie prüfen die Wohnung**, wenn sie fertig ist.
+6. **Sie unterschreiben die Urkunde** beim Notar: Sie kommen selbst oder Ihr Vertreter unterschreibt mit Vollmacht.
+7. **Sie werden im öffentlichen Register eingetragen.** Ohne Eintragung ist der Kauf nicht abgeschlossen.
+# Kosten | Was zum Preis hinzukommt
+| Kosten | Wie viel | Wann
+| Übertragung: Notar, Steuern und Eintragung | Bis zu 3 % des Urkundenwerts | Einmal, bei der Beurkundung
+| Grundsteuer | 1 % pro Jahr auf den Steuerwert, nicht auf den Marktwert | Jedes Jahr
+| Hausgeld | Je nach Gebäude und m² | Jeden Monat ab Übergabe
+> Fragen Sie, ob die Mehrwertsteuer im Preis enthalten ist. Wir erklären das im [Ratgeber zu Steuern und Kosten](guia:impuestos).
+# Was prüfen? | Was Sie vor der Zahlung prüfen sollten
+- Ob das Grundstück dem Verkäufer gehört und ob es belastet ist.
+- Ob eine städtische Baugenehmigung vorliegt.
+- Welche Gebäude der Bauträger bereits übergeben hat.
+- Was bei verspäteter Übergabe gilt: Datum und Vertragsstrafe schriftlich.
+! Ein Rat, wenn Sie aus der Ferne kaufen | Lassen Sie sich Grundstück oder Baustelle per Videoanruf zeigen und den Vertrag von einem Anwalt lesen, der nicht für den Verkäufer arbeitet. Das kostet wenig im Vergleich zu dem, was es schützt.
+? Brauche ich eine Aufenthaltsgenehmigung, um eine Wohnung in Paraguay zu kaufen? | Nein. Sie kaufen mit Ihrem Reisepass. Der Aufenthalt ist ein eigenes, freiwilliges Verfahren.
+? Kann ich kaufen, ohne nach Paraguay zu reisen? | Ja. Der Vertrag wird über DocuSign unterschrieben. Nur für die endgültige Urkunde müssen Sie kommen oder einem Vertreter eine Vollmacht erteilen.
+? Erhalte ich durch den Kauf eine Aufenthaltsgenehmigung? | Nicht automatisch. Eine Immobilieninvestition ab [[200000]], die nicht der Eigennutzung dient, ermöglicht den Antrag auf Daueraufenthalt als Investor.
+? Kann ich vermieten, wenn ich im Ausland lebe? | Ja. Üblich ist eine Hausverwaltung, die Mieter sucht, die Miete einzieht und mit Ihnen abrechnet.
+~ InfoNegocios: Investieren in Wohnungen in Paraguay
+~ Gesetz 2532/2005 zur Grenzsicherheitszone
+~ Rio Times: Als Ausländer in Paraguay kaufen (2026)
+=== pozo
+@ kauf-vom-plan-paraguay-risiken | KAUF VOM PLAN | RISIKEN UND SCHUTZ
+S Kauf vom Plan in Paraguay: Risiken und wie Sie sich schützen (2026)
+T Kauf vom Plan in Paraguay: Risiken und wie Sie sich schützen
+D Was beim Kauf vom Plan schiefgehen kann, was eine Treuhand wirklich schützt und acht Fragen vor der Unterschrift.
+* Beim Kauf vom Plan können Sie **in Raten zahlen** und oft günstiger einsteigen, aber Sie zahlen für etwas, das es noch nicht gibt.
+* Das Risiko senken Sie vor der Unterschrift: **Bauträger, Grundstück, Genehmigung und Vertrag**.
+* Eine Treuhand hilft, aber **nicht jede schützt den Käufer**.
+# Was ist das? | Was Kauf vom Plan bedeutet
+Sie kaufen eine Wohnung, die noch nicht gebaut ist. Sie leisten eine Anzahlung, dann Raten während der Bauzeit und je nach Projekt einen Teil bei der Übergabe.
+Dafür, dass Sie warten, ist der Preis meist niedriger. Nicht immer: In unserer [Studie zu den Preisen nach Viertel](guia:m2) waren drei von fünf Projekten vom Plan 12 % bis 13 % günstiger als eine ähnliche fertige Wohnung. Die anderen beiden kosteten etwas mehr.
+# Risiken | Die fünf Risiken und wie Sie sie senken
+| Risiko | Was passieren kann | So schützen Sie sich
+| Verzögerung | Sie erhalten die Wohnung später und vermieten später | Übergabetermin und Vertragsstrafe im Vertrag
+| Baustopp | Ihr Geld ist gebunden | Bauträger mit übergebenen Gebäuden und klarer Finanzierung
+| Probleme mit dem Grundstück | Eine Hypothek oder Pfändung verhindert die Beurkundung | Registerauszug vor der Zahlung
+| Geringere Qualität | Die Ausstattung entspricht nicht dem Versprochenen | Baubeschreibung als Anlage zum Vertrag
+| Langsamer Verkauf | Sie wollen verkaufen und finden keinen Käufer | Zu einem guten m²-Preis kaufen, mit Geld, das Sie nicht brauchen
+# Treuhand | Was eine Treuhand schützt und was nicht
+Werte in einer Treuhand (*fideicomiso*) bilden ein **getrenntes Vermögen**. Das Gesetz 921/96 verhindert, dass Gläubiger des Einbringers darauf zugreifen. Hat der Bauträger anderswo Schulden, bleibt das Grundstück davon getrennt.
+Lesen Sie aber nach, wer begünstigt ist. Eine **Sicherungstreuhand** kann die finanzierende Bank schützen, nicht Sie. Eine **Verwaltungstreuhand** kontrolliert, wofür das Geld ausgegeben wird. Und ein einfacher **Treuhandauftrag** schafft kein getrenntes Vermögen.
+> Sie ist nicht vorgeschrieben, und viele seriöse Projekte haben keine. Einige der von uns verkauften Projekte haben eine, andere nicht: Jede [Projektseite](pag:comprar) gibt das an. Ohne Treuhand zählen Erfahrung und Vertrag umso mehr.
+# Acht Fragen | Acht Fragen vor der Unterschrift
+1. Welche Gebäude hat der Bauträger übergeben? Besichtigen Sie eines.
+2. Wem gehört das Grundstück? Ist es belastet?
+3. Ist die städtische Genehmigung erteilt?
+4. Womit wird gebaut: Verkäufe, Bank oder Eigenmittel?
+5. Gibt es eine Treuhand? Welcher Art, und wer ist begünstigt?
+6. Welchen Übergabetermin und welche Vertragsstrafe nennt der Vertrag?
+7. Sind die Raten fest oder werden sie an einen Index angepasst?
+8. Kann ich meinen Vertrag vor der Übergabe abtreten oder verkaufen? Was kostet das?
+! Wann Sie nicht vom Plan kaufen sollten | Wenn Sie das Geld vor der Übergabe brauchen, eine Verzögerung nicht verkraften oder die Rate Sie schon im ersten Monat belastet. Dann passt eine fertige Wohnung besser.
+? Ist der Kauf vom Plan in Paraguay sicher? | Er kann es sein, wenn Sie vor der Unterschrift prüfen, wer baut, wem das Grundstück gehört, ob eine Genehmigung vorliegt und was im Vertrag steht. Kein Bauprojekt ist ohne Risiko.
+? Was passiert, wenn sich der Bau verzögert? | Das hängt vom Vertrag ab. Er sollte daher ein konkretes Datum und eine Vertragsstrafe nennen, nicht nur einen ungefähren Termin.
+? Ist die Treuhand Pflicht? | Nein. Sie ist ein Instrument, das manche Projekte nutzen. Gibt es eine, fragen Sie nach der Art und dem Begünstigten.
+? Wer haftet bei schweren Baumängeln? | Das paraguayische Recht schützt den Käufer 10 Jahre lang bei Baufälligkeit des Gebäudes. Auch Mängel wie undichte Stellen oder Feuchtigkeit können geltend gemacht werden.
+~ InfoNegocios: Verträge vom Plan, was das Gesetz sagt und wie man sich schützt
+~ Gesetz 921/96 über Treuhandgeschäfte
+~ EReal PY: eigene Studien mit Anzeigen von InfoCasas (Dez. 2026)
+=== rentabilidad
+@ mietrendite-paraguay-berechnen | WAS BRINGT EINE | VERMIETUNG WIRKLICH?
+S Mietrendite in Paraguay: von brutto zu netto (2026)
+T Mietrendite in Paraguay: von der Bruttozahl zu dem, was bleibt
+D Ein vollständiges Beispiel mit Leerstand, Verwaltung, Kosten und Steuern: Was bleibt von einer Miete in Asunción?
+* Die beworbene **Bruttorendite** ist nicht das, was Sie erhalten.
+* In unserem Beispiel werden aus **9 % brutto 6,5 % netto** für einen Eigentümer im Ausland.
+* Misstrauen Sie jeder Zahl, die nicht sagt, **welche Kosten abgezogen wurden**.
+# Das Beispiel | Das Beispiel, Schritt für Schritt
+Eine Wohnung mit 1 Schlafzimmer kostet [[100000]] und wird für [[750]] im Monat vermietet. Das ist vorsichtig gerechnet: In den Vierteln unseres [Preisratgebers](guia:m2) werden für ein Schlafzimmer [[678]] bis [[1000]] im Monat verlangt.
+| Posten | Pro Jahr | Berechnung
+| 12 Monatsmieten | [[9000]] | Bruttorendite: 9 %
+| Ein Monat Leerstand | −[[750]] | Mieterwechsel oder Reparaturen
+| Mietverwaltung | −[[660]] | 8 % der Einnahmen
+| Grundsteuer und Instandhaltung | −[[300]] | 0,3 % des Preises (Schätzung)
+| Einkommensteuer, nicht ansässig | −[[619]] | 7,5 % der Einnahmen
+| **Es bleiben Ihnen** | **[[6671]]** | **6,5 % auf [[103000]]** (Preis plus 3 % Kosten)
+> Orientierungsbeispiel von EReal PY, kein Versprechen. Es unterstellt, dass der Mieter das Hausgeld zahlt und die Mehrwertsteuer auf die Miete gesondert berechnet wird.
+Sind Sie in Paraguay steuerlich ansässig, sinkt die Steuer auf höchstens 4 % der Einnahmen und die Nettorendite steigt auf rund 6,8 %.
+# Schnelltabelle | Schnelltabelle zur Bruttorendite
+Suchen Sie den Preis der Wohnung und die erwartete Monatsmiete:
+| Preis | [[600]] | [[700]] | [[800]] | [[900]]
+| [[80000]] | 9,0 % | 10,5 % | 12,0 % | 13,5 %
+| [[100000]] | 7,2 % | 8,4 % | 9,6 % | 10,8 %
+| [[120000]] | 6,0 % | 7,0 % | 8,0 % | 9,0 %
+> Als Faustregel für nicht ansässige Eigentümer: Ziehen Sie 2 bis 3 Prozentpunkte von der Bruttorendite ab.
+# Fehler | Die Fehler, die die Zahl aufblähen
+- **Mit 12 Monatsmieten rechnen.** Ein Monat Leerstand pro Jahr ist eine vernünftige Annahme.
+- **Die Miete einer größeren Wohnung ansetzen.** Vergleichen Sie Wohnungen mit gleicher Fläche.
+- **Das Hausgeld vergessen**, wenn kein Mieter da ist: Das zahlen Sie.
+- **Miete und Wertsteigerung vermischen.** Es sind zwei verschiedene Gewinne. Den zweiten gibt es nur beim Verkauf.
+- **Die Möbel nicht einrechnen.** Möbliert bringt mehr Miete, aber die Einrichtung kostet.
+# Was die Rendite erhöht | Was eine Vermietung ertragreicher macht
+Ein guter Kaufpreis pro m² zählt mehr als alles andere. Danach kommen die Größe (kleine Wohnungen bringen meist mehr pro m²), die Nähe zu Büros, Universitäten und Supermärkten sowie ein moderates Hausgeld.
+! Die Frage, die alles klärt | Wenn jemand sagt „das bringt 10 %“, fragen Sie: brutto oder netto, mit wie viel Leerstand und auf Basis welcher Miete? Ohne Antwort taugt die Zahl nicht für eine Entscheidung.
+? Welche Rendite bringt eine Wohnung in Asunción? | Das hängt von Preis und Miete ab. Eine Wohnung für [[100000]], vermietet für [[750]], bringt 9 % brutto und rund 6,5 % netto für einen nicht ansässigen Eigentümer.
+? Was ist der Unterschied zwischen Brutto- und Nettorendite? | Brutto teilt die Jahresmiete durch den Preis. Netto zieht Leerstand, Verwaltung, Instandhaltung und Steuern ab und rechnet die Kaufkosten zum Preis hinzu.
+? Welche Steuer fällt auf die Miete an? | Ansässige zahlen höchstens 4 % der Einnahmen, nicht Ansässige 7,5 %. Auf Wohnraummieten kommen 5 % Mehrwertsteuer.
+? Wer zahlt das Hausgeld? | Meist der Mieter, aber das muss im Vertrag stehen. Steht die Wohnung leer, zahlt der Eigentümer.
+~ DNIT: Merkblatt zur Einkommensteuer, Kapitalerträge und -gewinne
+~ Gesetz 6380/2019, Artikel 75 (nicht Ansässige)
+~ EReal PY: eigene Studien mit Anzeigen von InfoCasas (Dez. 2026)
+=== impuestos
+@ steuern-kosten-immobilie-paraguay | STEUERN UND KOSTEN | EINER IMMOBILIE
+S Immobiliensteuern in Paraguay: kaufen, vermieten, verkaufen (2026)
+T Steuern und Kosten einer Immobilie in Paraguay: kaufen, vermieten, verkaufen
+D Was Sie wann zahlen, ob Sie in Paraguay leben oder im Ausland, und wann sich der Kauf über eine Firma lohnt.
+* Beim Kauf: Übertragungskosten von **bis zu 3 %**.
+* Bei der Vermietung: **bis zu 4 %** der Einnahmen für Ansässige und **7,5 %** für nicht Ansässige.
+* Beim Verkauf: **bis zu 2,4 %** des Preises für Ansässige und **6 %** inklusive Mehrwertsteuer für nicht Ansässige.
+# Überblick | Alles in einer Tabelle
+| Zeitpunkt | In Paraguay ansässig | Nicht ansässig
+| Kaufen | Bis zu 3 % Kosten | Bis zu 3 % Kosten
+| Besitzen | 1 % pro Jahr vom Steuerwert | 1 % pro Jahr vom Steuerwert
+| Vermieten | Bis zu 4 % der Einnahmen | 7,5 % der Einnahmen
+| Verkaufen | Bis zu 2,4 % des Preises | 4,5 % Einkommensteuer + 1,5 % MwSt.
+> Effektive Sätze für Privatpersonen, Stand Dezember 2026. Für eine Firma gelten andere Regeln.
+# Kaufen | Beim Kauf
+Die Übertragungskosten (Notar, Steuern und Eintragung) liegen meist nicht über 3 % des Urkundenwerts.
+Auf den Verkauf einer Immobilie fallen 5 % Mehrwertsteuer an, aber nur auf 30 % des Preises: in der Praxis 1,5 %. Fragen Sie, ob sie im genannten Preis enthalten ist.
+# Besitzen | Solange sie Ihnen gehört
+Jedes Jahr zahlen Sie der Gemeinde die **Grundsteuer**: 1 % des Steuerwerts, der nicht dem Marktwert entspricht. Dazu kommt das Hausgeld.
+# Vermieten | Bei der Vermietung
+**Als Ansässiger** zahlen Sie 8 % Einkommensteuer (IRP). Sie wählen die Grundlage: die halbe Miete oder die Miete abzüglich Grundsteuer, Instandhaltung und Verwaltung mit Rechnung. Mit der ersten Option zahlen Sie 4 % der Einnahmen.
+**Als nicht Ansässiger** zahlen Sie die INR: 15 % auf die halbe Miete, also 7,5 %.
+In beiden Fällen fallen auf Wohnraummieten 5 % Mehrwertsteuer an. Bei Büros, Läden und anderer Nutzung sind es 10 %.
+# Verkaufen | Beim Verkauf
+**Als Ansässiger** zahlen Sie 8 % auf den niedrigeren von zwei Beträgen: 30 % des Verkaufspreises oder Ihren tatsächlichen, mit Rechnungen belegten Gewinn. Höchstens also 2,4 % des Preises.
+**Als nicht Ansässiger** zahlen Sie 15 % auf 30 % des Preises (4,5 %) und die Mehrwertsteuer (1,5 %). Der Notar behält beides bei der Unterschrift ein.
+Beispiel: Sie verkaufen für [[120000]] eine Wohnung, die [[100000]] gekostet hat.
+| | Ansässig | Nicht ansässig
+| Steuergrundlage | [[20000]] tatsächlicher Gewinn | [[36000]] (30 % des Preises)
+| Einkommensteuer | [[1600]] | [[5400]]
+| MwSt. | Im Einzelfall prüfen | [[1800]]
+> Gerundete Zahlen, Preis ohne Mehrwertsteuer und ohne Abzug von Verkaufskosten. Die Abtretung eines Vertrags vom Plan vor der Beurkundung kann anders besteuert werden: Klären Sie das vorher.
+# Firma | Und wenn Sie über eine Firma kaufen?
+Die Firma zahlt 10 % auf ihren Gewinn. Bei der Ausschüttung zahlt der Gesellschafter 8 %, wenn er in Paraguay lebt, und 15 %, wenn er im Ausland lebt. Von [[100]] Gewinn kommen rund [[83]] oder rund [[77]] bei Ihnen an.
+Bei ein oder zwei Wohnungen ist der Kauf auf eigenen Namen meist günstiger. Bei mehreren Immobilien, Partnern oder hohen Kosten kann sich eine Firma lohnen. Den Vergleich finden Sie unter [Unternehmen und Steuern](pag:empresa).
+! Denken Sie an Ihr Heimatland | Wenn Sie im Ausland leben, müssen Sie Miete oder Verkauf möglicherweise auch dort erklären. Klären Sie das mit einem Steuerberater, bevor Sie kaufen.
+? Welche Steuern zahlt ein Ausländer auf Mieten in Paraguay? | Wer nicht steuerlich ansässig ist, zahlt 15 % auf die halbe Miete, also 7,5 % der Einnahmen. Auf Wohnraummieten kommen 5 % Mehrwertsteuer.
+? Wie viel Steuer fällt beim Verkauf einer Wohnung an? | Ansässige zahlen höchstens 2,4 % des Preises. Nicht Ansässige zahlen 4,5 % Einkommensteuer und 1,5 % Mehrwertsteuer.
+? Gibt es eine jährliche Steuer auf Wohneigentum? | Ja, die kommunale Grundsteuer: 1 % pro Jahr auf den Steuerwert, der nicht dem Marktwert entspricht.
+? Haben Spanien und Paraguay ein Doppelbesteuerungsabkommen? | Ja. Es wurde im Juli 2024 im spanischen Amtsblatt (BOE) veröffentlicht.
+~ DNIT: Merkblatt zur Einkommensteuer, Kapitalerträge und -gewinne
+~ Gesetz 6380/2019, Artikel 75 (nicht Ansässige)
+~ DNIT: Allgemeine Resolution 35/2020
+~ InfoNegocios: Übertragungskosten
+~ BOE-A-2024-15573: Abkommen Spanien-Paraguay
+=== residencia
+@ aufenthalt-paraguay-immobilieninvestition | AUFENTHALT IN PARAGUAY | DURCH IMMOBILIENKAUF
+S Aufenthalt in Paraguay durch Immobilieninvestition (2026)
+T Aufenthalt in Paraguay durch Immobilienkauf: wie viel und wie
+D Ab welchem Betrag ein Kauf den Antrag auf Daueraufenthalt ermöglicht, was nicht zählt und was Sie bei kleinerem Budget tun können.
+* Der Immobilienweg des Investor Pass verlangt **ab [[200000]]**.
+* Eine Wohnung **zur Eigennutzung zählt nicht**: Sie muss der Vermietung oder Wertsteigerung dienen.
+* Bei kleinerem Budget können Sie den **befristeten Aufenthalt** auf dem allgemeinen Weg beantragen.
+# Wie viel | Wie viel Sie investieren müssen
+Seit April 2026 bündelt Paraguay die Aufenthalte durch Investition im **Paraguay Investor Pass**. Es gibt vier Varianten:
+| Variante | Minimum | Geschäftsplan | Arbeitsplätze
+| Immobilien | [[200000]] | Nein | Nein
+| Produktiv | [[70000]] | Ja | 5 formelle
+| Tourismus | [[150000]] | Ja | Nein
+| Finanzanlage | [[200000]], 2 Jahre gehalten | Nein | Nein
+> Resolution MIC 283/2026. Stand Dezember 2026: Bestätigen Sie die Anforderungen vor der Investition, sie können sich ändern.
+# Was zählt | Welcher Kauf zählt und welcher nicht
+- **Zählt:** Immobilien kaufen, entwickeln oder betreiben, um sie zu vermieten oder im Wert zu steigern.
+- **Zählt nicht:** das Haus, in dem Sie oder Ihre Familie wohnen werden.
+- **Erste Zahlung:** Bei Antragstellung müssen mindestens 30 % gezahlt und der Rest mit Dokumenten belegt sein.
+- **Mehrere Immobilien:** Kanzleien, die solche Verfahren führen, geben an, dass sich das Minimum mit mehreren Objekten erreichen lässt. Klären Sie das für Ihren Fall vor dem Kauf.
+# Schritte | So läuft das Verfahren
+1. **Sie prüfen, ob der Kauf passt**, bevor Sie unterschreiben, nicht danach.
+2. **Sie sammeln Ihre Unterlagen:** Reisepass, Geburtsurkunde, Familienstand und Führungszeugnis, mit Apostille.
+3. **Sie beantragen die Investorenbescheinigung** beim Ministerium für Industrie und Handel.
+4. **Sie beantragen den Daueraufenthalt** bei der Migrationsbehörde. Das geht nur persönlich vor Ort.
+5. **Sie erhalten die Aufenthaltskarte** und danach den paraguayischen Personalausweis.
+> Das Verfahren führt eine Partnerkanzlei; EReal PY koordiniert es. Die Entscheidung liegt immer bei der Behörde.
+# Bei kleinerem Budget | Wenn Sie weniger als [[200000]] investieren
+Sie können trotzdem kaufen: Eine Aufenthaltsgenehmigung ist nicht nötig. Und wenn Sie in Paraguay leben möchten, verlangt der **befristete Aufenthalt** keine Mindestinvestition. Er gilt bis zu 2 Jahre, ist verlängerbar und der Schritt vor dem Daueraufenthalt.
+Wege, Unterlagen und Etappen finden Sie auf der Seite [Aufenthalt](pag:residencia).
+# Steuern | Aufenthalt heißt nicht, hier Steuern zu zahlen
+Der Aufenthaltstitel erlaubt Ihnen, in Paraguay zu leben. Wo Sie Steuern zahlen, hängt von anderen Regeln ab, auch von denen Ihres Herkunftslandes. Klären Sie das vor dem Umzug, nicht danach.
+! Kaufen Sie nicht nur wegen des Aufenthalts | Eine teure oder schlecht gelegene Immobilie bleibt ein schlechter Kauf, auch wenn sie Ihnen den Titel bringt. Zuerst muss die Investition sinnvoll sein. Dann kann sie dem Aufenthalt dienen.
+? Wie viel muss ich in Immobilien investieren, um in Paraguay Aufenthalt zu erhalten? | Ab [[200000]] in Immobilien zur Vermietung oder Wertsteigerung, über die Immobilienvariante des Investor Pass.
+? Zählt die Wohnung, in der ich leben werde? | Nein. Die Regelung schließt ausschließlich privat oder familiär genutzte Immobilien aus.
+? Kann ich den Aufenthalt ohne Investition beantragen? | Ja, den befristeten Aufenthalt auf dem allgemeinen Weg, mit vollständigen Unterlagen und einwandfreiem Führungszeugnis.
+? Muss ich nach Paraguay reisen? | Ja. Der Aufenthaltsantrag ist persönlich vor Ort zu stellen, auch wenn der Kauf aus der Ferne unterschrieben werden kann.
+~ Paraguay Residence: Investor Pass 2026, Varianten und Beträge
+~ Legal Migration Paraguay: Anforderungen der Resolution MIC 283/2026
+~ Golden Harbors: Addition mehrerer Immobilien
+=== ciudades
+@ wo-in-paraguay-investieren-staedte | WO IN PARAGUAY | INVESTIEREN?
+S Wo in Paraguay investieren: Asunción, Encarnación oder Ciudad del Este (2026)
+T Wo in Paraguay investieren: Asunción, Großraum Asunción, Encarnación oder Ciudad del Este
+D Preis pro m², Einstiegspreis und Mietertyp in sechs Städten, damit Sie nach Ihrem Ziel wählen können.
+* **Asunción** hat den größten Markt; dort lässt sich am leichtesten vermieten und verkaufen.
+* **Luque, Fernando de la Mora und Limpio** erlauben den Einstieg mit weniger Geld.
+* **Encarnación und Ciudad del Este** haben eine eigene Nachfrage, aber einen kleineren Markt.
+# Vergleich | Die sechs Städte in einer Tabelle
+| Stadt | m² fertig | Einstieg in unserem Portfolio | Wer meist mietet
+| Asunción | [[1630]] bis [[2533]] | Ab [[53150]] | Fachkräfte, Firmen und Ausländer
+| Fernando de la Mora | [[1603]] | Ab [[42000]] | Familien und Beschäftigte der Hauptstadt
+| Luque | [[1571]] | Ab [[39200]] | Familien und Flughafenpersonal
+| Limpio | [[1362]] | Ab [[37200]] | Familien, die Preis und Platz suchen
+| Encarnación | [[1906]] | Ab [[44500]] | Studierende, Touristen und Beschäftigte vor Ort
+| Ciudad del Este | [[1947]] | Ab [[44600]] | Handel, Firmen und Studierende
+> Preis pro m² kürzlich fertiggestellter Wohnungen: eigene Studien von EReal PY mit Anzeigen von InfoCasas (2026). In Limpio und Ciudad del Este ist die Stichprobe klein. „Einstieg“ ist der Gesamtpreis der günstigsten Einheit, die wir dort im Dezember 2026 verkaufen.
+# Asunción | Asunción: der liquideste Markt
+Hier liegen Büros, Botschaften, Kliniken und Universitäten. Es gibt mehr Mieter, aber auch mehr Neubauten, die um sie werben. Das Viertel macht den Unterschied: Sehen Sie den [m²-Preis nach Viertel](guia:m2).
+**Passt, wenn** es Ihr erster Kauf ist oder Sie leichter wieder verkaufen möchten.
+# Großraum Asunción | Luque, Fernando de la Mora und Limpio
+Direkt an der Hauptstadt und günstiger pro m². Fernando de la Mora ist eine gewachsene Stadt. Luque hat den internationalen Flughafen. Limpio wächst mit geschlossenen Wohnanlagen und mehr Grünflächen.
+**Passt, wenn** Ihr Budget kleiner ist und Sie eher preisbewusste Familien als Mieter akzeptieren.
+# Encarnación | Encarnación: Fluss, Strand und Tourismus
+Die Uferpromenade und die Strände am Paraná ziehen Touristen an, vor allem im Sommer und zum Karneval. Die Stadt ist auch Universitätsstandort und Nachbarin von Posadas in Argentinien.
+**Passt, wenn** Sie Kurzaufenthalte in der Saison mit Vermietung im restlichen Jahr verbinden möchten. Rechnen Sie mit schwachen Monaten.
+# Ciudad del Este | Ciudad del Este: Handel und Grenze
+Sie ist das große Handelszentrum des Landes, direkt an Brasilien. Die Nachfrage hängt vom Grenzhandel ab, der mit dem Wechselkurs schwankt.
+**Passt, wenn** Sie bereits in der Hauptstadt investiert sind und das Risiko streuen möchten.
+# So wählen Sie | So wählen Sie mit drei Fragen
+1. **Vermieten oder weiterverkaufen?** Für einen leichten Wiederverkauf ist ein großer Markt besser.
+2. **Langfristig oder kurzzeitig?** Kurzzeitvermietung braucht Tourismus oder Geschäfte in der Nähe. Sehen Sie, [was zu Ihnen passt](guia:temporal).
+3. **Ein Kauf oder mehrere?** Ab zwei Käufen senkt die Verteilung auf mehrere Städte das Risiko.
+! Billiger ist nicht besser | Ein günstiger m² in einer Gegend, in der niemand mietet, kommt teuer. Prüfen Sie vor dem Kauf, wie viele ähnliche Wohnungen in der Nähe vermietet werden und zu welchem Preis.
+? Welche Stadt ist die beste für Investitionen in Paraguay? | Für den ersten Kauf ist Asunción meist die einfachste Wahl: Es gibt mehr Mieter und mehr Käufer. Die anderen Städte passen je nach Budget und Art der Vermietung.
+? Wo ist der Wohnungskauf am günstigsten? | Von den sechs Städten dieses Ratgebers hat Limpio mit [[1362]] den niedrigsten Preis pro fertigem m², gefolgt von Luque mit [[1571]].
+? Lohnt sich eine Investition in Encarnación? | Sie kann passen, wenn Sie auf Tourismus und Sommersaison setzen und schwächere Monate einplanen.
+? Mit wie viel Geld kann ich anfangen? | In unserem Portfolio gibt es Wohnungen vom Plan ab [[37200]], zahlbar mit einer Anzahlung und Raten während der Bauzeit.
+~ EReal PY: eigene Studien mit Anzeigen von InfoCasas (2026)
+~ EReal PY: Projektportfolio (Dez. 2026)
+=== temporal
+@ kurzzeit-oder-langzeitvermietung-paraguay | KURZZEITVERMIETUNG | ODER LANGFRISTIG?
+S Airbnb oder langfristige Vermietung in Paraguay (2026)
+T Kurzzeit- oder Langzeitvermietung in Paraguay: Was passt zu Ihnen?
+D Wie viel Auslastung eine Vermietung nach Airbnb-Art braucht, um einen festen Mieter zu schlagen, und welche Genehmigungen zählen.
+* Kurzzeitvermietung **bringt mehr pro Nacht**, kostet aber mehr und macht mehr Arbeit.
+* Bei [[50]] pro Nacht braucht sie **74 % Auslastung**, um einen Mieter mit [[750]] im Monat zu erreichen.
+* Lesen Sie vor dem Kauf die **Hausordnung**: Manche Gebäude verbieten es.
+# Vergleich | Die beiden Optionen im Vergleich
+| | Kurzzeit | Langfristig
+| Einnahmen | Schwankend, je nach Saison | Fest, jeden Monat
+| Verwaltung | Buchungen, Reinigung und Schlüssel | Ein Vertrag und eine Zahlung
+| Nebenkosten und Internet | Zahlen Sie | Zahlt der Mieter
+| Möbel | Unverzichtbar | Optional
+| MwSt. auf die Miete | 10 % | 5 % bei reiner Wohnnutzung
+| Eigennutzung | Sie können Termine freihalten | Nein
+# Gewinnschwelle | Wie viel Auslastung nötig ist
+Wir vergleichen mit einem festen Mieter, der [[750]] im Monat zahlt. Mit einem Monat Leerstand und 8 % Verwaltung bleiben [[7590]] im Jahr vor Steuern. Für denselben Ertrag braucht die Kurzzeitvermietung:
+| Preis pro Nacht | Nächte pro Jahr | Auslastung
+| [[40]] | 335 | 92 %
+| [[50]] | 268 | 74 %
+| [[60]] | 224 | 61 %
+| [[70]] | 192 | 53 %
+> Beispiel von EReal PY. Es unterstellt, dass Plattform, Verwaltung und Reinigung 30 % der Einnahmen kosten und Nebenkosten, Internet und Ersatz [[150]] im Monat. Setzen Sie Ihre eigenen Werte ein.
+Das Fazit: Kurzzeitvermietung lohnt sich, wenn Ihre Wohnung einen großen Teil des Jahres [[60]] oder mehr pro Nacht erzielt. Darunter bringt ein fester Mieter meist dasselbe mit weniger Arbeit.
+# Genehmigungen | Welche Genehmigungen Sie prüfen sollten
+- **Gemeinschaftsordnung.** Manche Gebäude beschränken oder verbieten Plattformen wie Airbnb. Lassen Sie sich die Regeln vor dem Kauf geben.
+- **Tourismusregister.** Die Eintragung im Nationalen Tourismusregister der Senatur ist Pflicht. Von Ausländern wird ein paraguayischer Personalausweis verlangt.
+- **Steuern.** Auch Kurzzeitvermietung wird besteuert. Siehe den [Steuerratgeber](guia:impuestos).
+# Was wählen? | Was zu Ihnen passt
+**Kurzzeit,** wenn die Wohnung nahe an Büros, Kliniken, Einkaufszentren oder der Uferpromenade liegt, das Gebäude es erlaubt und jemand sie vor Ort betreut.
+**Langfristig,** wenn Sie weit weg leben, keinen paraguayischen Personalausweis haben, planbare Einnahmen möchten oder zum ersten Mal investieren.
+**Gemischt,** wenn Sie in einer Saisonstadt wie Encarnación sind: im Sommer pro Nacht, im restlichen Jahr pro Monat.
+! Kaufen Sie mit Blick auf den schlechtesten Fall | Rechnen Sie mit der langfristigen Miete. Geht die Rechnung so auf, ist die Kurzzeitvermietung ein Extra. Geht sie nur bei perfekter Airbnb-Auslastung auf, ist das Risiko hoch.
+? Ist Airbnb in Paraguay erlaubt? | Ja, aber die Hausordnung kann es verbieten, und die Eintragung im Nationalen Tourismusregister ist Pflicht. Von Ausländern wird ein paraguayischer Personalausweis verlangt.
+? Was bringt mehr Geld, Airbnb oder feste Vermietung? | Das hängt vom Preis pro Nacht und der Auslastung ab. Bei [[50]] pro Nacht sind 74 % Auslastung nötig, um eine feste Miete von [[750]] im Monat zu erreichen.
+? Kann ich aus einem anderen Land verwalten? | Ja, mit einer Verwaltungsfirma vor Ort. Ihre Provision ist bei Kurzzeitvermietung deutlich höher als bei langfristiger Vermietung.
+? Kann ich die Wohnung selbst nutzen? | Bei Kurzzeitvermietung können Sie Termine für sich sperren. Mit einem festen Mieter nicht.
+~ InfoNegocios: Gemeinschaftsordnungen und Kurzzeitvermietung
+~ La Nación: Registrierung alternativer Unterkünfte
+~ EReal PY: eigene Berechnung (Dez. 2026)
+=== financiacion
+@ wohnung-paraguay-finanzieren-raten-hypothek | RATEN ODER HYPOTHEK | IN PARAGUAY?
+S Wohnung in Paraguay finanzieren: Raten oder Hypothek (2026)
+T So finanzieren Sie eine Wohnung in Paraguay: Raten, Hypothek oder Barzahlung
+D Wie die Raten des Bauträgers funktionieren, was eine Bank verlangt und welche Möglichkeiten Ausländer haben.
+* Ausländische Investoren nutzen meist die **Raten des Bauträgers**, ganz ohne Bank.
+* Hypotheken sind teuer: im August 2026 durchschnittlich **9,27 % in Guaraní** und **8,81 % in Dollar**.
+* Für die meisten Kredite verlangt die Bank einen **Aufenthaltstitel in Paraguay**.
+# Optionen | Die drei Zahlungswege
+| | Raten des Bauträgers | Hypothek | Barzahlung
+| Wofür | Wohnungen vom Plan | Fertige Wohnungen | Beides
+| Anzahlung | 15 % bis 50 % in unserem Portfolio | 20 % oder mehr | Alles
+| Zinsen | Nach Anpassung fragen | Rund 9 % | Keine
+| Aufenthaltstitel | Nicht nötig | Meist verlangt | Nicht nötig
+| Vorteil | Sie zahlen nach und nach | Sie ziehen früher ein | Besserer Verhandlungspreis
+# Raten | Wie Raten beim Kauf vom Plan funktionieren
+Sie leisten eine Anzahlung, dann Raten während der Bauzeit und bei manchen Projekten einen Teil bei der Schlüsselübergabe. Beispiel mit einer Wohnung für [[60000]]:
+- 20 % Anzahlung: [[12000]].
+- 30 Raten zu [[1200]], zusammen 60 %: [[36000]].
+- Bei Übergabe 20 %: [[12000]].
+> Fiktives Beispiel zur Erklärung. Jeder Bauträger hat seinen eigenen Plan: Sie finden ihn auf [jeder Projektseite](pag:comprar).
+Fragen Sie immer, ob die Rate fest ist oder an einen Index angepasst wird, was bei verspäteter Zahlung gilt und ob Sie Raten vorziehen können.
+# Hypothek | Was eine Hypothek kostet
+Bei 8,81 % in Dollar über 20 Jahre kosten je [[70000]] Kredit rund [[621]] im Monat. Die Zinsen ändern sich schnell: Im Juli lag der Dollar-Durchschnitt bei 6,32 %. Eine Miete von [[750]] würde die Rate decken, lässt aber wenig Spielraum für Leerstand, Verwaltung und Steuern.
+Für Investoren heißt das: Ein Kredit zu diesen Zinsen verbessert die Rendite kaum. Sinnvoller ist er für alle, die ihr eigenes Zuhause kaufen.
+# Ausländer | Was Ausländer beantragen können
+- **Nicht ansässig:** Üblich sind die Raten des Bauträgers oder Mittel aus dem Heimatland.
+- **Ansässig:** Ein Kreditantrag ist mit nachweisbarem Einkommen möglich. Jede Bank hat eigene Bedingungen.
+- **Öffentliche Programme:** Das Darlehen für die erste Wohnung des Banco Nacional de Fomento verlangt von Ausländern Daueraufenthalt und paraguayischen Personalausweis und hat eine Einkommensgrenze.
+# Währung | Achten Sie auf die Währung
+Fast alle Wohnungen werden in Dollar verkauft. Verdienen Sie in Euro oder einer anderen Währung, schwankt Ihre Rate mit dem Wechselkurs. Lassen Sie einen Puffer und binden Sie nicht Ihre gesamten Ersparnisse in der Anzahlung.
+! Die Rechnung vor der Reservierung | Addieren Sie, was bis zur Übergabe noch zu zahlen ist, und teilen Sie es durch die verbleibenden Monate. Liegt der Betrag über dem, was Sie monatlich bequem sparen, suchen Sie eine kleinere Wohnung.
+? Kann ein Ausländer in Paraguay eine Hypothek erhalten? | Ohne Aufenthaltstitel ist es schwierig. Mit Aufenthaltstitel und nachweisbarem Einkommen ist ein Antrag möglich, je nach Bedingungen der Bank.
+? Wie hoch sind die Hypothekenzinsen in Paraguay? | Im August 2026 lag der Durchschnitt für Wohnraum bei 9,27 % in Guaraní und 8,81 % in Dollar.
+? Fallen auf Raten beim Kauf vom Plan Zinsen an? | Das hängt vom Bauträger ab. Manche halten sie fest, andere passen sie an einen Index an. Es muss im Vertrag stehen.
+? Wie viel Geld brauche ich für den Anfang? | Die Höhe der Anzahlung. Bei einer Wohnung für [[60000]] mit 20 % Anzahlung sind das [[12000]].
+~ Ahendu: Hypothekenkredite in Paraguay 2026, mit Daten der Zentralbank
+~ Banco Nacional de Fomento: Mi Primera Vivienda
+~ EReal PY: Zahlungspläne des Portfolios (Dez. 2026)

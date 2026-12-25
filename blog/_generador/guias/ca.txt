@@ -1,0 +1,331 @@
+=== extranjero
+@ comprar-apartament-paraguai-estranger | COMPRAR AL PARAGUAI | SENT ESTRANGER
+S Comprar un apartament al Paraguai sent estranger (2026)
+T Com comprar un apartament al Paraguai sent estranger
+D Quins documents necessites, què se signa a distància, quant costen els tràmits i què cal comprovar abans de pagar.
+* Un estranger pot comprar un apartament al Paraguai **amb el seu passaport**, sense ser resident.
+* La compra sobre plànol **se signa a distància**. Només l'escriptura final demana venir o donar un poder.
+* Suma **fins a un 3 %** de despeses de transferència al preu.
+# Pot comprar un estranger? | Pot comprar un estranger?
+Sí. El Paraguai no posa límits als estrangers per comprar immobles urbans, com un apartament. No cal ser resident ni tenir una empresa.
+L'excepció és al camp. A la franja de 50 km al costat de la frontera, els ciutadans de països limítrofs (Argentina, Brasil i Bolívia) no poden ser propietaris d'immobles rurals sense autorització. A un apartament a la ciutat no l'afecta.
+# Documents | Quins documents necessites
+- **Passaport vigent.** És el document amb què signes.
+- **Dades personals:** estat civil, professió i domicili. Si estàs casat, pregunta com ha de constar el teu cònjuge.
+- **Origen dels diners.** La promotora o el banc poden demanar-te que ho justifiquis: nòmines, venda d'un altre immoble o estalvis.
+- **Un poder**, només si no vindràs a signar l'escriptura.
+# Passos | La compra, pas a pas
+1. **Tries amb dades.** Preu per m², zona, promotora i forma de pagament. Pots [comparar projectes](pag:comparar) de costat.
+2. **Reserves la unitat.** Demana per escrit quant és, de què es descompta i quan es retorna.
+3. **Signes el contracte.** Es fa per DocuSign, amb el teu passaport.
+4. **Pagues l'entrada i les quotes.** Sempre al compte que consta al contracte.
+5. **Revises l'apartament** quan està acabat.
+6. **Signes l'escriptura** davant de notari: véns tu o signa el teu representant amb un poder.
+7. **S'inscriu al teu nom** al registre públic. Sense inscripció, la compra no està completa.
+# Quant costa | Quant costa a més del preu
+| Despesa | Quant | Quan
+| Transferència: notaria, impostos i registre | Fins a un 3 % del valor de l'escriptura | Una vegada, en escripturar
+| Impost immobiliari | Un 1 % l'any sobre el valor fiscal, no sobre el de mercat | Cada any
+| Despeses comunes de l'edifici | Segons l'edifici i els m² | Cada mes, des del lliurament
+> Pregunta si el preu porta l'IVA inclòs. Ho expliquem a la [guia d'impostos i despeses](guia:impuestos).
+# Què comprovar | Què cal comprovar abans de pagar
+- Que el terreny és a nom de qui ven i si té hipoteca.
+- Que hi ha permís municipal d'obra.
+- Quines obres ha lliurat ja la promotora.
+- Què passa si el lliurament s'endarrereix: data i penalització per escrit.
+! Un consell si compres des de lluny | Demana veure el terreny o l'obra per videotrucada i que un advocat que no treballi per al venedor llegeixi el contracte. Costa poc comparat amb el que protegeix.
+? Necessito residència per comprar un apartament al Paraguai? | No. Compres amb el teu passaport. La residència és un tràmit a part i voluntari.
+? Puc comprar sense viatjar al Paraguai? | Sí. El contracte se signa per DocuSign. Només per a l'escriptura final has de venir o donar un poder a un representant.
+? Comprar un apartament em dona la residència? | No de manera automàtica. Una inversió immobiliària des de [[200000]], que no sigui per a ús propi, permet demanar la residència permanent com a inversor.
+? Puc llogar-lo si visc fora? | Sí. L'habitual és contractar una administració que busca llogater, cobra i et ret comptes.
+~ InfoNegocios: invertir en apartaments al Paraguai
+~ Llei 2532/2005 de zona de seguretat fronterera
+~ Rio Times: comprar al Paraguai sent estranger (2026)
+=== pozo
+@ comprar-sobre-planol-paraguai-riscos | COMPRAR SOBRE PLÀNOL | RISCOS I PROTECCIÓ
+S Comprar sobre plànol al Paraguai: riscos i com protegir-te (2026)
+T Comprar sobre plànol al Paraguai: riscos i com protegir-te
+D Què pot anar malament en comprar sobre plànol, què protegeix de debò un fideïcomís i vuit preguntes abans de signar.
+* Comprar sobre plànol permet **pagar a quotes** i entrar a un preu més baix en molts casos, però pagues una cosa que encara no existeix.
+* El risc es redueix abans de signar: **promotora, terreny, permís i contracte**.
+* Un fideïcomís ajuda, però **no tots protegeixen el comprador**.
+# Què és | Què vol dir comprar sobre plànol
+Compres un apartament que encara no està construït. Pagues una entrada, després quotes durant l'obra i, segons el projecte, una part al lliurament.
+A canvi d'esperar, el preu sol ser més baix. No sempre: al nostre [estudi de preus per barri](guia:m2), tres de cinc projectes sobre plànol sortien entre un 12 % i un 13 % més barats que un pis acabat semblant. Els altres dos costaven una mica més.
+# Riscos | Els cinc riscos i com reduir-los
+| Risc | Què pot passar | Com et protegeixes
+| Retard | Reps l'apartament més tard i trigues més a llogar | Data de lliurament i penalització al contracte
+| L'obra s'atura | Els teus diners queden atrapats | Promotora amb obres lliurades i finançament clar
+| Problemes amb el terreny | Una hipoteca o un embargament impedeixen escripturar | Informe del registre abans de pagar
+| Qualitat inferior | Els acabats no són els promesos | Memòria de qualitats annexa al contracte
+| Venda lenta | Vols sortir i no trobes comprador | Comprar a bon preu per m² i no necessitar aquests diners
+# Fideïcomís | Què protegeix un fideïcomís i què no
+Els béns que entren en un fideïcomís formen un **patrimoni separat**. La Llei 921/96 impedeix que els creditors de qui els aporta els persegueixin. Si la promotora té deutes per una altra banda, el terreny queda a part.
+Però cal llegir a qui beneficia. Un fideïcomís **de garantia** pot protegir el banc que finança l'obra, no pas tu. Un **d'administració** controla en què es gasten els diners. I un simple **encàrrec fiduciari** no crea aquest patrimoni separat.
+> No és obligatori i molts projectes seriosos no en tenen. Alguns dels que venem en tenen i altres no: cada [fitxa de projecte](pag:comprar) ho indica. Si no n'hi ha, l'historial i el contracte pesen més.
+# Vuit preguntes | Vuit preguntes abans de signar
+1. Quins edificis ha lliurat la promotora? Visita'n un.
+2. A nom de qui és el terreny? Té hipoteca?
+3. Està aprovat el permís municipal?
+4. Amb quins diners es construeix: vendes, banc o fons propis?
+5. Hi ha fideïcomís? De quin tipus i qui n'és el beneficiari?
+6. Quina data de lliurament i quina penalització consten al contracte?
+7. Les quotes són fixes o s'actualitzen amb algun índex?
+8. Puc cedir o vendre el meu contracte abans del lliurament? Quant costa?
+! Quan no comprar sobre plànol | Si necessitaràs aquests diners abans del lliurament, si no pots assumir un retard o si la quota t'estreny des del primer mes. En aquests casos encaixa millor un pis acabat.
+? És segur comprar sobre plànol al Paraguai? | Ho pot ser si es comprova abans de signar qui construeix, de qui és el terreny, si hi ha permís i què diu el contracte. Cap projecte en obra té risc zero.
+? Què passa si l'obra s'endarrereix? | Depèn del contracte. Per això convé que fixi una data concreta i una penalització, no només una data aproximada.
+? És obligatori el fideïcomís? | No. És una eina que alguns projectes fan servir. Si n'hi ha, pregunta de quin tipus és i qui n'és el beneficiari.
+? Qui respon si l'edifici té defectes greus? | La llei paraguaiana protegeix el comprador davant la ruïna de l'edifici durant 10 anys. Els defectes com filtracions o humitat també es poden reclamar.
+~ InfoNegocios: contractes sobre plànol, què diu la llei i com protegir-se
+~ Llei 921/96 de negocis fiduciaris
+~ EReal PY: estudis propis amb anuncis d'InfoCasas (des. 2026)
+=== rentabilidad
+@ rendibilitat-lloguer-paraguai-com-calcular | QUANT DEIXA DE DEBÒ | UN LLOGUER?
+S Rendibilitat d'un lloguer al Paraguai: de bruta a neta (2026)
+T Rendibilitat d'un lloguer al Paraguai: de la bruta a la que cobres
+D Un exemple complet amb mesos buits, gestió, despeses i impostos per saber què queda d'un lloguer a Asunción.
+* La rendibilitat **bruta** que s'anuncia no és la que cobres.
+* Al nostre exemple, un **9 % brut es queda en un 6,5 % net** per a un propietari que viu fora.
+* Desconfia de qualsevol xifra que no digui **quines despeses ha restat**.
+# L'exemple | L'exemple, pas a pas
+Un apartament d'1 dormitori que costa [[100000]] i es lloga per [[750]] al mes. Són xifres prudents: als barris de la nostra [guia de preus](guia:m2) es demanen entre [[678]] i [[1000]] al mes per un dormitori.
+| Concepte | A l'any | Com es calcula
+| Lloguer de 12 mesos | [[9000]] | Rendibilitat bruta: 9 %
+| Un mes buit | −[[750]] | Canvi de llogater o reparacions
+| Gestió del lloguer | −[[660]] | 8 % del cobrat
+| Impost immobiliari i manteniment | −[[300]] | 0,3 % del preu (estimació)
+| Impost a la renda, no resident | −[[619]] | 7,5 % del cobrat
+| **Queda per a tu** | **[[6671]]** | **6,5 % sobre [[103000]]** (preu més un 3 % de despeses)
+> Exemple orientatiu d'EReal PY, no una promesa. Suposa que les despeses comunes les paga el llogater i que l'IVA del lloguer es cobra a part.
+Si ets resident fiscal al Paraguai, l'impost baixa a un màxim del 4 % del cobrat i la rendibilitat neta puja a prop del 6,8 %.
+# Taula ràpida | Taula ràpida de rendibilitat bruta
+Busca el preu de l'apartament i el lloguer mensual que esperes:
+| Preu | [[600]] | [[700]] | [[800]] | [[900]]
+| [[80000]] | 9,0 % | 10,5 % | 12,0 % | 13,5 %
+| [[100000]] | 7,2 % | 8,4 % | 9,6 % | 10,8 %
+| [[120000]] | 6,0 % | 7,0 % | 8,0 % | 9,0 %
+> Com a regla ràpida per a un propietari no resident, resta entre 2 i 3 punts a la bruta.
+# Errors | Els errors que inflen la xifra
+- **Comptar 12 mesos de lloguer.** Un mes buit a l'any és una previsió raonable.
+- **Fer servir el lloguer d'un pis més gran.** Compara amb pisos dels mateixos m².
+- **Oblidar les despeses comunes** dels mesos sense llogater: aquestes les pagues tu.
+- **Barrejar lloguer i revalorització.** Són dos guanys diferents. El segon només existeix si vens.
+- **No sumar els mobles.** Un pis moblat es lloga per més, però moblar-lo costa.
+# Què puja la rendibilitat | Què fa que un lloguer rendeixi més
+Comprar a bon preu per m² pesa més que cap altra cosa. Després compten la mida (els pisos petits solen rendir més per m²), la proximitat a oficines, universitats i supermercats, i unes despeses comunes contingudes.
+! La pregunta que ho aclareix tot | Quan et diguin «renda un 10 %», pregunta: brut o net, amb quants mesos buits i amb quin lloguer de referència? Si no hi ha resposta, la xifra no serveix per decidir.
+? Quina rendibilitat dona un apartament a Asunción? | Depèn del preu i del lloguer. Un pis de [[100000]] llogat per [[750]] dona un 9 % brut i prop d'un 6,5 % net per a un propietari no resident.
+? Quina és la diferència entre rendibilitat bruta i neta? | La bruta divideix el lloguer d'un any entre el preu. La neta resta mesos buits, gestió, manteniment i impostos, i suma les despeses de compra al preu.
+? Quin impost paga el lloguer? | Un resident paga com a màxim un 4 % del cobrat. Un no resident, un 7,5 %. El lloguer d'habitatge porta a més un 5 % d'IVA.
+? Qui paga les despeses comunes? | Les sol pagar el llogater, però ho ha de dir el contracte. Si el pis és buit, les paga el propietari.
+~ DNIT: cartilla de l'IRP, rendes i guanys del capital
+~ Llei 6380/2019, article 75 (no residents)
+~ EReal PY: estudis propis amb anuncis d'InfoCasas (des. 2026)
+=== impuestos
+@ impostos-despeses-habitatge-paraguai | IMPOSTOS I DESPESES | D'UN HABITATGE
+S Impostos d'un habitatge al Paraguai: comprar, llogar i vendre (2026)
+T Impostos i despeses d'un habitatge al Paraguai: comprar, llogar i vendre
+D Què es paga en cada moment, si vius al Paraguai o fora, i quan compensa comprar amb una societat.
+* En comprar: despeses de transferència de **fins a un 3 %**.
+* En llogar: **fins a un 4 %** del cobrat si ets resident i **un 7,5 %** si no ho ets.
+* En vendre: **fins a un 2,4 %** del preu si ets resident i **un 6 %**, IVA inclòs, si no ho ets.
+# Resum | Tot en una taula
+| Moment | Resident al Paraguai | No resident
+| Comprar | Fins a un 3 % de despeses | Fins a un 3 % de despeses
+| Tenir-lo | 1 % l'any del valor fiscal | 1 % l'any del valor fiscal
+| Llogar-lo | Fins a un 4 % del cobrat | 7,5 % del cobrat
+| Vendre'l | Fins a un 2,4 % del preu | 4,5 % de renda + 1,5 % d'IVA
+> Percentatges efectius per a persones físiques a desembre de 2026. Amb una societat, les regles canvien.
+# Comprar | En comprar
+Els costos de transferència (notaria, impostos i registre) no solen superar el 3 % del valor de l'escriptura.
+La venda d'un immoble porta un IVA del 5 %, però només sobre el 30 % del preu: a la pràctica, un 1,5 %. Pregunta si ja està inclòs en el preu que et donen.
+# Mentre és teu | Mentre és teu
+Cada any es paga a la municipalitat l'**impost immobiliari**: un 1 % del valor fiscal, que no és el valor de mercat. A més hi ha les despeses comunes de l'edifici.
+# Llogar | En llogar-lo
+**Si ets resident**, tributes per IRP al 8 %. Tries la base: la meitat del lloguer, o el lloguer menys impost immobiliari, manteniment i administració amb factura. Amb la primera opció pagues un 4 % del cobrat.
+**Si no ets resident**, s'aplica l'INR: un 15 % sobre la meitat del lloguer, és a dir, un 7,5 %.
+En tots dos casos, el lloguer d'habitatge porta un 5 % d'IVA. El d'oficines, locals i altres usos, un 10 %.
+# Vendre | En vendre'l
+**Si ets resident**, pagues un 8 % sobre la menor d'aquestes dues xifres: el 30 % del preu de venda o el teu guany real amb factures. Com a màxim, un 2,4 % del preu.
+**Si no ets resident**, pagues un 15 % sobre el 30 % del preu (un 4,5 %) i l'IVA (un 1,5 %). Els reté el notari en signar.
+Exemple: vens per [[120000]] un apartament que et va costar [[100000]].
+| | Resident | No resident
+| Base de l'impost | [[20000]] de guany real | [[36000]] (30 % del preu)
+| Impost a la renda | [[1600]] | [[5400]]
+| IVA | Consulta el teu cas | [[1800]]
+> Xifres arrodonides, amb el preu sense IVA i sense restar despeses de venda. Cedir un contracte sobre plànol abans de l'escriptura pot tributar d'una altra manera: consulta-ho abans.
+# Societat | I si compres amb una societat?
+La societat paga un 10 % del seu benefici. En repartir el que queda, el soci paga un 8 % si viu al Paraguai i un 15 % si viu fora. De cada [[100]] de benefici t'arriben a la butxaca uns [[83]] o uns [[77]].
+Per a un o dos apartaments sol sortir millor al teu nom. Amb diversos immobles, socis o despeses altes, la societat pot compensar. Ho comparem a [empresa i fiscalitat](pag:empresa).
+! No oblidis el teu país | Si vius fora, el teu país et pot demanar que declaris el lloguer o la venda. Espanya té conveni amb el Paraguai per no pagar dues vegades pel mateix, però declarar pot continuar sent obligatori.
+? Quins impostos paga un estranger per llogar al Paraguai? | Si no és resident fiscal, un 15 % sobre la meitat del lloguer, és a dir, un 7,5 % del cobrat. El lloguer d'habitatge porta a més un 5 % d'IVA.
+? Quant es paga en vendre un apartament? | Un resident paga com a màxim un 2,4 % del preu. Un no resident, un 4,5 % d'impost a la renda i un 1,5 % d'IVA.
+? Hi ha un impost anual per tenir un habitatge? | Sí, l'impost immobiliari municipal: un 1 % l'any sobre el valor fiscal, que no és el valor de mercat.
+? Espanya i el Paraguai tenen conveni de doble imposició? | Sí. Es va publicar al BOE el juliol de 2024.
+~ DNIT: cartilla de l'IRP, rendes i guanys del capital
+~ Llei 6380/2019, article 75 (no residents)
+~ DNIT: Resolució General 35/2020
+~ InfoNegocios: despeses de transferència
+~ BOE-A-2024-15573: conveni Espanya-Paraguai
+=== residencia
+@ residencia-paraguai-inversio-immobiliaria | RESIDÈNCIA AL PARAGUAI | COMPRANT IMMOBLES
+S Residència al Paraguai per inversió immobiliària (2026)
+T Residència al Paraguai comprant immobles: quant i com
+D Des de quin import una compra et permet demanar la residència permanent, què no compta i què fer si inverteixes menys.
+* La via immobiliària de l'Investor Pass demana **des de [[200000]]**.
+* L'habitatge **per a ús propi no compta**: ha de ser per llogar o revaloritzar.
+* Si inverteixes menys, pots demanar la **residència temporal** per la via general.
+# Quant | Quant cal invertir
+Des de l'abril de 2026, el Paraguai reuneix les residències per inversió al **Paraguay Investor Pass**. Hi ha quatre modalitats:
+| Modalitat | Mínim | Pla de negoci | Llocs de treball
+| Immobiliària | [[200000]] | No | No
+| Productiva | [[70000]] | Sí | 5 formals
+| Turística | [[150000]] | Sí | No
+| Financera | [[200000]], mantinguts 2 anys | No | No
+> Resolució MIC 283/2026. Dades a desembre de 2026: confirma els requisits abans d'invertir, perquè poden canviar.
+# Què compta | Quina compra compta i quina no
+- **Compta:** comprar, desenvolupar o explotar immobles per llogar o revaloritzar.
+- **No compta:** la casa on viuràs tu o la teva família.
+- **Pagament inicial:** en presentar la sol·licitud ha d'estar pagat almenys el 30 %, i la resta, acreditada amb documents.
+- **Diversos immobles:** despatxos que porten aquests expedients indiquen que es pot arribar al mínim sumant-ne diversos. Confirma-ho per al teu cas abans de comprar.
+# Passos | Com és el tràmit
+1. **Comproves que la compra encaixa** abans de signar-la, no després.
+2. **Reuneixes els teus documents:** passaport, naixement, estat civil i antecedents penals, amb postil·la.
+3. **Demanes la constància d'inversor** al Ministeri d'Indústria i Comerç.
+4. **Sol·licites la residència permanent** a Migracions. És un tràmit personal i presencial.
+5. **Obtens el carnet** i, després, la cèdula paraguaiana.
+> El tràmit el porta un despatx d'advocats col·laborador; EReal PY el coordina. La decisió sempre és de l'administració.
+# Si inverteixes menys | Si inverteixes menys de [[200000]]
+Pots comprar igualment: no cal ser resident. I si vols viure al Paraguai, la **residència temporal** no demana una inversió mínima. Val fins a 2 anys, es pot prorrogar i és el pas previ a la permanent.
+Tens les vies, els documents i les etapes a la pàgina de [residència](pag:residencia).
+# Impostos | Residència no és el mateix que pagar impostos aquí
+La residència migratòria et permet viure al Paraguai. On pagues impostos depèn d'altres regles, també de les del país que deixes. Mira-ho abans de mudar-te, no després.
+! No compris només per la residència | Un immoble car o mal situat continua sent una mala compra encara que et doni el paper. Primer, que la inversió tingui sentit. Després, que serveixi per a la residència.
+? Quant cal invertir en immobles per a la residència al Paraguai? | Des de [[200000]] en immobles per llogar o revaloritzar, per la modalitat immobiliària de l'Investor Pass.
+? Serveix l'habitatge on viuré? | No. La norma exclou els immobles d'ús exclusivament personal o familiar.
+? Puc demanar la residència sense invertir? | Sí, la residència temporal per la via general, amb la teva documentació i antecedents en regla.
+? He de viatjar al Paraguai? | Sí. La sol·licitud de residència és personal i presencial, encara que la compra es pugui signar a distància.
+~ Paraguay Residence: Investor Pass 2026, modalitats i imports
+~ Legal Migration Paraguay: requisits de la Resolució MIC 283/2026
+~ Golden Harbors: suma de diversos immobles
+=== ciudades
+@ on-invertir-paraguai-ciutats | ON INVERTIR | AL PARAGUAI?
+S On invertir al Paraguai: Asunción, Encarnación o Ciudad del Este (2026)
+T On invertir al Paraguai: Asunción, Gran Asunción, Encarnación o Ciudad del Este
+D Preu per m², preu més baix i tipus de llogater en sis ciutats, per triar segons el que busques.
+* **Asunción** té el mercat més ampli i més fàcil per llogar i vendre.
+* **Luque, Fernando de la Mora i Limpio** permeten entrar amb menys diners.
+* **Encarnación i Ciudad del Este** tenen la seva pròpia demanda, però un mercat més petit.
+# Comparativa | Les sis ciutats, en una taula
+| Ciutat | m² acabat | Preu total a la nostra cartera | Qui sol llogar
+| Asunción | [[1630]] a [[2533]] | Des de [[53150]] | Professionals, empreses i estrangers
+| Fernando de la Mora | [[1603]] | Des de [[42000]] | Famílies i treballadors de la capital
+| Luque | [[1571]] | Des de [[39200]] | Famílies i personal vinculat a l'aeroport
+| Limpio | [[1362]] | Des de [[37200]] | Famílies que busquen preu i espai
+| Encarnación | [[1906]] | Des de [[44500]] | Estudiants, turisme i treballadors locals
+| Ciudad del Este | [[1947]] | Des de [[44600]] | Comerç, empreses i estudiants
+> Preu per m² de pisos acabats recents: estudis propis d'EReal PY amb anuncis d'InfoCasas (2026). A Limpio i Ciudad del Este la mostra és petita. El preu total és el de la unitat més barata que hi venem, el desembre de 2026.
+# Asunción | Asunción: l'opció més líquida
+Concentra oficines, ambaixades, clíniques i universitats. Hi ha més llogaters, però també més edificis nous que competeixen per ells. El barri ho canvia tot: mira el [preu del m² per barri](guia:m2).
+**Encaixa si** és la teva primera compra o vols poder vendre amb més facilitat.
+# Gran Asunción | Luque, Fernando de la Mora i Limpio
+Enganxades a la capital i més barates per m². Fernando de la Mora és una ciutat consolidada. Luque té l'aeroport internacional. Limpio creix amb barris tancats i més zones verdes.
+**Encaixa si** el teu pressupost és més petit i acceptes un llogater més familiar i sensible al preu.
+# Encarnación | Encarnación: riu, platja i turisme
+La seva costanera i les seves platges sobre el Paranà atrauen turisme, sobretot a l'estiu i per carnaval. També és ciutat universitària i veïna de Posadas, a l'Argentina.
+**Encaixa si** t'interessa combinar estades curtes en temporada amb lloguer la resta de l'any. Compta amb mesos fluixos.
+# Ciudad del Este | Ciudad del Este: comerç i frontera
+És el gran centre comercial del país, al costat del Brasil. La seva demanda depèn del comerç fronterer, que puja i baixa amb el tipus de canvi.
+**Encaixa si** ja tens inversions a la capital i vols repartir el risc.
+# Com triar | Com triar en tres preguntes
+1. **Llogar o revendre?** Per revendre amb facilitat, millor un mercat gran.
+2. **Llarga durada o temporal?** El temporal demana turisme o negocis a prop. Mira [quin et convé](guia:temporal).
+3. **Una compra o diverses?** Amb dues o més, repartir entre ciutats redueix el risc.
+! Més barat no és millor | Un m² barat en una zona on ningú lloga surt car. Abans de comprar, comprova quants pisos semblants es lloguen a prop i a quin preu.
+? Quina és la millor ciutat per invertir al Paraguai? | Per a una primera compra, Asunción sol ser l'opció més senzilla: té més llogaters i més compradors. Les altres ciutats encaixen segons pressupost i tipus de lloguer.
+? On és més barat comprar un apartament? | De les sis ciutats d'aquesta guia, Limpio té el m² acabat més baix, amb [[1362]], seguit de Luque, amb [[1571]].
+? Val la pena invertir a Encarnación? | Pot encaixar si busques turisme i temporada d'estiu, comptant amb mesos de menys demanda.
+? Amb quants diners puc començar? | A la nostra cartera hi ha apartaments sobre plànol des de [[37200]], que es paguen amb una entrada i quotes durant l'obra.
+~ EReal PY: estudis propis amb anuncis d'InfoCasas (2026)
+~ EReal PY: cartera de projectes (des. 2026)
+=== temporal
+@ lloguer-temporal-o-llarga-durada-paraguai | LLOGUER TEMPORAL | O LLARGA DURADA?
+S Airbnb o lloguer de llarga durada al Paraguai: què convé (2026)
+T Lloguer temporal o de llarga durada al Paraguai: quin et convé
+D Quanta ocupació necessita un lloguer tipus Airbnb per guanyar un llogater fix, i quins permisos cal mirar.
+* El temporal **ingressa més per nit**, però gasta més i demana més feina.
+* Amb un preu de [[50]] la nit, necessita **una ocupació del 74 %** per igualar un llogater de [[750]] al mes.
+* Abans de comprar, mira el **reglament de l'edifici**: alguns ho prohibeixen.
+# Comparació | Les dues opcions, de costat
+| | Temporal | Llarga durada
+| Ingressos | Variables, segons temporada | Fixos cada mes
+| Gestió | Reserves, neteja i claus | Un contracte i un cobrament
+| Subministraments i internet | Els pagues tu | Els paga el llogater
+| Mobles | Imprescindibles | Opcionals
+| IVA del lloguer | 10 % | 5 % si és només habitatge
+| Ús propi | Pots reservar-te dates | No
+# Punt d'equilibri | Quanta ocupació cal
+Comparem amb un llogater fix que paga [[750]] al mes. Amb un mes buit i un 8 % de gestió, deixa [[7590]] l'any abans d'impostos. Per guanyar el mateix, el temporal necessita:
+| Preu per nit | Nits l'any | Ocupació
+| [[40]] | 335 | 92 %
+| [[50]] | 268 | 74 %
+| [[60]] | 224 | 61 %
+| [[70]] | 192 | 53 %
+> Exemple d'EReal PY. Suposa que plataforma, gestió i neteja s'emporten el 30 % del cobrat i que subministraments, internet i reposició costen [[150]] al mes. Canvia aquestes dades per les teves.
+La conclusió: el temporal guanya si el teu pis pot cobrar [[60]] o més per nit bona part de l'any. Per sota, el llogater fix sol deixar el mateix amb menys feina.
+# Permisos | Quins permisos cal mirar
+- **Reglament de copropietat.** Alguns edificis limiten o prohibeixen les plataformes tipus Airbnb. Demana'l abans de comprar.
+- **Registre de turisme.** Inscriure l'allotjament al Registre Nacional de Turisme, de la Senatur, és obligatori. Als estrangers els demana cèdula paraguaiana.
+- **Impostos.** El lloguer temporal també tributa. Mira la [guia d'impostos](guia:impuestos).
+# Quin triar | Quin et convé
+**Temporal,** si el pis és a prop d'oficines, clíniques, centres comercials o de la costanera, l'edifici ho permet i tens algú que el gestioni allà.
+**Llarga durada,** si vius lluny, no tens cèdula paraguaiana, vols ingressos previsibles o és la teva primera inversió.
+**Mixt,** si ets en una ciutat amb temporada, com Encarnación: estiu per nits i la resta de l'any per mesos.
+! Compra pensant en el pitjor cas | Fes els comptes amb el lloguer de llarga durada. Si així surten, el temporal és un extra. Si només surten amb l'ocupació perfecta d'Airbnb, el risc és alt.
+? Està permès Airbnb al Paraguai? | Sí, però el reglament de l'edifici pot prohibir-lo i és obligatori inscriure l'allotjament al Registre Nacional de Turisme. Als estrangers se'ls demana cèdula paraguaiana.
+? Què dona més diners, Airbnb o lloguer fix? | Depèn del preu per nit i de l'ocupació. A [[50]] la nit cal un 74 % d'ocupació per igualar un lloguer fix de [[750]] al mes.
+? Puc gestionar-lo des d'un altre país? | Sí, amb una empresa de gestió a la ciutat. La seva comissió en el temporal és força més gran que en el lloguer de llarga durada.
+? Puc fer servir jo l'apartament? | Amb lloguer temporal pots bloquejar dates per a tu. Amb un llogater fix, no.
+~ InfoNegocios: reglaments de copropietat i lloguer temporal
+~ La Nación: inscripció d'allotjaments turístics alternatius
+~ EReal PY: càlcul propi (des. 2026)
+=== financiacion
+@ financar-apartament-paraguai-quotes-hipoteca | QUOTES O HIPOTECA | AL PARAGUAI?
+S Finançar un apartament al Paraguai: quotes o hipoteca (2026)
+T Com finançar un apartament al Paraguai: quotes, hipoteca o al comptat
+D Com funcionen les quotes de la promotora, què cobra un banc i quines opcions té un estranger.
+* El més habitual per a un inversor estranger són les **quotes de la promotora**, sense banc.
+* La hipoteca és cara: l'agost de 2026, de mitjana, **un 9,27 % en guaranís** i **un 8,81 % en dòlars**.
+* Per a la majoria dels crèdits, el banc demana **residència al Paraguai**.
+# Opcions | Les tres maneres de pagar
+| | Quotes de la promotora | Hipoteca | Al comptat
+| Per a què | Pisos sobre plànol | Pisos acabats | Qualsevol
+| Entrada | Del 15 % al 50 % a la nostra cartera | Un 20 % o més | Tot
+| Interessos | Pregunta si hi ha ajust | Al voltant del 9 % | No n'hi ha
+| Residència | No cal | Se sol exigir | No cal
+| Avantatge | Pagues a poc a poc | Hi entres abans | Millor preu en negociar
+# Quotes | Com funcionen les quotes sobre plànol
+Pagues una entrada, després quotes durant l'obra i, en alguns projectes, una part al lliurament de claus. Exemple amb un apartament de [[60000]]:
+- Entrada del 20 %: [[12000]].
+- 30 quotes de [[1200]], que sumen el 60 %: [[36000]].
+- Al lliurament, el 20 %: [[12000]].
+> Exemple fictici per explicar el sistema. Cada promotora té el seu pla: el veus a la [fitxa de cada projecte](pag:comprar).
+Pregunta sempre si la quota és fixa o s'actualitza amb un índex, què passa si t'endarrereixes en un pagament i si pots avançar quotes.
+# Hipoteca | Quant costa una hipoteca
+Amb un 8,81 % en dòlars a 20 anys, cada [[70000]] prestats costen uns [[621]] al mes. El tipus canvia ràpid: al juliol la mitjana en dòlars era del 6,32 %. Un lloguer de [[750]] cobriria la quota, però deixa poc marge per a mesos buits, gestió i impostos.
+Per a un inversor, això vol dir que endeutar-se a aquests tipus amb prou feines millora la rendibilitat. Té més sentit per a qui compra casa seva.
+# Estrangers | Què pot demanar un estranger
+- **No resident:** el normal és pagar amb les quotes de la promotora o amb fons del seu país.
+- **Resident:** ja pot demanar crèdit, amb ingressos demostrables. Cada banc posa les seves condicions.
+- **Programes públics:** el préstec de primer habitatge del Banco Nacional de Fomento demana als estrangers residència permanent i cèdula paraguaiana, i té un topall d'ingressos.
+# Moneda | Compte amb la moneda
+Gairebé tots els apartaments es venen en dòlars. Si guanyes en euros o en una altra moneda, la teva quota puja o baixa amb el canvi. Deixa un marge i no comprometis tot el teu estalvi en l'entrada.
+! El compte que cal fer abans de reservar | Suma el que falta per pagar fins al lliurament i divideix-ho entre els mesos que queden. Si aquesta xifra supera el que estalvies al mes amb folgança, busca un pis més petit.
+? Pot un estranger demanar una hipoteca al Paraguai? | Sense residència és difícil. Amb residència i amb ingressos demostrables la pot sol·licitar, segons les condicions de cada banc.
+? Quin interès tenen les hipoteques al Paraguai? | L'agost de 2026, la mitjana per a habitatge va ser del 9,27 % en guaranís i del 8,81 % en dòlars.
+? Les quotes sobre plànol tenen interessos? | Depèn de la promotora. Algunes les mantenen fixes i altres les actualitzen amb un índex. Ha de constar al contracte.
+? Quants diners necessito per començar? | El que suma l'entrada. En un apartament de [[60000]] amb un 20 % d'entrada, [[12000]].
+~ Ahendu: crèdit hipotecari al Paraguai 2026, amb dades del BCP
+~ Banco Nacional de Fomento: Mi Primera Vivienda
+~ EReal PY: plans de pagament de la seva cartera (des. 2026)

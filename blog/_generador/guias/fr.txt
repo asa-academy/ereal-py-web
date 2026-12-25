@@ -1,0 +1,331 @@
+=== extranjero
+@ acheter-appartement-paraguay-etranger | ACHETER AU PARAGUAY | EN TANT QU’ÉTRANGER
+S Acheter un appartement au Paraguay en tant qu’étranger (2026)
+T Comment acheter un appartement au Paraguay en tant qu’étranger
+D Quels documents il vous faut, ce qui se signe à distance, ce que coûtent les formalités et ce qu’il faut vérifier avant de payer.
+* Un étranger peut acheter un appartement au Paraguay **avec son passeport**, sans être résident.
+* L’achat sur plan **se signe à distance**. Seul l’acte définitif demande de venir ou de donner une procuration.
+* Ajoutez **jusqu’à 3 %** de frais de transfert au prix.
+# Un étranger peut-il acheter ? | Un étranger peut-il acheter ?
+Oui. Le Paraguay n’impose pas de limites aux étrangers pour acheter des biens urbains, comme un appartement. Il n’est pas nécessaire d’être résident ni d’avoir une société.
+L’exception concerne la campagne. Dans la bande de 50 km le long de la frontière, les citoyens des pays voisins (Argentine, Brésil et Bolivie) ne peuvent pas posséder de biens ruraux sans autorisation. Un appartement en ville n’est pas concerné.
+# Documents | Quels documents il vous faut
+- **Un passeport valide.** C’est le document avec lequel vous signez.
+- **Vos données personnelles :** état civil, profession et domicile. Si vous êtes marié, demandez comment votre conjoint doit figurer.
+- **L’origine de l’argent.** Le promoteur ou la banque peuvent vous demander de la justifier : bulletins de paie, vente d’un autre bien ou épargne.
+- **Une procuration**, seulement si vous ne venez pas signer l’acte.
+# Étapes | L’achat, étape par étape
+1. **Vous choisissez avec des chiffres.** Prix au m², secteur, promoteur et mode de paiement. Vous pouvez [comparer les projets](pag:comparar) côte à côte.
+2. **Vous réservez l’appartement.** Demandez par écrit le montant, sur quoi il s’impute et quand il est remboursé.
+3. **Vous signez le contrat.** Cela se fait par DocuSign, avec votre passeport.
+4. **Vous payez l’apport et les mensualités.** Toujours sur le compte indiqué dans le contrat.
+5. **Vous vérifiez l’appartement** une fois terminé.
+6. **Vous signez l’acte** devant notaire : vous venez, ou votre représentant signe avec une procuration.
+7. **Le bien est inscrit à votre nom** au registre public. Sans inscription, l’achat n’est pas complet.
+# Combien ça coûte | Combien ça coûte en plus du prix
+| Frais | Combien | Quand
+| Transfert : notaire, impôts et inscription | Jusqu’à 3 % de la valeur de l’acte | Une fois, à la signature de l’acte
+| Impôt foncier | 1 % par an sur la valeur fiscale, pas sur celle du marché | Chaque année
+| Charges de l’immeuble | Selon l’immeuble et les m² | Chaque mois, dès la livraison
+> Demandez si la TVA est comprise dans le prix. Nous l’expliquons dans le [guide des impôts et frais](guia:impuestos).
+# Que vérifier | Que vérifier avant de payer
+- Que le terrain est au nom du vendeur et s’il est hypothéqué.
+- Qu’il existe un permis de construire municipal.
+- Quels immeubles le promoteur a déjà livrés.
+- Ce qui se passe en cas de retard : date et pénalité par écrit.
+! Un conseil si vous achetez de loin | Demandez à voir le terrain ou le chantier par appel vidéo et faites lire le contrat par un avocat qui ne travaille pas pour le vendeur. Cela coûte peu par rapport à ce que cela protège.
+? Faut-il être résident pour acheter un appartement au Paraguay ? | Non. Vous achetez avec votre passeport. La résidence est une démarche distincte et volontaire.
+? Puis-je acheter sans voyager au Paraguay ? | Oui. Le contrat se signe par DocuSign. Seul l’acte définitif demande de venir ou de donner une procuration à un représentant.
+? L’achat d’un appartement me donne-t-il la résidence ? | Pas automatiquement. Un investissement immobilier à partir de [[200000]], hors usage personnel, permet de demander la résidence permanente en tant qu’investisseur.
+? Puis-je le louer si je vis à l’étranger ? | Oui. Le plus courant est de confier la gestion à une société qui trouve le locataire, encaisse le loyer et vous rend des comptes.
+~ InfoNegocios : investir dans des appartements au Paraguay
+~ Loi 2532/2005 sur la zone de sécurité frontalière
+~ Rio Times : acheter au Paraguay en tant qu’étranger (2026)
+=== pozo
+@ acheter-sur-plan-paraguay-risques | ACHETER SUR PLAN | RISQUES ET PROTECTION
+S Acheter sur plan au Paraguay : risques et comment se protéger (2026)
+T Acheter sur plan au Paraguay : les risques et comment se protéger
+D Ce qui peut mal tourner, ce qu’une fiducie protège vraiment et huit questions à poser avant de signer.
+* Acheter sur plan permet de **payer en mensualités** et souvent d’entrer à un prix plus bas, mais vous payez une chose qui n’existe pas encore.
+* Le risque se réduit avant de signer : **promoteur, terrain, permis et contrat**.
+* Une fiducie aide, mais **toutes ne protègent pas l’acheteur**.
+# De quoi s’agit-il | Ce que signifie acheter sur plan
+Vous achetez un appartement qui n’est pas encore construit. Vous payez un apport, puis des mensualités pendant les travaux et, selon le projet, une part à la livraison.
+En échange de l’attente, le prix est généralement plus bas. Pas toujours : dans notre [étude des prix par quartier](guia:m2), trois projets sur plan sur cinq coûtaient 12 % à 13 % de moins qu’un appartement achevé semblable. Les deux autres coûtaient un peu plus.
+# Risques | Les cinq risques et comment les réduire
+| Risque | Ce qui peut arriver | Comment vous protéger
+| Retard | Vous recevez l’appartement plus tard et louez plus tard | Date de livraison et pénalité dans le contrat
+| Le chantier s’arrête | Votre argent est bloqué | Promoteur avec des immeubles livrés et un financement clair
+| Problèmes de terrain | Une hypothèque ou une saisie empêche l’acte | Relevé du registre avant de payer
+| Qualité inférieure | Les finitions ne sont pas celles promises | Descriptif technique annexé au contrat
+| Revente lente | Vous voulez sortir et ne trouvez pas d’acheteur | Acheter à un bon prix au m², avec de l’argent dont vous n’avez pas besoin
+# Fiducie | Ce qu’une fiducie protège, et ce qu’elle ne protège pas
+Les biens placés dans une fiducie (*fideicomiso*) forment un **patrimoine séparé**. La loi 921/96 empêche les créanciers de celui qui les apporte de les poursuivre. Si le promoteur a des dettes ailleurs, le terrain reste à part.
+Mais il faut lire qui en bénéficie. Une fiducie **de garantie** peut protéger la banque qui finance le chantier, pas vous. Une fiducie **d’administration** contrôle l’emploi de l’argent. Et un simple **mandat fiduciaire** ne crée pas ce patrimoine séparé.
+> Elle n’est pas obligatoire et beaucoup de projets sérieux n’en ont pas. Certains de ceux que nous vendons en ont une, d’autres non : chaque [fiche de projet](pag:comprar) l’indique. Sans fiducie, l’expérience et le contrat pèsent davantage.
+# Huit questions | Huit questions avant de signer
+1. Quels immeubles le promoteur a-t-il livrés ? Visitez-en un.
+2. Au nom de qui est le terrain ? Est-il hypothéqué ?
+3. Le permis municipal est-il accordé ?
+4. Avec quel argent construit-on : ventes, banque ou fonds propres ?
+5. Y a-t-il une fiducie ? De quel type, et qui en est le bénéficiaire ?
+6. Quelle date de livraison et quelle pénalité figurent dans le contrat ?
+7. Les mensualités sont-elles fixes ou indexées ?
+8. Puis-je céder ou vendre mon contrat avant la livraison ? À quel coût ?
+! Quand ne pas acheter sur plan | Si vous aurez besoin de cet argent avant la livraison, si vous ne pouvez pas assumer un retard ou si la mensualité vous serre dès le premier mois. Un appartement achevé convient alors mieux.
+? Est-il sûr d’acheter sur plan au Paraguay ? | Cela peut l’être si vous vérifiez avant de signer qui construit, à qui est le terrain, s’il y a un permis et ce que dit le contrat. Aucun projet en chantier n’est sans risque.
+? Que se passe-t-il si le chantier prend du retard ? | Cela dépend du contrat. Il doit donc fixer une date précise et une pénalité, pas seulement une date approximative.
+? La fiducie est-elle obligatoire ? | Non. C’est un outil que certains projets utilisent. S’il y en a une, demandez son type et qui en est le bénéficiaire.
+? Qui répond des défauts graves de l’immeuble ? | La loi paraguayenne protège l’acheteur en cas de ruine de l’immeuble pendant 10 ans. Les défauts comme les fuites ou l’humidité peuvent aussi faire l’objet d’une réclamation.
+~ InfoNegocios : contrats sur plan, ce que dit la loi et comment se protéger
+~ Loi 921/96 sur les opérations fiduciaires
+~ EReal PY : études propres à partir d’annonces InfoCasas (déc. 2026)
+=== rentabilidad
+@ rendement-locatif-paraguay-calcul | QUE RAPPORTE VRAIMENT | UNE LOCATION ?
+S Rendement locatif au Paraguay : du brut au net (2026)
+T Rendement locatif au Paraguay : du brut à ce que vous touchez
+D Un exemple complet avec vacance, gestion, frais et impôts pour savoir ce qui reste d’un loyer à Asunción.
+* Le rendement **brut** annoncé n’est pas celui que vous touchez.
+* Dans notre exemple, **9 % brut deviennent 6,5 % net** pour un propriétaire vivant à l’étranger.
+* Méfiez-vous de tout chiffre qui ne dit pas **quels frais ont été déduits**.
+# L’exemple | L’exemple, étape par étape
+Un appartement d’1 chambre qui coûte [[100000]] et se loue [[750]] par mois. Ce sont des chiffres prudents : dans les quartiers de notre [guide des prix](guia:m2), on demande entre [[678]] et [[1000]] par mois pour une chambre.
+| Poste | Par an | Calcul
+| 12 mois de loyer | [[9000]] | Rendement brut : 9 %
+| Un mois vide | −[[750]] | Changement de locataire ou réparations
+| Gestion locative | −[[660]] | 8 % des loyers encaissés
+| Impôt foncier et entretien | −[[300]] | 0,3 % du prix (estimation)
+| Impôt sur le revenu, non-résident | −[[619]] | 7,5 % des loyers encaissés
+| **Il vous reste** | **[[6671]]** | **6,5 % sur [[103000]]** (prix plus 3 % de frais)
+> Exemple indicatif d’EReal PY, pas une promesse. Il suppose que le locataire paie les charges et que la TVA du loyer est facturée à part.
+Si vous êtes résident fiscal au Paraguay, l’impôt baisse à 4 % maximum des loyers encaissés et le rendement net monte à environ 6,8 %.
+# Tableau rapide | Tableau rapide du rendement brut
+Cherchez le prix de l’appartement et le loyer mensuel que vous attendez :
+| Prix | [[600]] | [[700]] | [[800]] | [[900]]
+| [[80000]] | 9,0 % | 10,5 % | 12,0 % | 13,5 %
+| [[100000]] | 7,2 % | 8,4 % | 9,6 % | 10,8 %
+| [[120000]] | 6,0 % | 7,0 % | 8,0 % | 9,0 %
+> Règle rapide pour un propriétaire non-résident : retirez 2 à 3 points au rendement brut.
+# Erreurs | Les erreurs qui gonflent le chiffre
+- **Compter 12 mois de loyer.** Un mois vide par an est une prévision raisonnable.
+- **Prendre le loyer d’un appartement plus grand.** Comparez à surface égale.
+- **Oublier les charges** des mois sans locataire : c’est vous qui les payez.
+- **Mélanger loyer et plus-value.** Ce sont deux gains différents. Le second n’existe que si vous vendez.
+- **Ne pas compter les meubles.** Un meublé se loue plus cher, mais l’ameublement a un coût.
+# Ce qui augmente le rendement | Ce qui fait qu’une location rapporte plus
+Acheter à un bon prix au m² compte plus que tout le reste. Viennent ensuite la taille (les petits appartements rapportent en général plus au m²), la proximité de bureaux, d’universités et de supermarchés, et des charges contenues.
+! La question qui éclaire tout | Quand on vous dit « ça rapporte 10 % », demandez : brut ou net, avec combien de mois vides et sur la base de quel loyer ? Sans réponse, le chiffre ne sert pas à décider.
+? Quel rendement donne un appartement à Asunción ? | Cela dépend du prix et du loyer. Un appartement de [[100000]] loué [[750]] donne 9 % brut et environ 6,5 % net pour un propriétaire non-résident.
+? Quelle est la différence entre rendement brut et net ? | Le brut divise le loyer annuel par le prix. Le net déduit les mois vides, la gestion, l’entretien et les impôts, et ajoute les frais d’achat au prix.
+? Quel impôt paie-t-on sur le loyer ? | Un résident paie au maximum 4 % des loyers encaissés, un non-résident 7,5 %. La location d’habitation supporte en plus 5 % de TVA.
+? Qui paie les charges ? | En général le locataire, mais le contrat doit le préciser. Si l’appartement est vide, c’est le propriétaire.
+~ DNIT : fiche de l’impôt sur le revenu, revenus et gains du capital
+~ Loi 6380/2019, article 75 (non-résidents)
+~ EReal PY : études propres à partir d’annonces InfoCasas (déc. 2026)
+=== impuestos
+@ impots-frais-immobilier-paraguay | IMPÔTS ET FRAIS | D’UN LOGEMENT
+S Impôts immobiliers au Paraguay : acheter, louer et vendre (2026)
+T Impôts et frais d’un logement au Paraguay : acheter, louer et vendre
+D Ce que l’on paie à chaque étape, que vous viviez au Paraguay ou à l’étranger, et quand acheter avec une société.
+* À l’achat : des frais de transfert **jusqu’à 3 %**.
+* À la location : **jusqu’à 4 %** des loyers encaissés si vous êtes résident et **7,5 %** sinon.
+* À la vente : **jusqu’à 2,4 %** du prix si vous êtes résident et **6 %**, TVA comprise, sinon.
+# Résumé | Tout dans un tableau
+| Étape | Résident au Paraguay | Non-résident
+| Acheter | Jusqu’à 3 % de frais | Jusqu’à 3 % de frais
+| Posséder | 1 % par an de la valeur fiscale | 1 % par an de la valeur fiscale
+| Louer | Jusqu’à 4 % des loyers encaissés | 7,5 % des loyers encaissés
+| Vendre | Jusqu’à 2,4 % du prix | 4,5 % d’impôt sur le revenu + 1,5 % de TVA
+> Taux effectifs pour les particuliers en décembre 2026. Avec une société, les règles changent.
+# Acheter | À l’achat
+Les frais de transfert (notaire, impôts et inscription) ne dépassent généralement pas 3 % de la valeur de l’acte.
+La vente d’un bien supporte une TVA de 5 %, mais seulement sur 30 % du prix : en pratique, 1,5 %. Demandez si elle est déjà comprise dans le prix annoncé.
+# Posséder | Tant qu’il est à vous
+Chaque année, vous payez à la municipalité l’**impôt foncier** : 1 % de la valeur fiscale, qui n’est pas la valeur de marché. S’y ajoutent les charges de l’immeuble.
+# Louer | À la location
+**Si vous êtes résident**, vous payez l’IRP à 8 %. Vous choisissez la base : la moitié du loyer, ou le loyer moins l’impôt foncier, l’entretien et la gestion sur facture. Avec la première option, vous payez 4 % des loyers encaissés.
+**Si vous n’êtes pas résident**, c’est l’INR qui s’applique : 15 % sur la moitié du loyer, soit 7,5 %.
+Dans les deux cas, la location d’habitation supporte 5 % de TVA. Pour les bureaux, commerces et autres usages, c’est 10 %.
+# Vendre | À la vente
+**Si vous êtes résident**, vous payez 8 % sur le plus faible de ces deux montants : 30 % du prix de vente ou votre gain réel justifié par factures. Au maximum, 2,4 % du prix.
+**Si vous n’êtes pas résident**, vous payez 15 % sur 30 % du prix (4,5 %) et la TVA (1,5 %). Le notaire les retient à la signature.
+Exemple : vous vendez [[120000]] un appartement qui vous a coûté [[100000]].
+| | Résident | Non-résident
+| Base de l’impôt | [[20000]] de gain réel | [[36000]] (30 % du prix)
+| Impôt sur le revenu | [[1600]] | [[5400]]
+| TVA | À vérifier selon votre cas | [[1800]]
+> Chiffres arrondis, avec le prix hors TVA et sans déduire les frais de vente. Céder un contrat sur plan avant l’acte peut être imposé autrement : renseignez-vous avant.
+# Société | Et si vous achetez avec une société ?
+La société paie 10 % sur son bénéfice. Lors de la distribution du reste, l’associé paie 8 % s’il vit au Paraguay et 15 % s’il vit à l’étranger. Sur [[100]] de bénéfice, il vous revient environ [[83]] ou environ [[77]].
+Pour un ou deux appartements, acheter à votre nom est en général plus avantageux. Avec plusieurs biens, des associés ou des frais élevés, la société peut valoir la peine. Nous comparons les deux dans [entreprise et fiscalité](pag:empresa).
+! N’oubliez pas votre pays | Si vous vivez à l’étranger, votre pays peut vous demander de déclarer le loyer ou la vente. Vérifiez-le avec un conseiller fiscal avant d’acheter.
+? Quels impôts paie un étranger qui loue au Paraguay ? | S’il n’est pas résident fiscal, 15 % sur la moitié du loyer, soit 7,5 % des loyers encaissés. La location d’habitation supporte en plus 5 % de TVA.
+? Combien paie-t-on à la vente d’un appartement ? | Un résident paie au maximum 2,4 % du prix. Un non-résident, 4,5 % d’impôt sur le revenu et 1,5 % de TVA.
+? Y a-t-il un impôt annuel sur la propriété ? | Oui, l’impôt foncier municipal : 1 % par an sur la valeur fiscale, qui n’est pas la valeur de marché.
+? L’Espagne et le Paraguay ont-ils une convention de double imposition ? | Oui. Elle a été publiée au journal officiel espagnol (BOE) en juillet 2024.
+~ DNIT : fiche de l’impôt sur le revenu, revenus et gains du capital
+~ Loi 6380/2019, article 75 (non-résidents)
+~ DNIT : Résolution générale 35/2020
+~ InfoNegocios : frais de transfert
+~ BOE-A-2024-15573 : convention Espagne-Paraguay
+=== residencia
+@ residence-paraguay-investissement-immobilier | RÉSIDENCE AU PARAGUAY | PAR L’IMMOBILIER
+S Résidence au Paraguay par investissement immobilier (2026)
+T Résidence au Paraguay en achetant de l’immobilier : combien et comment
+D À partir de quel montant un achat permet de demander la résidence permanente, ce qui ne compte pas et que faire si vous investissez moins.
+* La voie immobilière de l’Investor Pass demande **à partir de [[200000]]**.
+* Le logement **pour votre propre usage ne compte pas** : il doit servir à louer ou à prendre de la valeur.
+* Si vous investissez moins, vous pouvez demander la **résidence temporaire** par la voie générale.
+# Combien | Combien il faut investir
+Depuis avril 2026, le Paraguay réunit les résidences par investissement dans le **Paraguay Investor Pass**. Il existe quatre catégories :
+| Catégorie | Minimum | Plan d’affaires | Emplois
+| Immobilière | [[200000]] | Non | Non
+| Productive | [[70000]] | Oui | 5 emplois formels
+| Touristique | [[150000]] | Oui | Non
+| Financière | [[200000]], conservés 2 ans | Non | Non
+> Résolution MIC 283/2026. Données de décembre 2026 : confirmez les conditions avant d’investir, car elles peuvent changer.
+# Ce qui compte | Quel achat compte et lequel ne compte pas
+- **Compte :** acheter, développer ou exploiter des biens pour louer ou prendre de la valeur.
+- **Ne compte pas :** la maison où vous ou votre famille allez vivre.
+- **Paiement initial :** lors de la demande, au moins 30 % doivent être payés et le reste justifié par des documents.
+- **Plusieurs biens :** des cabinets qui traitent ces dossiers indiquent que l’on peut atteindre le minimum en additionnant plusieurs biens. Confirmez-le pour votre cas avant d’acheter.
+# Étapes | Comment se passe la démarche
+1. **Vous vérifiez que l’achat convient** avant de le signer, pas après.
+2. **Vous réunissez vos documents :** passeport, naissance, état civil et casier judiciaire, apostillés.
+3. **Vous demandez l’attestation d’investisseur** au ministère de l’Industrie et du Commerce.
+4. **Vous demandez la résidence permanente** aux services de migration. La démarche se fait en personne.
+5. **Vous obtenez la carte de résident** puis la carte d’identité paraguayenne.
+> La démarche est menée par un cabinet d’avocats partenaire ; EReal PY la coordonne. La décision revient toujours à l’administration.
+# Si vous investissez moins | Si vous investissez moins de [[200000]]
+Vous pouvez acheter quand même : il n’est pas nécessaire d’être résident. Et si vous voulez vivre au Paraguay, la **résidence temporaire** ne demande pas d’investissement minimum. Elle est valable jusqu’à 2 ans, peut être prolongée et précède la résidence permanente.
+Les voies, les documents et les étapes figurent sur la page [résidence](pag:residencia).
+# Impôts | La résidence ne signifie pas payer ses impôts ici
+La résidence migratoire vous permet de vivre au Paraguay. Le lieu où vous payez vos impôts dépend d’autres règles, y compris celles du pays que vous quittez. Examinez-les avant de déménager, pas après.
+! N’achetez pas seulement pour la résidence | Un bien cher ou mal situé reste un mauvais achat, même s’il vous donne la carte. D’abord, que l’investissement ait du sens. Ensuite, qu’il serve à la résidence.
+? Combien faut-il investir dans l’immobilier pour la résidence au Paraguay ? | À partir de [[200000]] dans des biens à louer ou à valoriser, via la catégorie immobilière de l’Investor Pass.
+? Le logement où je vais vivre compte-t-il ? | Non. La règle exclut les biens à usage exclusivement personnel ou familial.
+? Puis-je demander la résidence sans investir ? | Oui, la résidence temporaire par la voie générale, avec vos documents et votre casier judiciaire en règle.
+? Dois-je voyager au Paraguay ? | Oui. La demande de résidence se fait en personne, même si l’achat peut se signer à distance.
+~ Paraguay Residence : Investor Pass 2026, catégories et montants
+~ Legal Migration Paraguay : conditions de la Résolution MIC 283/2026
+~ Golden Harbors : addition de plusieurs biens
+=== ciudades
+@ ou-investir-paraguay-villes | OÙ INVESTIR | AU PARAGUAY ?
+S Où investir au Paraguay : Asunción, Encarnación ou Ciudad del Este (2026)
+T Où investir au Paraguay : Asunción, Grand Asunción, Encarnación ou Ciudad del Este
+D Prix au m², prix le plus bas et type de locataire dans six villes, pour choisir selon votre objectif.
+* **Asunción** a le marché le plus large et le plus facile pour louer et vendre.
+* **Luque, Fernando de la Mora et Limpio** permettent d’entrer avec moins d’argent.
+* **Encarnación et Ciudad del Este** ont leur propre demande, mais un marché plus petit.
+# Comparatif | Les six villes dans un tableau
+| Ville | m² achevé | Prix total dans notre portefeuille | Qui loue en général
+| Asunción | [[1630]] à [[2533]] | Dès [[53150]] | Cadres, entreprises et étrangers
+| Fernando de la Mora | [[1603]] | Dès [[42000]] | Familles et salariés de la capitale
+| Luque | [[1571]] | Dès [[39200]] | Familles et personnel lié à l’aéroport
+| Limpio | [[1362]] | Dès [[37200]] | Familles en quête de prix et d’espace
+| Encarnación | [[1906]] | Dès [[44500]] | Étudiants, tourisme et salariés locaux
+| Ciudad del Este | [[1947]] | Dès [[44600]] | Commerce, entreprises et étudiants
+> Prix au m² d’appartements achevés récemment : études propres d’EReal PY à partir d’annonces InfoCasas (2026). À Limpio et à Ciudad del Este, l’échantillon est petit. Le prix total est celui de l’appartement le moins cher que nous y vendons, en décembre 2026.
+# Asunción | Asunción : l’option la plus liquide
+Elle concentre bureaux, ambassades, cliniques et universités. Il y a plus de locataires, mais aussi plus d’immeubles neufs qui se les disputent. Le quartier change tout : voyez le [prix du m² par quartier](guia:m2).
+**Convient si** c’est votre premier achat ou si vous voulez pouvoir revendre plus facilement.
+# Grand Asunción | Luque, Fernando de la Mora et Limpio
+Collées à la capitale et moins chères au m². Fernando de la Mora est une ville établie. Luque a l’aéroport international. Limpio se développe avec des résidences fermées et plus d’espaces verts.
+**Convient si** votre budget est plus petit et si vous acceptez un locataire plus familial et sensible au prix.
+# Encarnación | Encarnación : fleuve, plage et tourisme
+Sa promenade et ses plages sur le Paraná attirent les touristes, surtout en été et pendant le carnaval. C’est aussi une ville universitaire, voisine de Posadas, en Argentine.
+**Convient si** vous voulez combiner courts séjours en saison et location le reste de l’année. Prévoyez des mois creux.
+# Ciudad del Este | Ciudad del Este : commerce et frontière
+C’est le grand centre commercial du pays, à côté du Brésil. Sa demande dépend du commerce frontalier, qui monte et descend avec le taux de change.
+**Convient si** vous avez déjà investi dans la capitale et voulez répartir le risque.
+# Comment choisir | Comment choisir en trois questions
+1. **Louer ou revendre ?** Pour revendre facilement, mieux vaut un grand marché.
+2. **Longue durée ou saisonnier ?** Le saisonnier demande du tourisme ou des affaires à proximité. Voyez [ce qui vous convient](guia:temporal).
+3. **Un achat ou plusieurs ?** Avec deux ou plus, répartir entre les villes réduit le risque.
+! Moins cher ne veut pas dire mieux | Un m² bon marché là où personne ne loue revient cher. Avant d’acheter, vérifiez combien d’appartements semblables se louent à proximité et à quel prix.
+? Quelle est la meilleure ville pour investir au Paraguay ? | Pour un premier achat, Asunción est en général l’option la plus simple : plus de locataires et plus d’acheteurs. Les autres villes conviennent selon le budget et le type de location.
+? Où est-il le moins cher d’acheter un appartement ? | Parmi les six villes de ce guide, Limpio a le m² achevé le plus bas, à [[1362]], suivie de Luque, à [[1571]].
+? Vaut-il la peine d’investir à Encarnación ? | Cela peut convenir si vous visez le tourisme et la saison d’été, en prévoyant des mois de moindre demande.
+? Avec combien d’argent puis-je commencer ? | Notre portefeuille compte des appartements sur plan dès [[37200]], payés avec un apport et des mensualités pendant les travaux.
+~ EReal PY : études propres à partir d’annonces InfoCasas (2026)
+~ EReal PY : portefeuille de projets (déc. 2026)
+=== temporal
+@ location-saisonniere-ou-longue-duree-paraguay | LOCATION SAISONNIÈRE | OU LONGUE DURÉE ?
+S Airbnb ou location longue durée au Paraguay : que choisir (2026)
+T Location saisonnière ou longue durée au Paraguay : laquelle vous convient
+D Quel taux d’occupation il faut à une location type Airbnb pour battre un locataire fixe, et quelles autorisations vérifier.
+* Le saisonnier **rapporte plus par nuit**, mais coûte plus et demande plus de travail.
+* À [[50]] la nuit, il lui faut **74 % d’occupation** pour égaler un locataire à [[750]] par mois.
+* Avant d’acheter, lisez le **règlement de l’immeuble** : certains l’interdisent.
+# Comparaison | Les deux options côte à côte
+| | Saisonnier | Longue durée
+| Revenus | Variables, selon la saison | Fixes chaque mois
+| Gestion | Réservations, ménage et clés | Un contrat et un paiement
+| Factures et internet | À votre charge | À la charge du locataire
+| Meubles | Indispensables | Facultatifs
+| TVA du loyer | 10 % | 5 % si usage d’habitation seul
+| Usage personnel | Vous pouvez réserver des dates | Non
+# Point d’équilibre | Quel taux d’occupation il faut
+Nous comparons avec un locataire fixe qui paie [[750]] par mois. Avec un mois vide et 8 % de gestion, il laisse [[7590]] par an avant impôts. Pour gagner autant, le saisonnier a besoin de :
+| Prix par nuit | Nuits par an | Occupation
+| [[40]] | 335 | 92 %
+| [[50]] | 268 | 74 %
+| [[60]] | 224 | 61 %
+| [[70]] | 192 | 53 %
+> Exemple d’EReal PY. Il suppose que plateforme, gestion et ménage prennent 30 % des recettes et que factures, internet et remplacements coûtent [[150]] par mois. Remplacez ces données par les vôtres.
+La conclusion : le saisonnier gagne si votre appartement peut se louer [[60]] ou plus la nuit une bonne partie de l’année. En dessous, le locataire fixe laisse en général autant avec moins de travail.
+# Autorisations | Quelles autorisations vérifier
+- **Règlement de copropriété.** Certains immeubles limitent ou interdisent les plateformes type Airbnb. Demandez-le avant d’acheter.
+- **Registre du tourisme.** L’inscription du logement au Registre national du tourisme, géré par la Senatur, est obligatoire. Une carte d’identité paraguayenne est demandée aux étrangers.
+- **Impôts.** La location saisonnière est aussi imposée. Voyez le [guide des impôts](guia:impuestos).
+# Que choisir | Ce qui vous convient
+**Saisonnier,** si l’appartement est proche de bureaux, de cliniques, de centres commerciaux ou de la promenade, si l’immeuble l’autorise et si quelqu’un peut le gérer sur place.
+**Longue durée,** si vous vivez loin, n’avez pas de carte d’identité paraguayenne, voulez des revenus prévisibles ou investissez pour la première fois.
+**Mixte,** si vous êtes dans une ville saisonnière comme Encarnación : l’été à la nuit et le reste de l’année au mois.
+! Achetez en pensant au pire cas | Faites vos calculs avec le loyer longue durée. S’ils tiennent, le saisonnier est un bonus. S’ils ne tiennent qu’avec une occupation Airbnb parfaite, le risque est élevé.
+? Airbnb est-il autorisé au Paraguay ? | Oui, mais le règlement de l’immeuble peut l’interdire et l’inscription au Registre national du tourisme est obligatoire. Une carte d’identité paraguayenne est demandée aux étrangers.
+? Qu’est-ce qui rapporte le plus, Airbnb ou un loyer fixe ? | Cela dépend du prix par nuit et de l’occupation. À [[50]] la nuit, il faut 74 % d’occupation pour égaler un loyer fixe de [[750]] par mois.
+? Puis-je le gérer depuis un autre pays ? | Oui, avec une société de gestion sur place. Sa commission en saisonnier est nettement plus élevée qu’en longue durée.
+? Puis-je utiliser moi-même l’appartement ? | En saisonnier, vous pouvez bloquer des dates pour vous. Avec un locataire fixe, non.
+~ InfoNegocios : règlements de copropriété et location saisonnière
+~ La Nación : inscription des hébergements touristiques alternatifs
+~ EReal PY : calcul propre (déc. 2026)
+=== financiacion
+@ financer-appartement-paraguay-mensualites-hypotheque | MENSUALITÉS OU CRÉDIT | AU PARAGUAY ?
+S Financer un appartement au Paraguay : mensualités ou crédit (2026)
+T Comment financer un appartement au Paraguay : mensualités, crédit ou comptant
+D Comment fonctionnent les mensualités du promoteur, ce que demande une banque et quelles options a un étranger.
+* Le plus courant pour un investisseur étranger, ce sont les **mensualités du promoteur**, sans banque.
+* Le crédit immobilier est cher : en août 2026, en moyenne **9,27 % en guaranis** et **8,81 % en dollars**.
+* Pour la plupart des crédits, la banque demande la **résidence au Paraguay**.
+# Options | Les trois façons de payer
+| | Mensualités du promoteur | Crédit immobilier | Comptant
+| Pour quoi | Appartements sur plan | Appartements achevés | Les deux
+| Apport | De 15 % à 50 % dans notre portefeuille | 20 % ou plus | La totalité
+| Intérêts | Demandez s’il y a une indexation | Environ 9 % | Aucun
+| Résidence | Pas nécessaire | Généralement exigée | Pas nécessaire
+| Avantage | Vous payez peu à peu | Vous entrez plus tôt | Meilleur prix à la négociation
+# Mensualités | Comment fonctionnent les mensualités sur plan
+Vous payez un apport, puis des mensualités pendant les travaux et, dans certains projets, une part à la remise des clés. Exemple avec un appartement de [[60000]] :
+- Apport de 20 % : [[12000]].
+- 30 mensualités de [[1200]], soit 60 % : [[36000]].
+- À la livraison, 20 % : [[12000]].
+> Exemple fictif pour expliquer le système. Chaque promoteur a son plan : vous le trouvez sur la [fiche de chaque projet](pag:comprar).
+Demandez toujours si la mensualité est fixe ou indexée, ce qui se passe en cas de retard de paiement et si vous pouvez payer par avance.
+# Crédit | Combien coûte un crédit immobilier
+À 8,81 % en dollars sur 20 ans, chaque tranche de [[70000]] empruntée coûte environ [[621]] par mois. Le taux change vite : en juillet, la moyenne en dollars était de 6,32 %. Un loyer de [[750]] couvrirait la mensualité, mais laisse peu de marge pour les mois vides, la gestion et les impôts.
+Pour un investisseur, cela signifie qu’emprunter à ces taux améliore à peine le rendement. C’est plus logique pour qui achète son propre logement.
+# Étrangers | Ce que peut demander un étranger
+- **Non-résident :** le plus courant est de payer avec les mensualités du promoteur ou des fonds de son pays.
+- **Résident :** il peut demander un crédit, avec des revenus justifiés. Chaque banque fixe ses conditions.
+- **Programmes publics :** le prêt premier logement du Banco Nacional de Fomento demande aux étrangers la résidence permanente et la carte d’identité paraguayenne, et il a un plafond de revenus.
+# Monnaie | Attention à la monnaie
+Presque tous les appartements se vendent en dollars. Si vous gagnez votre vie en euros ou dans une autre monnaie, votre mensualité varie avec le taux de change. Gardez une marge et n’engagez pas toute votre épargne dans l’apport.
+! Le calcul à faire avant de réserver | Additionnez ce qu’il reste à payer jusqu’à la livraison et divisez par les mois restants. Si ce chiffre dépasse ce que vous épargnez confortablement chaque mois, cherchez un appartement plus petit.
+? Un étranger peut-il obtenir un crédit immobilier au Paraguay ? | Sans résidence, c’est difficile. Avec la résidence et des revenus justifiés, il peut le demander, selon les conditions de chaque banque.
+? Quel est le taux des crédits immobiliers au Paraguay ? | En août 2026, la moyenne pour le logement était de 9,27 % en guaranis et de 8,81 % en dollars.
+? Les mensualités sur plan portent-elles des intérêts ? | Cela dépend du promoteur. Certains les gardent fixes, d’autres les indexent. Cela doit figurer dans le contrat.
+? Combien d’argent me faut-il pour commencer ? | Le montant de l’apport. Pour un appartement de [[60000]] avec 20 % d’apport, [[12000]].
+~ Ahendu : crédit immobilier au Paraguay 2026, avec des données de la banque centrale
+~ Banco Nacional de Fomento : Mi Primera Vivienda
+~ EReal PY : plans de paiement de son portefeuille (déc. 2026)

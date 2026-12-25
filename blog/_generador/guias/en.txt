@@ -1,0 +1,331 @@
+=== extranjero
+@ buying-apartment-paraguay-foreigner | BUYING IN PARAGUAY | AS A FOREIGNER
+S Buying an apartment in Paraguay as a foreigner (2026)
+T How to buy an apartment in Paraguay as a foreigner
+D What documents you need, what you can sign remotely, what the paperwork costs and what to check before paying.
+* A foreigner can buy an apartment in Paraguay **with a passport**, without being a resident.
+* Off-plan purchases **are signed remotely**. Only the final deed requires you to come or grant a power of attorney.
+* Add **up to 3%** in transfer costs to the price.
+# Can a foreigner buy? | Can a foreigner buy?
+Yes. Paraguay places no limits on foreigners buying urban property such as an apartment. You do not need to be a resident or own a company.
+The exception is farmland. Within 50 km of the border, citizens of neighbouring countries (Argentina, Brazil and Bolivia) cannot own rural property without authorisation. A city apartment is not affected.
+# Documents | What documents you need
+- **A valid passport.** This is the document you sign with.
+- **Personal details:** marital status, occupation and address. If you are married, ask how your spouse should appear.
+- **Source of funds.** The developer or the bank may ask you to prove it: payslips, the sale of another property or savings.
+- **A power of attorney**, only if you will not come to sign the deed.
+# Steps | The purchase, step by step
+1. **Choose with data.** Price per m², area, developer and payment terms. You can [compare projects](pag:comparar) side by side.
+2. **Reserve the unit.** Get in writing how much it is, what it counts towards and when it is refunded.
+3. **Sign the contract.** This is done through DocuSign, with your passport.
+4. **Pay the down payment and instalments.** Always to the account named in the contract.
+5. **Inspect the apartment** once it is finished.
+6. **Sign the deed** before a notary: you come, or your representative signs under a power of attorney.
+7. **It is registered in your name** at the public registry. Without registration, the purchase is not complete.
+# What it costs | What it costs on top of the price
+| Cost | How much | When
+| Transfer: notary, taxes and registration | Up to 3% of the deed value | Once, when the deed is signed
+| Property tax | 1% a year on the assessed tax value, not the market value | Every year
+| Building service charges | Depends on the building and the m² | Every month from handover
+> Ask whether the price includes VAT. We explain it in the [guide to taxes and costs](guia:impuestos).
+# What to check | What to check before paying
+- That the land is in the seller’s name, and whether it is mortgaged.
+- That there is a municipal building permit.
+- Which buildings the developer has already delivered.
+- What happens if handover is late: a date and a penalty in writing.
+! A tip if you are buying from afar | Ask to see the site by video call, and have a lawyer who does not work for the seller read the contract. It costs little compared with what it protects.
+? Do I need residency to buy an apartment in Paraguay? | No. You buy with your passport. Residency is a separate, voluntary process.
+? Can I buy without travelling to Paraguay? | Yes. The contract is signed through DocuSign. Only for the final deed do you have to come or give a representative power of attorney.
+? Does buying an apartment give me residency? | Not automatically. A property investment from [[200000]], not for your own use, lets you apply for permanent residency as an investor.
+? Can I rent it out if I live abroad? | Yes. The usual approach is to hire a manager who finds the tenant, collects the rent and reports to you.
+~ InfoNegocios: investing in apartments in Paraguay
+~ Law 2532/2005 on the border security zone
+~ Rio Times: buying property in Paraguay as a foreigner (2026)
+=== pozo
+@ buying-off-plan-paraguay-risks | BUYING OFF-PLAN | RISKS AND PROTECTION
+S Buying off-plan in Paraguay: risks and how to protect yourself (2026)
+T Buying off-plan in Paraguay: the risks and how to protect yourself
+D What can go wrong when you buy off-plan, what a trust really protects and eight questions to ask before signing.
+* Off-plan lets you **pay in instalments** and often get in at a lower price, but you are paying for something that does not exist yet.
+* You reduce the risk before signing: **developer, land, permit and contract**.
+* A trust helps, but **not every trust protects the buyer**.
+# What it is | What buying off-plan means
+You buy an apartment that has not been built. You make a down payment, then pay instalments during construction and, depending on the project, a share at handover.
+In exchange for waiting, the price is usually lower. Not always: in our [study of prices by neighbourhood](guia:m2), three of five off-plan projects were 12% to 13% cheaper than a similar completed apartment. The other two cost slightly more.
+# Risks | The five risks and how to reduce them
+| Risk | What can happen | How to protect yourself
+| Delay | You receive the apartment later and start renting later | A handover date and a penalty in the contract
+| Construction stops | Your money is tied up | A developer with delivered buildings and clear funding
+| Problems with the land | A mortgage or seizure blocks the deed | A registry report before paying
+| Lower quality | The finishes are not what was promised | Specifications attached to the contract
+| Slow resale | You want out and cannot find a buyer | Buy at a good price per m² with money you do not need
+# Trusts | What a trust protects, and what it does not
+Assets placed in a trust (*fideicomiso*) form a **separate estate**. Law 921/96 prevents the creditors of whoever contributed them from pursuing them. If the developer has debts elsewhere, the land is kept apart.
+But read who benefits. A **guarantee trust** may protect the bank financing the building, not you. An **administration trust** controls how the money is spent. And a simple **fiduciary mandate** does not create that separate estate.
+> It is not compulsory, and many serious projects do not have one. Some of the projects we sell do and others do not: each [project page](pag:comprar) says so. Without one, track record and contract weigh more.
+# Eight questions | Eight questions before signing
+1. Which buildings has the developer delivered? Visit one.
+2. Whose name is the land in? Is it mortgaged?
+3. Has the municipal permit been approved?
+4. What money pays for construction: sales, a bank or own funds?
+5. Is there a trust? What type, and who is the beneficiary?
+6. What handover date and penalty does the contract set?
+7. Are the instalments fixed or adjusted by an index?
+8. Can I assign or sell my contract before handover? What does it cost?
+! When not to buy off-plan | If you will need the money before handover, cannot absorb a delay, or find the instalment tight from the first month. A completed apartment suits you better.
+? Is it safe to buy off-plan in Paraguay? | It can be, if before signing you check who is building, who owns the land, whether there is a permit and what the contract says. No project under construction is risk-free.
+? What happens if construction is delayed? | It depends on the contract. That is why it should set a specific date and a penalty, not just an approximate date.
+? Is a trust compulsory? | No. It is a tool some projects use. If there is one, ask what type it is and who the beneficiary is.
+? Who is liable for serious building defects? | Paraguayan law protects the buyer against structural ruin of the building for 10 years. Defects such as leaks or damp can also be claimed.
+~ InfoNegocios: off-plan contracts, what the law says and how to protect yourself
+~ Law 921/96 on fiduciary business
+~ EReal PY: own studies of InfoCasas listings (Dec 2026)
+=== rentabilidad
+@ rental-yield-paraguay-how-to-calculate | WHAT DOES A RENTAL | REALLY EARN?
+S Rental yield in Paraguay: from gross to net (2026)
+T Rental yield in Paraguay: from the gross figure to what you actually keep
+D A full example with vacancy, management, costs and taxes, to see what is left of a rental in Asunción.
+* The **gross** yield in the advert is not what you keep.
+* In our example, **9% gross becomes 6.5% net** for an owner living abroad.
+* Be wary of any figure that does not say **which costs it has deducted**.
+# The example | The example, step by step
+A 1-bedroom apartment costing [[100000]] and let for [[750]] a month. These are cautious figures: in the neighbourhoods in our [price guide](guia:m2), asking rents for one bedroom run from [[678]] to [[1000]] a month.
+| Item | Per year | How it is worked out
+| 12 months’ rent | [[9000]] | Gross yield: 9%
+| One empty month | −[[750]] | Change of tenant or repairs
+| Rental management | −[[660]] | 8% of rent collected
+| Property tax and maintenance | −[[300]] | 0.3% of the price (estimate)
+| Income tax, non-resident | −[[619]] | 7.5% of rent collected
+| **Left for you** | **[[6671]]** | **6.5% on [[103000]]** (price plus 3% costs)
+> Illustrative example by EReal PY, not a promise. It assumes the tenant pays the service charges and that VAT on the rent is charged separately.
+If you are tax resident in Paraguay, the tax falls to a maximum of 4% of rent collected and the net yield rises to about 6.8%.
+# Quick table | Quick gross yield table
+Find the apartment price and the monthly rent you expect:
+| Price | [[600]] | [[700]] | [[800]] | [[900]]
+| [[80000]] | 9.0% | 10.5% | 12.0% | 13.5%
+| [[100000]] | 7.2% | 8.4% | 9.6% | 10.8%
+| [[120000]] | 6.0% | 7.0% | 8.0% | 9.0%
+> As a quick rule for a non-resident owner, take 2 to 3 points off the gross figure.
+# Mistakes | The mistakes that inflate the figure
+- **Counting 12 months of rent.** One empty month a year is a sensible allowance.
+- **Using the rent of a bigger apartment.** Compare with units of the same m².
+- **Forgetting service charges** in the months without a tenant: you pay those.
+- **Mixing rent and appreciation.** They are two different gains. The second only exists if you sell.
+- **Leaving out furniture.** A furnished apartment rents for more, but furnishing it costs money.
+# What raises the yield | What makes a rental earn more
+Buying at a good price per m² matters more than anything else. Then come size (small apartments usually earn more per m²), being close to offices, universities and supermarkets, and moderate service charges.
+! The question that clears everything up | When someone says “it yields 10%”, ask: gross or net, with how many empty months and against which reference rent? If there is no answer, the figure is no use for deciding.
+? What yield does an apartment in Asunción give? | It depends on price and rent. A [[100000]] apartment let for [[750]] gives 9% gross and about 6.5% net for a non-resident owner.
+? What is the difference between gross and net yield? | Gross divides a year’s rent by the price. Net deducts empty months, management, maintenance and taxes, and adds the purchase costs to the price.
+? What tax is paid on rent? | A resident pays at most 4% of rent collected. A non-resident pays 7.5%. Residential rent also carries 5% VAT.
+? Who pays the service charges? | Usually the tenant, but the contract must say so. If the apartment is empty, the owner pays.
+~ DNIT: personal income tax leaflet, capital income and gains
+~ Law 6380/2019, article 75 (non-residents)
+~ EReal PY: own studies of InfoCasas listings (Dec 2026)
+=== impuestos
+@ property-taxes-costs-paraguay | TAXES AND COSTS | OF A HOME
+S Property taxes in Paraguay: buying, renting out and selling (2026)
+T Property taxes and costs in Paraguay: buying, renting out and selling
+D What you pay at each stage, whether you live in Paraguay or abroad, and when buying through a company makes sense.
+* When you buy: transfer costs of **up to 3%**.
+* When you rent it out: **up to 4%** of rent collected if you are resident and **7.5%** if you are not.
+* When you sell: **up to 2.4%** of the price if you are resident and **6%**, VAT included, if you are not.
+# Summary | Everything in one table
+| Stage | Resident in Paraguay | Non-resident
+| Buying | Up to 3% in costs | Up to 3% in costs
+| Owning | 1% a year of the assessed tax value | 1% a year of the assessed tax value
+| Renting out | Up to 4% of rent collected | 7.5% of rent collected
+| Selling | Up to 2.4% of the price | 4.5% income tax + 1.5% VAT
+> Effective rates for individuals as of December 2026. The rules are different for a company.
+# Buying | When you buy
+Transfer costs (notary, taxes and registration) do not usually exceed 3% of the deed value.
+The sale of a property carries 5% VAT, but only on 30% of the price: in practice, 1.5%. Ask whether it is already included in the price you are quoted.
+# Owning | While you own it
+Every year you pay the municipality **property tax**: 1% of the assessed tax value, which is not the market value. Building service charges come on top.
+# Renting out | When you rent it out
+**If you are resident**, you pay personal income tax (IRP) at 8%. You choose the base: half the rent, or the rent less property tax, maintenance and management backed by invoices. With the first option you pay 4% of rent collected.
+**If you are not resident**, the non-resident tax (INR) applies: 15% on half the rent, which means 7.5%.
+In both cases, residential rent carries 5% VAT. Offices, shops and other uses carry 10%.
+# Selling | When you sell it
+**If you are resident**, you pay 8% on the lower of two figures: 30% of the sale price, or your actual gain backed by invoices. At most, 2.4% of the price.
+**If you are not resident**, you pay 15% on 30% of the price (4.5%) plus VAT (1.5%). The notary withholds both at signing.
+Example: you sell for [[120000]] an apartment that cost you [[100000]].
+| | Resident | Non-resident
+| Tax base | [[20000]] actual gain | [[36000]] (30% of the price)
+| Income tax | [[1600]] | [[5400]]
+| VAT | Check your case | [[1800]]
+> Rounded figures, with the price excluding VAT and before deducting selling costs. Assigning an off-plan contract before the deed may be taxed differently: check first.
+# Company | What if you buy through a company?
+The company pays 10% on its profit. When the rest is distributed, the shareholder pays 8% if living in Paraguay and 15% if living abroad. Of every [[100]] of profit, about [[83]] or about [[77]] reaches your pocket.
+For one or two apartments, buying in your own name usually works out better. With several properties, partners or high costs, a company can pay off. We compare both in [company and tax](pag:empresa).
+! Do not forget your home country | If you live abroad, your country may require you to declare the rent or the sale. Spain has a treaty with Paraguay to avoid paying twice on the same income, but declaring it may still be compulsory.
+? What tax does a foreigner pay on rent in Paraguay? | If not tax resident, 15% on half the rent, which is 7.5% of rent collected. Residential rent also carries 5% VAT.
+? How much tax is paid when selling an apartment? | A resident pays at most 2.4% of the price. A non-resident pays 4.5% income tax and 1.5% VAT.
+? Is there an annual tax for owning a home? | Yes, the municipal property tax: 1% a year on the assessed tax value, which is not the market value.
+? Do Spain and Paraguay have a double taxation treaty? | Yes. It was published in Spain’s official gazette (BOE) in July 2024.
+~ DNIT: personal income tax leaflet, capital income and gains
+~ Law 6380/2019, article 75 (non-residents)
+~ DNIT: General Resolution 35/2020
+~ InfoNegocios: transfer costs
+~ BOE-A-2024-15573: Spain-Paraguay treaty
+=== residencia
+@ paraguay-residency-property-investment | PARAGUAY RESIDENCY | BY BUYING PROPERTY
+S Paraguay residency by property investment (2026)
+T Paraguay residency by buying property: how much and how
+D How much you need to buy to apply for permanent residency, what does not count and what to do if you invest less.
+* The property route of the Investor Pass requires **from [[200000]]**.
+* A home **for your own use does not count**: it must be for renting out or appreciation.
+* If you invest less, you can apply for **temporary residency** through the general route.
+# How much | How much you need to invest
+Since April 2026, Paraguay has grouped its investment residencies under the **Paraguay Investor Pass**. There are four categories:
+| Category | Minimum | Business plan | Jobs
+| Property | [[200000]] | No | No
+| Productive | [[70000]] | Yes | 5 formal jobs
+| Tourism | [[150000]] | Yes | No
+| Financial | [[200000]], held for 2 years | No | No
+> MIC Resolution 283/2026. Information as of December 2026: confirm the requirements before investing, as they may change.
+# What counts | Which purchase counts and which does not
+- **Counts:** buying, developing or operating property to rent out or for appreciation.
+- **Does not count:** the home where you or your family will live.
+- **Initial payment:** at least 30% must be paid when you apply, with the rest backed by documents.
+- **Several properties:** firms handling these cases say you can reach the minimum by adding several together. Confirm it for your case before buying.
+# Steps | How the process works
+1. **Check that the purchase qualifies** before you sign it, not after.
+2. **Gather your documents:** passport, birth certificate, marital status and criminal record, all apostilled.
+3. **Apply for the investor certificate** at the Ministry of Industry and Commerce.
+4. **Apply for permanent residency** at the migration office. You must do this in person.
+5. **Receive your residency card** and then your Paraguayan ID card.
+> A partner law firm handles the process and EReal PY coordinates it. The decision always rests with the authorities.
+# If you invest less | If you invest less than [[200000]]
+You can still buy: you do not need to be a resident. And if you want to live in Paraguay, **temporary residency** requires no minimum investment. It is valid for up to 2 years, can be extended and is the step before permanent residency.
+You will find the routes, documents and stages on our [residency](pag:residencia) page.
+# Taxes | Residency is not the same as paying tax here
+Immigration residency lets you live in Paraguay. Where you pay tax depends on other rules, including those of the country you leave. Look into it before you move, not after.
+! Do not buy just for residency | An expensive or badly located property is still a bad purchase even if it gets you the card. First, the investment must make sense. Then, it can serve for residency.
+? How much property do I need to buy for Paraguay residency? | From [[200000]] in property to rent out or for appreciation, under the property category of the Investor Pass.
+? Does the home I will live in count? | No. The rule excludes property used exclusively for personal or family purposes.
+? Can I apply for residency without investing? | Yes, temporary residency through the general route, with your documents and criminal record in order.
+? Do I have to travel to Paraguay? | Yes. The residency application is made in person, even though the purchase can be signed remotely.
+~ Paraguay Residence: Investor Pass 2026, categories and amounts
+~ Legal Migration Paraguay: requirements of MIC Resolution 283/2026
+~ Golden Harbors: adding several properties together
+=== ciudades
+@ where-to-invest-paraguay-cities | WHERE TO INVEST | IN PARAGUAY?
+S Where to invest in Paraguay: Asunción, Encarnación or Ciudad del Este (2026)
+T Where to invest in Paraguay: Asunción, Greater Asunción, Encarnación or Ciudad del Este
+D Price per m², entry price and type of tenant in six cities, so you can choose according to your goal.
+* **Asunción** has the largest market and the easiest one for renting and selling.
+* **Luque, Fernando de la Mora and Limpio** let you get in with less money.
+* **Encarnación and Ciudad del Este** have their own demand, but a smaller market.
+# Comparison | The six cities in one table
+| City | Completed m² | Entry price in our portfolio | Who usually rents
+| Asunción | [[1630]] to [[2533]] | From [[53150]] | Professionals, companies and foreigners
+| Fernando de la Mora | [[1603]] | From [[42000]] | Families and people working in the capital
+| Luque | [[1571]] | From [[39200]] | Families and airport-related staff
+| Limpio | [[1362]] | From [[37200]] | Families looking for price and space
+| Encarnación | [[1906]] | From [[44500]] | Students, tourists and local workers
+| Ciudad del Este | [[1947]] | From [[44600]] | Trade, companies and students
+> Price per m² of recently completed apartments: EReal PY's own studies of InfoCasas listings (2026). The sample is small in Limpio and Ciudad del Este. “Entry price” is the full price of the cheapest unit we sell there, in December 2026.
+# Asunción | Asunción: the most liquid option
+It concentrates offices, embassies, clinics and universities. There are more tenants, but also more new buildings competing for them. The neighbourhood changes everything: see the [price per m² by neighbourhood](guia:m2).
+**It suits you if** this is your first purchase or you want to be able to sell more easily.
+# Greater Asunción | Luque, Fernando de la Mora and Limpio
+Next to the capital and cheaper per m². Fernando de la Mora is an established city. Luque has the international airport. Limpio is growing with gated communities and more green space.
+**It suits you if** your budget is smaller and you accept a more family-oriented, price-sensitive tenant.
+# Encarnación | Encarnación: river, beach and tourism
+Its waterfront and beaches on the Paraná attract tourists, especially in summer and at carnival. It is also a university city and a neighbour of Posadas, in Argentina.
+**It suits you if** you want to combine short stays in season with renting the rest of the year. Allow for slow months.
+# Ciudad del Este | Ciudad del Este: trade and the border
+It is the country’s great commercial hub, next to Brazil. Demand depends on cross-border trade, which rises and falls with the exchange rate.
+**It suits you if** you already have investments in the capital and want to spread the risk.
+# How to choose | How to choose with three questions
+1. **Rent out or resell?** For easy resale, a large market is better.
+2. **Long-term or short-term?** Short-term needs tourism or business nearby. See [which one suits you](guia:temporal).
+3. **One purchase or several?** With two or more, spreading them across cities reduces the risk.
+! Cheaper is not better | A cheap m² in an area where nobody rents works out expensive. Before buying, check how many similar apartments are rented nearby and at what price.
+? What is the best city to invest in Paraguay? | For a first purchase, Asunción is usually the simplest option: it has more tenants and more buyers. The other cities fit depending on budget and type of rental.
+? Where is it cheapest to buy an apartment? | Of the six cities in this guide, Limpio has the lowest price per completed m², at [[1362]], followed by Luque, at [[1571]].
+? Is Encarnación worth investing in? | It can fit if you are after tourism and the summer season, allowing for months of lower demand.
+? How much money do I need to start? | Our portfolio has off-plan apartments from [[37200]], paid with a down payment and instalments during construction.
+~ EReal PY: own studies of InfoCasas listings (2026)
+~ EReal PY: project portfolio (Dec 2026)
+=== temporal
+@ short-term-or-long-term-rental-paraguay | SHORT-TERM RENTAL | OR LONG-TERM?
+S Airbnb or long-term rental in Paraguay: which is better (2026)
+T Short-term or long-term rental in Paraguay: which one suits you
+D How much occupancy an Airbnb-style rental needs to beat a fixed tenant, and which permits to look at.
+* Short-term **earns more per night**, but costs more and takes more work.
+* At [[50]] a night, it needs **74% occupancy** to match a tenant paying [[750]] a month.
+* Before buying, read the **building rules**: some forbid it.
+# Comparison | The two options side by side
+| | Short-term | Long-term
+| Income | Variable, depending on the season | Fixed every month
+| Management | Bookings, cleaning and keys | One contract and one payment
+| Utilities and internet | You pay them | The tenant pays them
+| Furniture | Essential | Optional
+| VAT on the rent | 10% | 5% if purely residential
+| Own use | You can block dates | No
+# Break-even point | How much occupancy it takes
+We compare it with a fixed tenant paying [[750]] a month. With one empty month and 8% management, that leaves [[7590]] a year before tax. To earn the same, short-term needs:
+| Price per night | Nights per year | Occupancy
+| [[40]] | 335 | 92%
+| [[50]] | 268 | 74%
+| [[60]] | 224 | 61%
+| [[70]] | 192 | 53%
+> Example by EReal PY. It assumes platform, management and cleaning take 30% of income, and that utilities, internet and replacements cost [[150]] a month. Swap in your own figures.
+The conclusion: short-term wins if your apartment can charge [[60]] or more a night for much of the year. Below that, a fixed tenant usually leaves the same with less work.
+# Permits | Which permits to look at
+- **Condominium rules.** Some buildings limit or forbid Airbnb-style platforms. Ask for the rules before buying.
+- **Tourism registry.** Registering the property in the National Tourism Registry, run by Senatur, is compulsory. Foreigners are asked for a Paraguayan ID card.
+- **Taxes.** Short-term rental is taxed too. See the [tax guide](guia:impuestos).
+# Which to choose | Which one suits you
+**Short-term,** if the apartment is close to offices, clinics, shopping centres or the waterfront, the building allows it and you have someone to manage it there.
+**Long-term,** if you live far away, have no Paraguayan ID card, want predictable income or this is your first investment.
+**Mixed,** if you are in a seasonal city such as Encarnación: summer by the night and the rest of the year by the month.
+! Buy with the worst case in mind | Do the sums with long-term rent. If they work, short-term is a bonus. If they only work with perfect Airbnb occupancy, the risk is high.
+? Is Airbnb allowed in Paraguay? | Yes, but the building rules may forbid it, and registering the property in the National Tourism Registry is compulsory. Foreigners are asked for a Paraguayan ID card.
+? Which earns more, Airbnb or a fixed rental? | It depends on the nightly price and occupancy. At [[50]] a night you need 74% occupancy to match a fixed rent of [[750]] a month.
+? Can I manage it from another country? | Yes, with a management company in the city. Its commission for short-term is considerably higher than for long-term.
+? Can I use the apartment myself? | With short-term rental you can block dates for yourself. With a fixed tenant, no.
+~ InfoNegocios: condominium rules and short-term rental
+~ La Nación: registration of alternative tourist accommodation
+~ EReal PY: own calculation (Dec 2026)
+=== financiacion
+@ financing-apartment-paraguay-instalments-mortgage | INSTALMENTS OR MORTGAGE | IN PARAGUAY?
+S Financing an apartment in Paraguay: instalments or mortgage (2026)
+T How to finance an apartment in Paraguay: instalments, mortgage or cash
+D How developer instalments work, what a bank charges and what options a foreigner has.
+* Most foreign investors use the **developer’s instalments**, with no bank involved.
+* Mortgages are expensive: in August 2026 they averaged **9.27% in guaraníes** and **8.81% in dollars**.
+* For most loans, the bank asks for **residency in Paraguay**.
+# Options | The three ways to pay
+| | Developer instalments | Mortgage | Cash
+| Used for | Off-plan apartments | Completed apartments | Either
+| Down payment | 15% to 50% in our portfolio | 20% or more | All of it
+| Interest | Ask if there is an adjustment | Around 9% | None
+| Residency | Not needed | Usually required | Not needed
+| Advantage | You pay gradually | You move in sooner | Better price when negotiating
+# Instalments | How off-plan instalments work
+You make a down payment, then pay instalments during construction and, in some projects, a share when you receive the keys. Example with a [[60000]] apartment:
+- 20% down payment: [[12000]].
+- 30 instalments of [[1200]], adding up to 60%: [[36000]].
+- At handover, 20%: [[12000]].
+> Fictional example to explain the system. Each developer has its own plan: you can see it on [each project page](pag:comprar).
+Always ask whether the instalment is fixed or adjusted by an index, what happens if you are late with a payment and whether you can pay ahead.
+# Mortgage | What a mortgage costs
+At 8.81% in dollars over 20 years, every [[70000]] borrowed costs about [[621]] a month. Rates move fast: in July the dollar average was 6.32%. Rent of [[750]] would cover the payment but leaves little room for empty months, management and tax.
+For an investor, this means borrowing at these rates barely improves the return. It makes more sense for someone buying their own home.
+# Foreigners | What a foreigner can apply for
+- **Non-resident:** the usual route is developer instalments or funds from home.
+- **Resident:** can apply for credit with proven income. Each bank sets its own terms.
+- **Public programmes:** the first-home loan from Banco Nacional de Fomento requires foreigners to have permanent residency and a Paraguayan ID card, and it has an income cap.
+# Currency | Watch the currency
+Almost all apartments are sold in dollars. If you earn in euros or another currency, your instalment rises or falls with the exchange rate. Leave a margin and do not commit all your savings to the down payment.
+! The sum to do before reserving | Add up what is left to pay until handover and divide it by the months remaining. If that figure is more than you comfortably save each month, look for a smaller apartment.
+? Can a foreigner get a mortgage in Paraguay? | Without residency it is difficult. With residency and proven income you can apply, subject to each bank’s terms.
+? What are mortgage rates in Paraguay? | In August 2026, the average for housing was 9.27% in guaraníes and 8.81% in dollars.
+? Do off-plan instalments carry interest? | It depends on the developer. Some keep them fixed and others adjust them by an index. It must be in the contract.
+? How much money do I need to start? | The amount of the down payment. For a [[60000]] apartment with 20% down, [[12000]].
+~ Ahendu: mortgages in Paraguay 2026, with central bank data
+~ Banco Nacional de Fomento: Mi Primera Vivienda
+~ EReal PY: payment plans in its portfolio (Dec 2026)

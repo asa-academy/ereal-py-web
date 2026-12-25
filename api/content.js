@@ -10,7 +10,7 @@ export async function GET() {
     blobs.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
     const r = await fetch(blobs[0].url, { cache: "no-store" });
     const data = await r.json();
-    return json(data, 200, { "cache-control": "public, s-maxage=30, stale-while-revalidate=86400" });
+    return json(data, 200, { "cache-control": "no-cache" });
   } catch (e) {
     return json({ error: String(e && e.message || e) }, 500);
   }

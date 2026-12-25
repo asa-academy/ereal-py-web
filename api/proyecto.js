@@ -120,7 +120,7 @@ function ficha(p, todos, actualizado) {
   if (pago) faq.push([`¿Cómo se paga?`, `Con un ${en} % de entrada, ${cu} cuotas durante la obra${ce ? ` y un ${dec(ce)} % a la entrega` : " y sin pago final"}.`]);
   if (p.entrega) faq.push([`¿Cuándo se entrega ${nom}?`, p.mesesFijos ? `La entrega estimada es ${p.mesesEntrega} meses después del pago.` : `La entrega está prevista para el ${entrega(p.entrega)}. ${obra ? "Estado de la obra: " + obra.replace(/^./, (c) => c.toLowerCase()) + "." : ""} Es una fecha estimada por la desarrolladora.`]);
   if (p.alquilerTemporal) faq.push(["¿Se puede alquilar por Airbnb?", p.alquilerTemporal === "Sí" ? "Sí, el proyecto permite el alquiler temporal. También se puede alquilar a largo plazo." : "No, el proyecto no permite el alquiler temporal. Sí se puede alquilar a largo plazo."]);
-  faq.push(["¿Puedo comprar sin viajar a Paraguay?", "Sí. Se hace con un poder notarial a favor de un representante. Te explicamos cómo otorgarlo desde tu país y quién firma por ti."]);
+  faq.push(["¿Puedo comprar sin viajar a Paraguay?", "Sí. Compras con tu pasaporte, sin pisar el país: los documentos de la desarrolladora se firman por DocuSign. Te acompañamos en cada paso."]);
   faq.push(["¿Qué gastos hay además del precio?", "Escribanía, impuestos y registro. Te damos la cifra estimada de tu unidad antes de reservar."]);
 
   const fotos = (p.fotos || []).length ? p.fotos : ["/linen.jpg"];

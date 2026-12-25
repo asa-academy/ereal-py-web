@@ -166,7 +166,6 @@ const CMP = [
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
   ["contraEntrega", "Pago a la entrega (% del precio) · vacío = sin pago final", "number", "", "Vacío = se termina de pagar con la última cuota"],
   ["estadoObra", "Estado de la obra", "select:,En obra,Sin empezar", ""],
-  ["avance", "Avance de obra (%)", "number", "", "Ej.: 35"],
   ["inicioObra", "Mes de inicio de obra", "month", "", ""],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
   ["fideicomiso", "Fideicomiso (garantía: el terreno y la obra protegen a los compradores · administración: el dinero se usa solo para la obra)", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
@@ -337,12 +336,11 @@ function open(id) {
   fillDatalists(p); renderMap(p); syncObra(); svcPaint(p); $("#svc-go").onclick = () => fetchServices(p, true);
 }
 
-// Estado de la obra: «En obra» pide el % de avance; «Sin empezar» pide el mes de inicio
+// Estado de la obra: «Sin empezar» pide el mes de inicio
 function syncObra() {
   const sel = $('[data-f="estadoObra"]'); if (!sel) return;
   const show = () => {
-    const v = sel.value, av = $('[data-f="avance"]')?.closest("label"), ini = $('[data-f="inicioObra"]')?.closest("label");
-    if (av) av.hidden = v === "Sin empezar";
+    const v = sel.value, ini = $('[data-f="inicioObra"]')?.closest("label");
     if (ini) ini.hidden = v !== "Sin empezar";
   };
   sel.addEventListener("change", show); show();

@@ -326,7 +326,7 @@
     { g: "Obra e entrega", k: "avance", label: "Andamento da obra", type: "text", fn: (p) => {
       const MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
       if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Início da obra: " + MES[Number(m[2]) - 1] + " " + m[1] : "Obra não iniciada", calc: false }; }
-      return { v: num(p.avance) != null ? "Em obras · " + num(p.avance).toLocaleString("pt-BR") + " % concluído" : "", calc: false };
+      return { v: p.estadoObra === "Em obras" ? "Em construção" : "", calc: false };
     } },
     { g: "Obra e entrega", k: "unidades", label: "Unidades totais", type: "text" },
     { g: "Obra e entrega", k: "disponibles", label: "Unidades disponíveis", type: "num" },

@@ -326,7 +326,7 @@
     { g: "Travaux et livraison", k: "avance", label: "État des travaux", type: "text", fn: (p) => {
       const MES = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
       if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Début des travaux : " + MES[Number(m[2]) - 1] + " " + m[1] : "Travaux non commencés", calc: false }; }
-      return { v: num(p.avance) != null ? "En travaux · " + num(p.avance).toLocaleString("fr-FR") + " % d'avancement" : "", calc: false };
+      return { v: p.estadoObra === "En travaux" ? "En construction" : "", calc: false };
     } },
     { g: "Travaux et livraison", k: "unidades", label: "Lots au total", type: "text" },
     { g: "Travaux et livraison", k: "disponibles", label: "Lots disponibles", type: "num" },

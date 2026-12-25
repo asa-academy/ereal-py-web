@@ -50,7 +50,7 @@ function ficha(p, todos, actualizado) {
   const P = n(p.precio), uds = casa(p) ? "casas" : "departamentos", url = `${WEB}/proyectos/${slug}`;
   const obra = p.estadoObra === "Sin empezar"
     ? (() => { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return m ? `Inicio previsto en ${MES[m[2] - 1]} de ${m[1]}` : "Sin empezar"; })()
-    : n(p.avance) != null ? `En obra, ${dec(p.avance)} % de avance` : p.estadoObra || "";
+    : p.estadoObra === "En obra" ? "En construcción" : "";
   const tipos = TIPOS.map(([k, t]) => [t, (p.tipos || {})[k]]).filter(([, t]) => t && n(t.precio) && n(t.disp) !== 0);
   const ex = String(p.expensas || "").trim();
   const total = n(p.unidades);

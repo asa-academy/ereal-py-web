@@ -27,10 +27,12 @@ export async function GET(request) {
     }
   } catch { partial = true; }
   try {
-    const html = await (await fetch(origin + "/blog", { cache: "no-store" })).text();
-    const posts = new Set([...html.matchAll(/href="(\/blog\/[a-z0-9-]+)"/g)].map((m) => m[1]));
-    urls.push(`<url><loc>${esc(origin + "/blog")}</loc></url>`);
-    for (const p of posts) urls.push(`<url><loc>${esc(origin + p)}</loc></url>`);
+    for (const l of ["", ...LANGS]) {
+      const base = (l ? "/" + l : "") + "/blog";
+      const html = await (await fetch(origin + base, { cache: "no-store" })).text();
+      const posts = new Set([...html.matchAll(/href="((?:\/[a-z]{2})?\/blog\/[a-z0-9-]+)"/g)].map((m) => m[1]).filter((p) => p.startsWith(base + "/")));
+      for (const p of [base, ...posts]) urls.push(`<url><loc>${esc(origin + p)}</loc></url>`);
+    }
   } catch { partial = true; }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
   return new Response(xml, { headers: {

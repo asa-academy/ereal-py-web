@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=59">
 <link rel="stylesheet" href="/agenda.css?v=4">
+<link rel="stylesheet" href="/blog/blog.css?v=1">
 <script src="/medicion.js?v=1" defer></script>
 <link rel="alternate" hreflang="es" href="https://ereal-py-web.vercel.app/" data-i18n>
 <link rel="alternate" hreflang="ca" href="https://ereal-py-web.vercel.app/ca/" data-i18n>
@@ -42,6 +43,7 @@
     </a>
     <nav class="nav" id="nav">
       <a href="/fr/comprar" class="nav__cta">Investissements immobiliers</a> <a href="/fr/comparar">Comparer</a> <a href="/fr/residencia">Résidence</a> <a href="/fr/empresa">Société</a> <a href="/fr/sobre-ereal-py">À propos d'EReal PY</a> <a href="/fr/agendar" class="nav__agenda">Appel diagnostic gratuit</a>
+    <div class="navBlog" translate="no"><a href="/fr/blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.5 9h6M7.5 12.5h6M7.5 16h3.5"/></svg>Blog</a></div>
     <div class="nav__langs" translate="no"><a href="/" hreflang="es" lang="es" title="Español" data-lang-link>ES</a><a href="/ca/" hreflang="ca" lang="ca" title="Català" data-lang-link>CA</a><a href="/pt/" hreflang="pt" lang="pt" title="Português" data-lang-link>PT</a><a href="/en/" hreflang="en" lang="en" title="English" data-lang-link>EN</a><a href="/de/" hreflang="de" lang="de" title="Deutsch" data-lang-link>DE</a><b>FR</b></div></nav>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -104,6 +106,9 @@
   </div>
   <div data-agenda-widget></div>
 </div></section>
+
+<!-- BLOG: últimas noticias (blog/portada.js) -->
+<section class="bHome" id="blogHome" translate="no" hidden></section>
 
 <!-- ZONAS -->
 <section class="sec sec--big cities" id="zonas">
@@ -181,6 +186,7 @@
 
 <script src="/fr/common.js?v=56"></script>
 <script src="/fr/tg.js?v=56"></script>
+<script src="/blog/portada.js?v=2"></script>
 <script src="/fr/script.js?v=58"></script>
 <script src="/fr/agenda.js?v=3"></script>
 <script src="/fr/i18n-data.js"></script>

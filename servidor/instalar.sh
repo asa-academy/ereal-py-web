@@ -74,6 +74,25 @@ if [ -f /srv/crm/privado/crm.env ]; then
   else m="$m | ERROR en la copia del CRM: $(echo "$c" | grep -m1 -o 'Error: .*' | cut -c1-120)"; fi
   rm -rf $T
 fi
+# Copia fuera del servidor: repositorio privado de GitHub. «main» es la última y hay una rama por día de la semana (7 días).
+export GIT_SSH_COMMAND="ssh -i /root/.copias/copias_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=/root/.copias/known_hosts -o StrictHostKeyChecking=yes -o ConnectTimeout=20"
+github() {
+  set -e
+  local G=/srv/ereal/copias-github
+  install -d -m 700 $G; cd $G
+  [ -d .git ] || git init -q -b main
+  rm -rf datos crm; cp -a /srv/ereal/datos datos
+  rsync -a --delete --max-size=95m $D/archivos/ archivos/
+  if [ -d $D/crm ]; then cp -a $D/crm crm; gunzip -f crm/crm.json.gz; fi
+  printf 'Copia automática de EReal PY (%s).\n\n- datos: contenido de la web\n- archivos: fotos, presentaciones y brochures\n- crm: tablas, usuarios y documentos del CRM\n\nLa rama main es la última copia; dia-1 (lunes) a dia-7 (domingo) guardan la última semana.\n' "$(date '+%F %T')" > LEEME.md
+  git add -A
+  local c; c=$(git -c user.name="Servidor EReal PY" -c user.email=servidor@erealpy.com commit-tree -m "Copia $(date +%F)" "$(git write-tree)")
+  git update-ref refs/heads/main $c
+  timeout 1500 git push -q -f git@github.com:asa-academy/ereal-copias.git $c:refs/heads/main $c:refs/heads/dia-$(date +%u)
+  git ls-files | wc -l
+}
+set +e; g=$(set -e; github 2>&1); r=$?; set -e
+if [ $r = 0 ]; then m="$m | GitHub: OK, $(echo "$g" | tail -1) archivos"; else m="$m | ERROR en la copia de GitHub: $(echo "$g" | grep -v '^$' | head -2 | tr '\n' ' ' | cut -c1-200)"; fi
 echo "$(date '+%F %T') $m" > $E
 ls -d /srv/ereal/copias/20* | head -n -14 | xargs -r rm -rf
 E
@@ -88,6 +107,10 @@ github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okW
 E
 chown crm:crm $C/.ssh/known_hosts
 install -m 644 $C/.ssh/id_ed25519.pub $R/estado/crm-llave-publica.txt
+# Llave propia para escribir solo en el repositorio de copias
+install -d -m 700 /root/.copias; cp $C/.ssh/known_hosts /root/.copias/known_hosts
+[ -f /root/.copias/copias_ed25519 ] || ssh-keygen -q -t ed25519 -N "" -C "servidor-ovh-copias" -f /root/.copias/copias_ed25519
+chmod 600 /root/.copias/copias_ed25519; install -m 644 /root/.copias/copias_ed25519.pub $R/estado/copias-llave-publica.txt
 cat > /etc/systemd/system/ereal-crm.service <<E
 [Unit]
 Description=CRM de EReal PY
@@ -155,4 +178,4 @@ systemctl enable --now ereal-api ereal-actualizar.timer ereal-copia.timer
 systemctl enable ereal-crm; systemctl enable --now ereal-crm-actualizar.timer ereal-crm-seguimiento-ventas.timer ereal-crm-task-automations.timer
 systemctl restart ereal-api; systemctl enable caddy; systemctl restart caddy
 systemctl start --no-block ereal-copia.service
-# revisión de copias: 3
+# revisión de copias: 4

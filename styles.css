@@ -751,3 +751,5 @@ h1,h2,h3{letter-spacing:-.01em}
 @media (max-width:960px){.nav .nav__cta{order:-2}.navBlog{order:-1;display:block}.nav .navBlog a{display:flex;justify-content:center;background:var(--navy)!important;color:#fff!important;border:0;padding:13px 34px;margin:2px 0 8px}}
 /* Alemán y francés: palabras muy largas en el título del vídeo; en móvil la letra se ajusta al ancho */
 @media (max-width:430px){html:lang(de) .topImage h2,html:lang(fr) .topImage h2{font-size:min(34px,7.6vw)}}
+@media (max-width:960px){.finder{align-items:stretch}}
+@media (max-width:640px){.listing__tools{flex-wrap:wrap;gap:10px 14px;width:100%}.listing__tools select{flex:1 1 180px;min-width:0;max-width:100%}}

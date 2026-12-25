@@ -46,3 +46,5 @@
 @media (max-width:1000px){.fi .pd__grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.fBtns .fBtn{width:100%}.fKpi{grid-template-columns:repeat(2,1fr)}.fPago,.fi .amen,.fCerca{grid-template-columns:1fr}.fTab--d th{width:42%}.fTab th,.fTab td{padding:11px 12px}}
 @media (max-width:760px){.fScroll .fTab{font-size:14px}.fScroll .fTab th,.fScroll .fTab td{padding:11px 7px}.fScroll .fTab th:first-child,.fScroll .fTab td:first-child{padding-left:12px}}
+.fScroll .fTab thead th{white-space:nowrap}
+@media (max-width:760px){.fScroll .fTab thead th{font-size:12px}}

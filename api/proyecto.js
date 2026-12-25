@@ -142,7 +142,7 @@ function ficha(p, todos, actualizado) {
         ${pres ? `<p class="fBtns" style="margin:0 0 22px!important"><a class="fBtn" href="${pres}">Ver presentación y recorrido 3D</a></p>` : ""}
         <p class="fIntro">${intro}</p>${p.resumen ? `<p>${esc(primero(p.resumen))}</p>` : ""}
         <h2 class="pd__sub" id="datos">Datos del proyecto</h2><table class="fTab fTab--d"><tbody>${datosTabla.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
-        ${tipos.length ? `<h2 class="pd__sub" id="precios">Precios por tipología</h2><div class="fScroll"><table class="fTab"><thead><tr><th>Tipología</th><th>Superficie desde</th><th>Precio desde</th><th>Disponibles</th></tr></thead><tbody>${tipos.map(([t, x]) => `<tr><td><b>${t}</b></td><td>${x.m2 ? dec(x.m2, 2) + " m²" : "—"}</td><td class="fNo">${money(x.precio)}</td><td>${n(x.disp) ?? "—"}</td></tr>`).join("")}</tbody></table></div>` : ""}
+        ${tipos.length ? `<h2 class="pd__sub" id="precios">Precios por tipología</h2><div class="fScroll"><table class="fTab"><thead><tr><th>Tipología</th><th>m² desde</th><th>Precio desde</th><th>Disponibles</th></tr></thead><tbody>${tipos.map(([t, x]) => `<tr><td><b>${t}</b></td><td>${x.m2 ? dec(x.m2, 2) + " m²" : "—"}</td><td class="fNo">${money(x.precio)}</td><td>${n(x.disp) ?? "—"}</td></tr>`).join("")}</tbody></table></div>` : ""}
         ${pago}${renta}
         ${am.length ? `<h2 class="pd__sub" id="amenities">Amenities</h2>${E.amenHTML(p)}` : ""}
         ${zona}

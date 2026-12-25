@@ -1,5 +1,8 @@
 // Galería de la ficha de proyecto (el contenido ya viene escrito desde el servidor)
 (() => {
+  const y = document.getElementById("y"); if (y) y.textContent = new Date().getFullYear();
+  const nav = document.getElementById("nav"), bg = document.getElementById("burger");
+  if (bg) bg.addEventListener("click", () => bg.setAttribute("aria-expanded", nav.classList.toggle("open")));
   const st = document.getElementById("gal-stage"); if (!st) return;
   const im = [...st.querySelectorAll("img")], th = [...document.querySelectorAll("#gal-thumbs button")], ct = document.getElementById("gal-count");
   if (im.length < 2) return;

@@ -1,5 +1,5 @@
 {
- "% al año, objetivo del BCP) hasta la fecha de entrega, que es cuando empieza a cobrarse.": "% pro Jahr, Ziel der BCP) bis zum Übergabedatum, ab dem sie vereinnahmt wird.",
+ "% al año, objetivo del BCP, hasta la fecha de entrega, que es cuando empieza a cobrarse.": "% pro Jahr, Ziel der BCP, bis zum Übergabedatum, ab dem sie vereinnahmt wird.",
  "% de gastos de compra a la inversión.": "% Kaufnebenkosten zur Investition.",
  "% de gestión del alquiler,": "% Mietverwaltung,",
  "% del valor para impuesto inmobiliario y mantenimiento, y suma un": "% des Werts für Grundsteuer und Instandhaltung ab und addiert",
@@ -9,7 +9,7 @@
  "1 dormitorio": "1 Schlafzimmer",
  "2 dormitorios": "2 Schlafzimmer",
  "3 dormitorios": "3 Schlafzimmer",
- "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (": "<b>Miete:</b> Median der Langzeitmiete dieses Wohnungstyps in der Gegend, an die Inflation angepasst (",
+ "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con una inflación del": "<b>Miete:</b> Median der Langzeitmiete dieses Wohnungstyps in der Gegend, fortgeschrieben mit einer Inflation von",
  "<b>Informe comparativo de inversión</b>": "<b>Vergleichsbericht zur Investition</b>",
  "<b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).": "<b>Wertsteigerung:</b> geschätzter Wert bei Übergabe abzüglich Kaufpreis (ohne Abzug von Wiederverkaufskosten).",
  "<b>Rentabilidad neta del alquiler:</b> descuenta": "<b>Nettomietrendite:</b> zieht",

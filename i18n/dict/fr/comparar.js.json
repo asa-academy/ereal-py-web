@@ -1,5 +1,5 @@
 {
- "% al año, objetivo del BCP) hasta la fecha de entrega, que es cuando empieza a cobrarse.": "% par an, objectif de la BCP) jusqu'à la date de livraison, moment où il commence à être perçu.",
+ "% al año, objetivo del BCP, hasta la fecha de entrega, que es cuando empieza a cobrarse.": "% par an, objectif de la BCP, jusqu'à la date de livraison, moment où il commence à être perçu.",
  "% de gastos de compra a la inversión.": "% de frais d'achat à l'investissement.",
  "% de gestión del alquiler,": "% de gestion locative,",
  "% del valor para impuesto inmobiliario y mantenimiento, y suma un": "% de la valeur pour la taxe foncière et l'entretien, et ajoute",
@@ -9,7 +9,7 @@
  "1 dormitorio": "1 chambre",
  "2 dormitorios": "2 chambres",
  "3 dormitorios": "3 chambres",
- "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (": "<b>Loyer :</b> loyer médian de longue durée pour cette typologie dans la zone, actualisé selon l'inflation (",
+ "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con una inflación del": "<b>Loyer :</b> loyer médian de longue durée pour cette typologie dans la zone, actualisé selon une inflation de",
  "<b>Informe comparativo de inversión</b>": "<b>Rapport comparatif d'investissement</b>",
  "<b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).": "<b>Plus-value :</b> valeur estimée à la livraison moins le prix d'achat (sans déduire les frais de revente).",
  "<b>Rentabilidad neta del alquiler:</b> descuenta": "<b>Rentabilité locative nette :</b> déduit",

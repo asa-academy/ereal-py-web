@@ -149,7 +149,7 @@
       <ul>
         <li><b>Wert bei Übergabe:</b> m²-Preis kürzlich fertiggestellter Wohnungen (neu oder unter 5 Jahre alt) desselben Segments und Typs in der Gegend, plus ein Neubauaufschlag (standardmäßig ${A.prima} %) für bessere Ausstattung und Gemeinschaftsflächen, fortgeschrieben mit dem geschätzten jährlichen Anstieg bis zur Übergabe (standardmäßig 4,5 %: Inflationsziel der BCP von 3,5 % plus reales Wachstum der Gegend).</li>
         <li><b>Wertsteigerung:</b> geschätzter Wert bei Übergabe abzüglich Kaufpreis (ohne Abzug von Wiederverkaufskosten).</li>
-        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("de-DE")} % pro Jahr, Ziel der BCP) bis zum Übergabedatum, ab dem sie vereinnahmt wird.</li>
+        <li><b>Miete:</b> Median der Langzeitmiete dieses Wohnungstyps in der Gegend, fortgeschrieben mit einer Inflation von ${(A.ipc * 100).toLocaleString("de-DE")} % pro Jahr, Ziel der BCP, bis zum Übergabedatum, ab dem sie vereinnahmt wird.</li>
         <li><b>Nettomietrendite:</b> zieht ${A.vacancia} Monat Leerstand pro Jahr, ${A.admin ? A.admin * 100 + " % Mietverwaltung, " : ""}${(A.impMant * 100).toLocaleString("de-DE")} % des Werts für Grundsteuer und Instandhaltung ab und addiert ${A.gastosCompra * 100} % Kaufnebenkosten zur Investition.</li>
         <li><b>Gesamtrendite:</b> Nettomiete plus der geschätzte jährliche Anstieg in der Gegend.</li>
       </ul>

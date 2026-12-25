@@ -149,7 +149,7 @@
       <ul>
         <li><b>Valor a la entrega:</b> m² de pisos terminados recientes (a estrenar o de menos de 5 años) del mismo segmento y tipología en la zona, más una prima de obra nueva (por defecto ${A.prima} %) por mejores calidades y amenities, actualizado con la subida anual estimada hasta la entrega (por defecto 4,5 %: inflación objetivo del BCP del 3,5 % más el crecimiento real de la zona).</li>
         <li><b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).</li>
-        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("es-ES")} % al año, objetivo del BCP) hasta la fecha de entrega, que es cuando empieza a cobrarse.</li>
+        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con una inflación del ${(A.ipc * 100).toLocaleString("es-ES")} % al año, objetivo del BCP, hasta la fecha de entrega, que es cuando empieza a cobrarse.</li>
         <li><b>Rentabilidad neta del alquiler:</b> descuenta ${A.vacancia} mes sin inquilino al año, ${A.admin ? A.admin * 100 + " % de gestión del alquiler, " : ""}${(A.impMant * 100).toLocaleString("es-ES")} % del valor para impuesto inmobiliario y mantenimiento, y suma un ${A.gastosCompra * 100} % de gastos de compra a la inversión.</li>
         <li><b>Rentabilidad total:</b> renta neta más la subida anual estimada de la zona.</li>
       </ul>

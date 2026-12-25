@@ -149,7 +149,7 @@
       <ul>
         <li><b>Valor a l'entrega:</b> m² de pisos acabats recents (a estrenar o de menys de 5 anys) del mateix segment i tipologia a la zona, més una prima d'obra nova (per defecte ${A.prima} %) per millors qualitats i serveis comuns, actualitzat amb la pujada anual estimada fins a l'entrega (per defecte 4,5 %: inflació objectiu del BCP del 3,5 % més el creixement real de la zona).</li>
         <li><b>Plusvàlua:</b> valor estimat a l'entrega menys el preu de compra (sense descomptar despeses de revenda).</li>
-        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("ca-ES")} % anual, objectiu del BCP) fins a la data d'entrega, que és quan es comença a cobrar.</li>
+        <li><b>Lloguer:</b> lloguer medià de llarga durada d'aquesta tipologia a la zona, actualitzat amb una inflació del ${(A.ipc * 100).toLocaleString("ca-ES")} % anual, objectiu del BCP, fins a la data d'entrega, que és quan es comença a cobrar.</li>
         <li><b>Rendibilitat neta del lloguer:</b> descompta ${A.vacancia} mes sense llogater a l'any, ${A.admin ? A.admin * 100 + " % de gestió del lloguer, " : ""}${(A.impMant * 100).toLocaleString("ca-ES")} % del valor per a impost immobiliari i manteniment, i suma un ${A.gastosCompra * 100} % de despeses de compra a la inversió.</li>
         <li><b>Rendibilitat total:</b> renda neta més la pujada anual estimada de la zona.</li>
       </ul>

@@ -149,7 +149,7 @@
       <ul>
         <li><b>Valor na entrega:</b> m² de apartamentos prontos recentes (novos ou com menos de 5 anos) do mesmo segmento e tipologia na região, mais um prêmio de imóvel novo (por padrão ${A.prima} %) por melhores acabamentos e áreas comuns, atualizado com a alta anual estimada até a entrega (por padrão 4,5 %: meta de inflação do BCP de 3,5 % mais o crescimento real da região).</li>
         <li><b>Valorização:</b> valor estimado na entrega menos o preço de compra (sem descontar custos de revenda).</li>
-        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("pt-BR")} % ao ano, meta do BCP) até a data de entrega, que é quando começa a ser recebido.</li>
+        <li><b>Aluguel:</b> aluguel mediano de longa duração dessa tipologia na zona, atualizado por uma inflação de ${(A.ipc * 100).toLocaleString("pt-BR")} % ao ano, meta do BCP, até a data de entrega, que é quando começa a ser recebido.</li>
         <li><b>Rentabilidade líquida do aluguel:</b> desconta ${A.vacancia} mês sem inquilino por ano, ${A.admin ? A.admin * 100 + " % de administração do aluguel, " : ""}${(A.impMant * 100).toLocaleString("pt-BR")} % do valor para imposto predial e manutenção, e soma ${A.gastosCompra * 100} % de custos de compra ao investimento.</li>
         <li><b>Rentabilidade total:</b> renda líquida mais a alta anual estimada da região.</li>
       </ul>

@@ -149,7 +149,7 @@
       <ul>
         <li><b>Value at handover:</b> m² price of recently completed apartments (brand new or under 5 years old) of the same segment and unit type in the area, plus a new-build premium (by default ${A.prima} %) for better finishes and amenities, updated with the estimated annual rise up to handover (4.5% by default: the BCP's 3.5% inflation target plus the area's real growth).</li>
         <li><b>Capital gain:</b> estimated value at handover minus the purchase price (without deducting resale costs).</li>
-        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("en-GB")} % a year, the BCP's target) up to the handover date, which is when you start collecting it.</li>
+        <li><b>Rent:</b> median long-term rent for that unit type in the area, updated for inflation of ${(A.ipc * 100).toLocaleString("en-GB")} % a year, the BCP's target, up to the handover date, which is when you start collecting it.</li>
         <li><b>Net rental yield:</b> deducts ${A.vacancia} month without a tenant per year, ${A.admin ? A.admin * 100 + " % rental management, " : ""}${(A.impMant * 100).toLocaleString("en-GB")} % of the value for property tax and maintenance, and adds ${A.gastosCompra * 100} % purchase costs to the investment.</li>
         <li><b>Total return:</b> net rent plus the estimated annual rise in the area.</li>
       </ul>

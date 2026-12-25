@@ -149,7 +149,7 @@
       <ul>
         <li><b>Valeur à la livraison :</b> prix au m² des appartements récemment livrés (neufs ou de moins de 5 ans) du même segment et de la même typologie dans la zone, plus une prime pour le neuf (par défaut ${A.prima} %) pour de meilleures finitions et équipements, actualisé avec la hausse annuelle estimée jusqu'à la livraison (4,5 % par défaut : objectif d'inflation de la BCP de 3,5 % plus la croissance réelle de la zone).</li>
         <li><b>Plus-value :</b> valeur estimée à la livraison moins le prix d'achat (sans déduire les frais de revente).</li>
-        <li><b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (${(A.ipc * 100).toLocaleString("fr-FR")} % par an, objectif de la BCP) jusqu'à la date de livraison, moment où il commence à être perçu.</li>
+        <li><b>Loyer :</b> loyer médian de longue durée pour cette typologie dans la zone, actualisé selon une inflation de ${(A.ipc * 100).toLocaleString("fr-FR")} % par an, objectif de la BCP, jusqu'à la date de livraison, moment où il commence à être perçu.</li>
         <li><b>Rentabilité locative nette :</b> déduit ${A.vacancia} mois sans locataire par an, ${A.admin ? A.admin * 100 + " % de gestion locative, " : ""}${(A.impMant * 100).toLocaleString("fr-FR")} % de la valeur pour la taxe foncière et l'entretien, et ajoute ${A.gastosCompra * 100} % de frais d'achat à l'investissement.</li>
         <li><b>Rentabilité totale :</b> revenu net plus la hausse annuelle estimée de la zone.</li>
       </ul>

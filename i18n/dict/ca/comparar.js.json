@@ -1,5 +1,5 @@
 {
- "% al año, objetivo del BCP) hasta la fecha de entrega, que es cuando empieza a cobrarse.": "% anual, objectiu del BCP) fins a la data d'entrega, que és quan es comença a cobrar.",
+ "% al año, objetivo del BCP, hasta la fecha de entrega, que es cuando empieza a cobrarse.": "% anual, objectiu del BCP, fins a la data d'entrega, que és quan es comença a cobrar.",
  "% de gastos de compra a la inversión.": "% de despeses de compra a la inversió.",
  "% de gestión del alquiler,": "% de gestió del lloguer,",
  "% del valor para impuesto inmobiliario y mantenimiento, y suma un": "% del valor per a impost immobiliari i manteniment, i suma un",
@@ -9,7 +9,7 @@
  "1 dormitorio": "1 dormitori",
  "2 dormitorios": "2 dormitoris",
  "3 dormitorios": "3 dormitoris",
- "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (": "<b>Lloguer:</b> lloguer medià de llarga durada d'aquesta tipologia a la zona, actualitzat amb la inflació (",
+ "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con una inflación del": "<b>Lloguer:</b> lloguer medià de llarga durada d'aquesta tipologia a la zona, actualitzat amb una inflació del",
  "<b>Informe comparativo de inversión</b>": "<b>Informe comparatiu d'inversió</b>",
  "<b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).": "<b>Plusvàlua:</b> valor estimat a l'entrega menys el preu de compra (sense descomptar despeses de revenda).",
  "<b>Rentabilidad neta del alquiler:</b> descuenta": "<b>Rendibilitat neta del lloguer:</b> descompta",

@@ -326,7 +326,7 @@
     { g: "Obra i entrega", k: "avance", label: "Estat de l'obra", type: "text", fn: (p) => {
       const MES = ["gener", "febrer", "març", "abril", "maig", "juny", "juliol", "agost", "setembre", "octubre", "novembre", "desembre"];
       if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Inici d'obra: " + MES[Number(m[2]) - 1] + " " + m[1] : "Obra sense començar", calc: false }; }
-      return { v: p.estadoObra === "En obra" ? "En construcció" : "", calc: false };
+      return { v: /obra$/.test(p.estadoObra || "") ? "En construcció" : "", calc: false };
     } },
     { g: "Obra i entrega", k: "unidades", label: "Unitats totals", type: "text" },
     { g: "Obra i entrega", k: "disponibles", label: "Unitats disponibles", type: "num" },

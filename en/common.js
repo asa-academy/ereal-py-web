@@ -326,7 +326,7 @@
     { g: "Construction and handover", k: "avance", label: "Construction status", type: "text", fn: (p) => {
       const MES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
       if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Construction starts: " + MES[Number(m[2]) - 1] + " " + m[1] : "Construction not started", calc: false }; }
-      return { v: p.estadoObra === "Under construction" ? "Under construction" : "", calc: false };
+      return { v: /obra$/.test(p.estadoObra || "") ? "Under construction" : "", calc: false };
     } },
     { g: "Construction and handover", k: "unidades", label: "Total units", type: "text" },
     { g: "Construction and handover", k: "disponibles", label: "Available units", type: "num" },

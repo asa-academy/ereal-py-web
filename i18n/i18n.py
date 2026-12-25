@@ -488,15 +488,13 @@ def cmd_build():
                 continue
             with open(os.path.join(ROOT, p), encoding="utf-8") as fh:
                 h = fh.read()
-            # El blog es solo en español: se quita de las páginas traducidas
-            h = re.sub(r'[ \t]*<div class="navBlog".*?</div>\n?', "", h, flags=re.S)
-            h = re.sub(r'<!-- BLOG:.*?-->\s*<section class="bHome".*?</section>\n*', "", h, flags=re.S)
-            h = re.sub(r'<link rel="stylesheet" href="/blog/blog\.css[^>]*>\n|<script src="/blog/portada\.js[^>]*></script>\n?', "", h)
             h2 = segment_html(h, tr, tr)
             h2 = inline_scripts(h2, tr, skip, set(c.get("js_force", [])))
             h2 = re.sub(r'<html lang="[^"]*"', f'<html lang="{lang}"', h2, count=1)
             h2 = assets_absolute(h2, lang, c["scripts"])
             h2 = lang_prefix_links(h2, lang, slugs)
+            # pestaña Blog: al blog de su idioma (las noticias las genera blog/_generador/blog.py)
+            h2 = re.sub(r'href="/blog(?=["#?])', f'href="/{lang}/blog', h2)
             h2 = add_alternates(h2, p, langs, c)
             h2 = switcher(h2, p, lang, c)
             h2 = h2.replace("<head>", f'<head>\n<script>window.EREAL_LANG="{lang}";</script>', 1)

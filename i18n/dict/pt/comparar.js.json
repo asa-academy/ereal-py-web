@@ -9,6 +9,7 @@
  "1 dormitorio": "1 quarto",
  "2 dormitorios": "2 quartos",
  "3 dormitorios": "3 quartos",
+ "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (": "<b>Aluguel:</b> aluguel mediano de longa duração dessa tipologia na zona, atualizado pela inflação (",
  "<b>Informe comparativo de inversión</b>": "<b>Relatório comparativo de investimento</b>",
  "<b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).": "<b>Valorização:</b> valor estimado na entrega menos o preço de compra (sem descontar custos de revenda).",
  "<b>Rentabilidad neta del alquiler:</b> descuenta": "<b>Rentabilidade líquida do aluguel:</b> desconta",

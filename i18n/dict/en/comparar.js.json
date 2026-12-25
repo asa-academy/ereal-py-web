@@ -9,6 +9,7 @@
  "1 dormitorio": "1 bedroom",
  "2 dormitorios": "2 bedrooms",
  "3 dormitorios": "3 bedrooms",
+ "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (": "<b>Rent:</b> median long-term rent for that unit type in the area, updated for inflation (",
  "<b>Informe comparativo de inversión</b>": "<b>Investment comparison report</b>",
  "<b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).": "<b>Capital gain:</b> estimated value at handover minus the purchase price (without deducting resale costs).",
  "<b>Rentabilidad neta del alquiler:</b> descuenta": "<b>Net rental yield:</b> deducts",

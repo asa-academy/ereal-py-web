@@ -9,6 +9,7 @@
  "1 dormitorio": "1 chambre",
  "2 dormitorios": "2 chambres",
  "3 dormitorios": "3 chambres",
+ "<b>Alquiler:</b> alquiler mediano de larga duración de esa tipología en la zona, actualizado con la inflación (": "<b>Loyer :</b> loyer médian de longue durée pour cette typologie dans la zone, actualisé selon l'inflation (",
  "<b>Informe comparativo de inversión</b>": "<b>Rapport comparatif d'investissement</b>",
  "<b>Plusvalía:</b> valor estimado a la entrega menos el precio de compra (sin descontar gastos de reventa).": "<b>Plus-value :</b> valeur estimée à la livraison moins le prix d'achat (sans déduire les frais de revente).",
  "<b>Rentabilidad neta del alquiler:</b> descuenta": "<b>Rentabilité locative nette :</b> déduit",

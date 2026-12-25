@@ -14,6 +14,7 @@ Archivos:
                                  _shared.json = textos que salen en varias páginas (menú, pie...); data.json = valores de la intranet
   i18n/js-skip.json              textos de los scripts que NO se traducen (se usan como datos)
 """
+import html as html_mod
 import json, os, re, sys, hashlib
 
 ROOT = os.getcwd()
@@ -495,7 +496,7 @@ def cmd_build():
             h2 = lang_prefix_links(h2, lang, slugs)
             # pestaña Blog: al blog de su idioma (las noticias las genera blog/_generador/blog.py)
             h2 = re.sub(r'href="/blog(?=["#?])', f'href="/{lang}/blog', h2)
-            h2 = add_alternates(h2, p, langs, c)
+            h2 = add_alternates(h2, p, langs, c, lang)
             h2 = switcher(h2, p, lang, c)
             h2 = h2.replace("<head>", f'<head>\n<script>window.EREAL_LANG="{lang}";</script>', 1)
             h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js"></script>\n</body>', 1)
@@ -567,12 +568,44 @@ def page_url(p, lang):
     return f"/{lang}/" + slug
 
 
-def add_alternates(h, p, langs, c):
-    h = re.sub(r'\n?<link rel="alternate" hreflang="[^"]*" href="[^"]*" data-i18n>', "", h)
+EMPRESA = {"@type": "RealEstateAgent", "@id": "https://www.erealpy.com/#empresa", "name": "EReal PY", "url": "https://www.erealpy.com/",
+           "logo": "https://www.erealpy.com/apple-touch-icon.png", "image": "https://www.erealpy.com/og.jpg", "email": "info@erealpy.com", "telephone": "+595972900835",
+           "address": {"@type": "PostalAddress", "streetAddress": "Calle Víctor Haedo 3430", "postalCode": "001402", "addressLocality": "Asunción", "addressCountry": "PY"},
+           "areaServed": ["Asunción", "Gran Asunción", "Encarnación", "Ciudad del Este", "Paraguay"],
+           "founder": {"@type": "Person", "@id": "https://www.erealpy.com/#eduardo-castilla", "name": "Eduardo Castilla López", "jobTitle": "CEO", "url": "https://www.erealpy.com/sobre-ereal-py"},
+           "sameAs": ["https://www.instagram.com/erealpy/", "https://www.youtube.com/@ERealPY", "https://t.me/erealpy"]}
+
+
+def datos_ld(h, p, lang):
+    """Datos para buscadores: la empresa (portada y Sobre) y las preguntas que ya se ven en la página."""
+    out = []
+    if p in ("index.html", "sobre-ereal-py.html"):
+        d = re.search(r'<meta name="description" content="([^"]*)"', h)
+        out.append({"@context": "https://schema.org", **EMPRESA, **({"description": html_mod.unescape(d.group(1))} if d else {})})
+    limpio = lambda t: norm(html_mod.unescape(re.sub(r"<[^>]+>", "", t)))
+    qs = [(limpio(q), limpio(r)) for q, r in re.findall(r"<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", h, re.S)] if 'class="svFaq"' in h else []
+    qs = [(q, r) for q, r in qs if q.endswith("?") and r]
+    if qs:
+        out.append({"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
+                    "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in qs]})
+    return ['<script type="application/ld+json" data-i18n>' + json.dumps(o, ensure_ascii=False).replace("<", "\\u003c") + "</script>" for o in out]
+
+
+def add_alternates(h, p, langs, c, lang="es"):
+    h = re.sub(r'\n?<link rel="(?:alternate" hreflang="[^"]*|canonical)" href="[^"]*" data-i18n>', "", h)
+    h = re.sub(r'\n?<script type="application/ld\+json" data-i18n>.*?</script>', "", h, flags=re.S)
+    h = re.sub(r'\n?<meta property="og:[^>]*>', "", h)
     base = c["site"]
-    tags = [f'<link rel="alternate" hreflang="es" href="{base}{page_url(p, "es")}" data-i18n>']
+    yo = base + page_url(p, lang)
+    t = re.search(r"<title>(.*?)</title>", h, re.S).group(1).strip()
+    d = re.search(r'<meta name="description" content="([^"]*)"', h)
+    og = [("type", "website"), ("site_name", "EReal PY"), ("title", t.replace('"', "&quot;")), ("description", d.group(1) if d else ""), ("url", yo), ("image", base + "/og.jpg")]
+    tags = [f'<link rel="canonical" href="{yo}" data-i18n>'] if p != "propiedad.html" else ['<meta name="robots" content="noindex">'] * ('name="robots"' not in h)
+    tags += [f'<meta property="og:{k}" content="{v}">' for k, v in og]
+    tags.append(f'<link rel="alternate" hreflang="es" href="{base}{page_url(p, "es")}" data-i18n>')
     tags += [f'<link rel="alternate" hreflang="{l}" href="{base}{page_url(p, l)}" data-i18n>' for l in langs]
     tags.append(f'<link rel="alternate" hreflang="x-default" href="{base}{page_url(p, "es")}" data-i18n>')
+    tags += datos_ld(h, p, lang)
     return h.replace("</head>", "\n".join(tags) + "\n</head>", 1)
 
 

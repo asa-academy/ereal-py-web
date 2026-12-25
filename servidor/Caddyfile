@@ -13,7 +13,8 @@
 			header_down -Access-Control-Allow-Origin
 		}
 	}
-	@api path /api/* /sitemap.xml
+	redir /proyectos /comprar 308
+	@api path /api/* /sitemap.xml /proyectos/* /comprar /ca/comprar /pt/comprar /en/comprar /de/comprar /fr/comprar /presentacion
 	handle @api {
 		reverse_proxy 127.0.0.1:3000
 	}

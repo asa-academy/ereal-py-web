@@ -22,8 +22,9 @@ export async function GET(request) {
     const data = await (await fetch(blobs[0].url, { cache: "no-store" })).json();
     for (const p of data.properties || []) {
       if (!p.id || p.publicada === false) continue;
-      const path = (p.presentacion ? "/presentacion?p=" : "/propiedad?p=") + encodeURIComponent(p.id);
-      urls.push(`<url><loc>${esc(origin + path)}</loc></url>`);
+      // mismo nombre que E.slug en common.js
+      const slug = String(p.titulo || "").split(":")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || p.id;
+      urls.push(`<url><loc>${esc(origin + "/proyectos/" + slug)}</loc>${data.updatedAt ? `<lastmod>${String(data.updatedAt).slice(0, 10)}</lastmod>` : ""}</url>`);
     }
   } catch { partial = true; }
   try {

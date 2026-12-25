@@ -54,7 +54,7 @@ async function alta(req, res) {
 }
 
 // Claves de conexión del CRM: las pega Eduardo con la sesión de la intranet; nunca se devuelven.
-const CRM = { NEXT_PUBLIC_SUPABASE_URL: 1, NEXT_PUBLIC_SUPABASE_ANON_KEY: 1, SUPABASE_SERVICE_ROLE_KEY: 1, SLACK_WEBHOOK_URL: 0, BOOKING_OWNER_ID: 0, BOOKING_HOLIDAYS: 0 };
+const CRM = { NEXT_PUBLIC_SUPABASE_URL: 1, NEXT_PUBLIC_SUPABASE_ANON_KEY: 1, SUPABASE_SERVICE_ROLE_KEY: 1, BOOKING_OWNER_ID: 0, BOOKING_HOLIDAYS: 0 };
 async function altaCrm(req, res) {
   if (!checkToken((req.headers.authorization || "").replace(/^Bearer /, ""))) return send(res, 401, { error: "Sesión caducada. Vuelve a poner la contraseña." });
   let j = {}; try { j = JSON.parse(await cuerpo(req)); } catch {}
@@ -68,7 +68,7 @@ async function altaCrm(req, res) {
   // La dirección y la clave pública ya se ven en la página de entrada del CRM: se toman de ahí si no se escriben.
   if (!v.NEXT_PUBLIC_SUPABASE_URL || !v.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     try {
-      const o = "https://erealpy-crm.vercel.app", h = await (await fetch(o + "/login")).text();
+      const o = "https://crm.erealpy.com", h = await (await fetch(o + "/login")).text();
       for (const x of new Set(h.match(/\/_next\/static\/[^"'\\ ]+?\.js/g) || [])) {
         const t = await (await fetch(o + x)).text();
         v.NEXT_PUBLIC_SUPABASE_URL ||= t.match(/https:\/\/[a-z0-9]{15,25}\.supabase\.co/)?.[0];

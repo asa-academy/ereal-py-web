@@ -66,6 +66,15 @@ D=/srv/ereal/copias/$(date +%F); mkdir -p $D
 tar -C /srv/ereal -czf $D/datos.tgz.parte datos; mv $D/datos.tgz.parte $D/datos.tgz
 U=$(ls -d /srv/ereal/copias/*/archivos 2>/dev/null | grep -v "$D" | tail -1 || true)
 rsync -a ${U:+--link-dest=$U} /srv/ereal/archivos/ $D/archivos/
+E=/srv/ereal/estado/copia.txt; m="Web: $(find $D/archivos -type f | wc -l) archivos"
+if [ -f /srv/crm/privado/crm.env ]; then
+  T=/srv/crm/copia; rm -rf $T; install -d -o crm -g crm -m 700 $T
+  if c=$(runuser -u crm -- env $(cat /srv/crm/privado/crm.env) node /srv/ereal/web/servidor/copia-crm.mjs $T/crm 2>&1); then
+    rm -rf $D/crm; mv $T/crm $D/crm; chown -R root:root $D/crm; m="$m | $c"
+  else m="$m | ERROR en la copia del CRM: $(echo "$c" | grep -m1 -o 'Error: .*' | cut -c1-120)"; fi
+  rm -rf $T
+fi
+echo "$(date '+%F %T') $m" > $E
 ls -d /srv/ereal/copias/20* | head -n -14 | xargs -r rm -rf
 E
 chmod 755 /usr/local/sbin/ereal-*
@@ -124,13 +133,13 @@ cat > /usr/local/sbin/ereal-crm-tarea <<'E'
 #!/bin/bash
 # Tareas diarias del CRM. Solo cuando el CRM de este servidor es el oficial (archivo servidor/crm-activo).
 [ -e /srv/ereal/web/servidor/crm-activo ] || exit 0
-# Los vencimientos solo avisan por Slack: sin esa clave los sigue enviando Vercel.
-[ "$1" != task-due-reminders ] || grep -q "^SLACK_WEBHOOK_URL=" /srv/crm/privado/crm.env || exit 0
-exec curl -fsS -m 300 -A "vercel-cron/1.0" -o /dev/null http://127.0.0.1:3001/api/cron/$1
+r=$(curl -sS -m 300 -A "vercel-cron/1.0" -o /dev/null -w '%{http_code}' http://127.0.0.1:3001/api/cron/$1)
+echo "$(date '+%F %T') $1 $r" > /srv/ereal/estado/tarea-$1.txt; [ "$r" = 200 ]
 E
 chmod 755 /usr/local/sbin/ereal-crm-*
 printf '[Unit]\nDescription=Tarea del CRM %%i\n[Service]\nType=oneshot\nExecStart=/usr/local/sbin/ereal-crm-tarea %%i\n' > /etc/systemd/system/ereal-crm-tarea@.service
-for t in "task-due-reminders|11:00" "seguimiento-ventas|11:05" "task-automations|13:00"; do n=${t%%|*}
+systemctl disable --now ereal-crm-task-due-reminders.timer >/dev/null 2>&1 || true; rm -f /etc/systemd/system/ereal-crm-task-due-reminders.timer
+for t in "seguimiento-ventas|11:05" "task-automations|13:00"; do n=${t%%|*}
 printf '[Timer]\nOnCalendar=*-*-* %s:00 UTC\nUnit=ereal-crm-tarea@%s.service\n[Install]\nWantedBy=timers.target\n' "${t#*|}" $n > /etc/systemd/system/ereal-crm-$n.timer; done
 printf '[Unit]\nDescription=Actualizar el CRM\n[Service]\nType=oneshot\nTimeoutStartSec=1800\nExecStart=/usr/local/sbin/ereal-crm-actualizar\n' > /etc/systemd/system/ereal-crm-actualizar.service
 printf '[Timer]\nOnBootSec=60\nOnUnitInactiveSec=60\n[Install]\nWantedBy=timers.target\n' > /etc/systemd/system/ereal-crm-actualizar.timer
@@ -143,5 +152,6 @@ install -m 644 $W/servidor/Caddyfile /etc/caddy/Caddyfile
 systemctl daemon-reload
 [ -n "$(ls $R/datos/data 2>/dev/null)" ] || runuser -u ereal -- env $(cat $R/entorno) node $W/servidor/migrar.mjs
 systemctl enable --now ereal-api ereal-actualizar.timer ereal-copia.timer
-systemctl enable ereal-crm; systemctl enable --now ereal-crm-actualizar.timer ereal-crm-task-due-reminders.timer ereal-crm-seguimiento-ventas.timer ereal-crm-task-automations.timer
+systemctl enable ereal-crm; systemctl enable --now ereal-crm-actualizar.timer ereal-crm-seguimiento-ventas.timer ereal-crm-task-automations.timer
 systemctl restart ereal-api; systemctl enable caddy; systemctl restart caddy
+systemctl start --no-block ereal-copia.service

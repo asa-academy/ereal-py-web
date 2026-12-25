@@ -325,7 +325,7 @@
     { g: "Bau und Übergabe", k: "meses", label: "Monate bis zur Übergabe", unit: " Monate", type: "num", better: "low", fn: A("meses") },
     { g: "Bau und Übergabe", k: "avance", label: "Baustand", type: "text", fn: (p) => {
       const MES = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-      if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return { v: m ? "Baubeginn: " + MES[Number(m[2]) - 1] + " " + m[1] : "Bau nicht begonnen", calc: false }; }
+      if (p.estadoObra === "Sin empezar") { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); const q = String(p.inicioObra || "").match(/Q[1-4]\s*20\d\d/i); return { v: q ? "Baubeginn: " + q[0].toUpperCase() : m ? "Baubeginn: " + MES[Number(m[2]) - 1] + " " + m[1] : "Bau nicht begonnen", calc: false }; }
       return { v: /obra$/.test(p.estadoObra || "") ? "Im Bau" : "", calc: false };
     } },
     { g: "Bau und Übergabe", k: "unidades", label: "Einheiten insgesamt", type: "text" },

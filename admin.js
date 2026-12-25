@@ -166,7 +166,7 @@ const CMP = [
   ["cuotas", "Cuotas durante la obra (nº de meses)", "number", "", "Ej.: 36"],
   ["contraEntrega", "Pago a la entrega (% del precio) · vacío = sin pago final", "number", "", "Vacío = se termina de pagar con la última cuota"],
   ["estadoObra", "Estado de la obra", "select:,En obra,Sin empezar", ""],
-  ["inicioObra", "Mes de inicio de obra", "month", "", ""],
+  ["inicioObra", "Inicio de obra (trimestre o mes)", "text", "", "Ej.: Q1 2027 o 2027-04"],
   ["disponibles", "Unidades disponibles", "number", "", "Ej.: 12"],
   ["fideicomiso", "Fideicomiso (garantía: el terreno y la obra protegen a los compradores · administración: el dinero se usa solo para la obra)", "select:,De garantía,De administración,Ambos (garantía y administración),No tiene", ""],
   ["permisoMunicipal", "Permiso municipal de obra", "select:,Aprobado,En trámite,No consta", ""],

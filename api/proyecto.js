@@ -49,7 +49,7 @@ function ficha(p, todos, actualizado) {
   const E = comun(), { esc, money } = E, a = E.analysis(p), nom = nombre(p), slug = E.slug(p);
   const P = n(p.precio), uds = casa(p) ? "casas" : "departamentos", url = `${WEB}/proyectos/${slug}`;
   const obra = p.estadoObra === "Sin empezar"
-    ? (() => { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return m ? `Inicio previsto en ${MES[m[2] - 1]} de ${m[1]}` : "Sin empezar"; })()
+    ? (() => { const m = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/); return m ? `Inicio previsto en ${MES[m[2] - 1]} de ${m[1]}` : /Q[1-4]\s*20\d\d/i.test(p.inicioObra || "") ? `Inicio previsto en el ${entrega(p.inicioObra).toLowerCase()}` : "Sin empezar"; })()
     : p.estadoObra === "En obra" ? "En construcción" : "";
   const tipos = TIPOS.map(([k, t]) => [t, (p.tipos || {})[k]]).filter(([, t]) => t && n(t.precio) && n(t.disp) !== 0);
   const ex = String(p.expensas || "").trim();

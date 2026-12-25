@@ -139,7 +139,7 @@ function ficha(p, todos, actualizado) {
         ${fotos.length > 1 ? `<button class="gal__nav gal__nav--l" id="gal-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gal__nav gal__nav--r" id="gal-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="gal__count" id="gal-count">1 / ${fotos.length}</span>` : ""}</div>
       ${fotos.length > 1 ? `<div class="gal__thumbs" id="gal-thumbs">${fotos.map((f, i) => `<button class="${i ? "" : "on"}" aria-label="Foto ${i + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       <div class="pd__body pd__text">
-        ${pres ? `<p class="fBtns" style="margin:0 0 22px!important"><a class="fBtn" href="${pres}">Ver presentación y recorrido 3D</a></p>` : ""}
+        ${pres ? `<p class="fBtns" style="margin:0 0 22px!important"><a class="fBtn" id="f-pres" href="${pres}">Ver presentación y recorrido 3D</a></p>` : ""}
         <p class="fIntro">${intro}</p>${p.resumen ? `<p>${esc(primero(p.resumen))}</p>` : ""}
         <h2 class="pd__sub" id="datos">Datos del proyecto</h2><table class="fTab fTab--d"><tbody>${datosTabla.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
         ${tipos.length ? `<h2 class="pd__sub" id="precios">Precios por tipología</h2><div class="fScroll"><table class="fTab"><thead><tr><th>Tipología</th><th>m² desde</th><th>Precio desde</th><th>Disponibles</th></tr></thead><tbody>${tipos.map(([t, x]) => `<tr><td><b>${t}</b></td><td>${x.m2 ? dec(x.m2, 2) + " m²" : "—"}</td><td class="fNo">${money(x.precio)}</td><td>${n(x.disp) ?? "—"}</td></tr>`).join("")}</tbody></table></div>` : ""}
@@ -155,7 +155,8 @@ function ficha(p, todos, actualizado) {
         ${p.brochure ? `<a class="pd__brochure" href="${esc(p.brochure)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg><span><b>Descargar brochure</b><small>PDF con planos y precios</small></span></a>` : ""}</div>
         <div class="pd__agent"><img src="/eduardo-hero.jpg" alt="Eduardo Castilla"><div><b>Eduardo Castilla</b><span>Fundador · EReal PY</span><a href="https://wa.me/${E.WA}" target="_blank" rel="noopener">+595 972 900 835</a></div></div></aside>
     </div></div></section>
-    ${rel.length ? `<section class="related"><div class="container"><h2 class="title center">Otros proyectos que te pueden interesar</h2><div class="lgrid">${rel.map(E.listCard).join("")}</div></div></section>` : ""}</main>`;
+    ${rel.length ? `<section class="related"><div class="container"><h2 class="title center">Otros proyectos que te pueden interesar</h2><div class="lgrid">${rel.map(E.listCard).join("")}</div></div></section>` : ""}</main>
+${pres ? `<div class="fFijo" id="f-fijo"><div><p><b>${esc(nom)}</b><span>${P ? `desde ${money(P)}` : esc(LUGAR(p))}</span></p><a class="fBtn" href="${pres}">Ver presentación y recorrido 3D</a></div></div>` : ""}`;
 
   const titulo = `${nom}: ${uds} en ${String(p.zona || p.ciudad).split(" / ")[0]}${P ? ` desde ${money(P)}` : ""} | EReal PY`;
   const desc = `${nom}, ${LUGAR(p)}: ${P ? "desde " + money(P) + ", " : ""}${en != null && cu ? `${en} % de entrada y ${cu} cuotas, ` : ""}${p.mesesFijos ? "" : "entrega " + String(p.entrega || "") + ". "}Precios, rentabilidad estimada y ubicación.`.replace(/, Precios/, ". Precios");
@@ -172,6 +173,7 @@ function ficha(p, todos, actualizado) {
   h = h.replace(/<main[\s\S]*<\/main>/, () => main).replace(/<div class="lightbox"[\s\S]*?\n<\/div>/, "")
     .replace(/\n<link rel="alternate" hreflang[^>]*>/g, "").replace(/\n<meta name="robots"[^>]*>/, "").replace(/href="(\/[a-z]{2})\/propiedad"/g, 'href="$1/comprar"')
     .replace(/(src|href)="(?!\/|https?:|#|mailto:)([^"]+)"/g, '$1="/$2"')
+    .replace(/<body class="/, `<body class="${pres ? "fCon " : ""}`)
     .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(titulo)}</title>`).replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
     .replace(/\n<meta property="og:[^>]*>/g, "")
     .replace(/<script src="\/inner\.js[^>]*><\/script>/, '<script src="/ficha.js?v=1"></script>')

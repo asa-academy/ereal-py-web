@@ -48,3 +48,13 @@
 @media (max-width:760px){.fScroll .fTab{font-size:14px}.fScroll .fTab th,.fScroll .fTab td{padding:11px 5px}.fScroll .fTab th:first-child,.fScroll .fTab td:first-child{padding-left:12px}}
 .fScroll .fTab thead th{white-space:nowrap}
 @media (max-width:760px){.fScroll .fTab thead th{font-size:12px}}
+/* Barra fija: presentación y recorrido 3D siempre a mano */
+.fFijo{position:fixed;left:0;right:0;bottom:0;z-index:58;background:#fff;box-shadow:0 -4px 20px rgba(11,31,58,.13);padding:10px 20px calc(10px + env(safe-area-inset-bottom));transition:transform .25s,visibility .25s}
+.fFijo.off{transform:translateY(110%);visibility:hidden}
+.fFijo>div{max-width:1110px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.fFijo p{margin:0;color:var(--navy);font-size:15px;line-height:1.3;min-width:0}
+.fFijo p b{font-weight:700}.fFijo p span{color:#5B6675;margin-left:10px}
+body.fCon{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+body.fCon .wa{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (max-width:760px){.fFijo{padding-left:16px;padding-right:16px}.fFijo p{display:none}.fFijo .fBtn{width:100%}}
+@media (prefers-reduced-motion:reduce){.fFijo{transition:none}}

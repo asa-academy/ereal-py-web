@@ -181,7 +181,7 @@
   }
 
   function pickers() {
-    const opts = (cur) => `<option value="">— Tria un projecte —</option>` + all.map((p) => `<option value="${E.esc(p.id)}" ${p.id === cur ? "selected" : ""}>${E.esc(p.titulo || p.id)}${p.zona || p.ciudad ? " · " + E.esc(p.zona || p.ciudad) : ""}</option>`).join("");
+    const opts = (cur) => `<option value="">— Tria un projecte —</option>` + all.slice().sort((a, b) => String(a.titulo || a.id).localeCompare(String(b.titulo || b.id), "es", { sensitivity: "base", numeric: true })).map((p) => `<option value="${E.esc(p.id)}" ${p.id === cur ? "selected" : ""}>${E.esc(p.titulo || p.id)}${p.zona || p.ciudad ? " · " + E.esc(p.zona || p.ciudad) : ""}</option>`).join("");
     $("#cmp-pick").innerHTML = [0, 1, 2].map((i) => `<label><span><i style="background:${COLORS[i]}"></i>Projecte ${i + 1}</span><select data-i="${i}">${opts(picks[i])}</select></label>`).join("");
     document.querySelectorAll("#cmp-pick select").forEach((s) => s.addEventListener("change", () => {
       picks[Number(s.dataset.i)] = s.value; picks = picks.slice(0, 3); if (!tipoUser) tipo = undefined; render();

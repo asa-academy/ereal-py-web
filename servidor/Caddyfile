@@ -5,12 +5,11 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		-Server
 	}
-	# Reservas de llamadas: se envían al CRM (solo acepta la dirección antigua de la web)
+	# Reservas de llamadas: van al CRM de este mismo servidor
 	handle /api/agenda {
 		rewrite * /api/public/booking?{query}
-		reverse_proxy https://erealpy-crm.vercel.app {
-			header_up Host erealpy-crm.vercel.app
-			header_up Origin https://ereal-py-web.vercel.app
+		reverse_proxy 127.0.0.1:3001 {
+			header_up Host crm.erealpy.com
 			header_down -Access-Control-Allow-Origin
 		}
 	}

@@ -124,6 +124,8 @@ cat > /usr/local/sbin/ereal-crm-tarea <<'E'
 #!/bin/bash
 # Tareas diarias del CRM. Solo cuando el CRM de este servidor es el oficial (archivo servidor/crm-activo).
 [ -e /srv/ereal/web/servidor/crm-activo ] || exit 0
+# Los vencimientos solo avisan por Slack: sin esa clave los sigue enviando Vercel.
+[ "$1" != task-due-reminders ] || grep -q "^SLACK_WEBHOOK_URL=" /srv/crm/privado/crm.env || exit 0
 exec curl -fsS -m 300 -A "vercel-cron/1.0" -o /dev/null http://127.0.0.1:3001/api/cron/$1
 E
 chmod 755 /usr/local/sbin/ereal-crm-*

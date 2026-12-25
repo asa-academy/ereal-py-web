@@ -1,28 +1,34 @@
 [
  {
-  "slug": "espana-impuesto-segunda-vivienda-2027",
+  "url": "/blog/espana-impuesto-segunda-vivienda-2027",
+  "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.jpg",
   "titulo": "¿Tienes una segunda vivienda en España? El impuesto cambia el 1 de enero",
   "entradilla": "Hacienda calculará de otra forma lo que declaras por una casa que no alquilas. Algunos propietarios pagarán más y otros, menos. Así puedes saber en qué grupo estás.",
-  "categoria": "España",
   "alt": "Edificios de apartamentos frente al mar en la costa de Benidorm",
+  "slug": "espana-impuesto-segunda-vivienda-2027",
+  "categoria": "España",
   "fecha": "25 de diciembre de 2026",
   "min": 3
  },
  {
-  "slug": "portugal-precio-vivienda-sube-frena",
+  "url": "/blog/portugal-precio-vivienda-sube-frena",
+  "img": "/blog/img/portugal-precio-vivienda-sube-frena.jpg",
   "titulo": "La vivienda en Portugal sube un 15,2 %, pero empieza a perder fuerza",
   "entradilla": "Los precios se frenan por tercer trimestre seguido y se venden menos casas. A la vez, vuelven los compradores que residen fuera del país.",
-  "categoria": "Real estate",
   "alt": "Tejados rojos y fachadas claras en un barrio antiguo de Lisboa",
+  "slug": "portugal-precio-vivienda-sube-frena",
+  "categoria": "Real estate",
   "fecha": "25 de diciembre de 2026",
   "min": 3
  },
  {
-  "slug": "espana-hipoteca-mas-barata-que-alquiler",
+  "url": "/blog/espana-hipoteca-mas-barata-que-alquiler",
+  "img": "/blog/img/espana-hipoteca-mas-barata-que-alquiler.jpg",
   "titulo": "En España la hipoteca cuesta un 22 % menos que el alquiler, pero antes hay que ahorrar US$ 82.000",
   "entradilla": "Pagar el piso propio sale de media más barato cada mes que alquilar uno parecido. El problema está en la entrada, sobre todo en Madrid, Palma y Barcelona.",
-  "categoria": "España",
   "alt": "Mano con las llaves de una vivienda y un llavero en forma de casa",
+  "slug": "espana-hipoteca-mas-barata-que-alquiler",
+  "categoria": "España",
   "fecha": "24 de diciembre de 2026",
   "min": 2
  }

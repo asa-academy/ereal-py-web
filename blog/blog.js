@@ -19,6 +19,6 @@
     addEventListener("scroll", draw, { passive: true }); draw();
   }
   document.querySelectorAll("[data-copy]").forEach(function (b) {
-    b.addEventListener("click", function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = "Enlace copiado"; }); });
+    b.addEventListener("click", function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = b.dataset.ok || "Enlace copiado"; }); });
   });
 })();

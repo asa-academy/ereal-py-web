@@ -499,7 +499,7 @@ def cmd_build():
             h2 = add_alternates(h2, p, langs, c, lang)
             h2 = switcher(h2, p, lang, c)
             h2 = h2.replace("<head>", f'<head>\n<script>window.EREAL_LANG="{lang}";</script>', 1)
-            h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js?v=2"></script>\n</body>', 1)
+            h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js?v=3"></script>\n</body>', 1)
             with open(os.path.join(outdir, p), "w", encoding="utf-8") as fh:
                 fh.write(h2)
         for j in c["scripts"]:
@@ -520,7 +520,7 @@ def cmd_build():
         data = {k: v for k, v in data.items() if v != k}
         # textos de los proyectos (títulos, resúmenes, amenities...): los mismos que usa el servidor en las fichas
         data.update(load(os.path.join(ROOT, "api", "_proyectos", f"{lang}.json"), {}))
-        with open(os.path.join(outdir, "i18n-data.js?v=2"), "w", encoding="utf-8") as fh:
+        with open(os.path.join(outdir, "i18n-data.js?v=3"), "w", encoding="utf-8") as fh:
             fh.write(DATA_JS.replace("__DICT__", json.dumps(data, ensure_ascii=False)))
         pending[lang] = sorted(miss)
     # páginas en español: hreflang y selector
@@ -546,9 +546,12 @@ DATA_JS = r"""/* Generado por i18n.py: traduce en pantalla los valores de la int
   function de(k) { return Object.prototype.hasOwnProperty.call(D, k) ? D[k] : null; }
   function tr(k) {
     var v = de(k); if (v) return v;
-    if (/^[\d.,]+ a [\d.,]+( m²)?$/.test(k)) { k = k.replace(" a ", A); return L === "en" ? k.replace(/(\d),(\d)/g, "$1.$2") : k; }
+    if (/^[\d.,]+ a [\d.,]+( (m²|US\$).*)?$/.test(k)) { k = k.replace(" a ", A); return L === "en" ? k.replace(/(\d),(\d)/g, "$1.$2") : k; }
     if (/\n\s*\n/.test(k)) return k.split(/\n\s*\n/).map(function (x) { return de(x.trim()); }).filter(Boolean).join("\n\n") || k;
-    if (k.indexOf(" · ") > 0) return k.split(" · ").map(function (x) { return de(x) || x; }).join(" · ");
+    var q = k.match(/^(📍 ?)?Qué hay cerca( \(\d+\))?$/);
+    if (q) return (q[1] || "") + ({ en: "What's nearby", ca: "Què hi ha a prop", pt: "O que há por perto", de: "Was in der Nähe ist", fr: "À proximité" }[L] || "Qué hay cerca") + (q[2] || "");
+    var c = k.lastIndexOf(" · ");
+    if (c > 0) return (de(k.slice(0, c)) || k.slice(0, c).split(" · ").map(function (x) { return de(x) || x; }).join(" · ")) + " · " + (de(k.slice(c + 3)) || k.slice(c + 3));
     var i = k.lastIndexOf(" En Asunción solo"), a = i > 0 && de(k.slice(0, i)), b = i > 0 && de(k.slice(i + 1));
     return a && b ? a + " " + b : k;
   }

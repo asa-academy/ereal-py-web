@@ -91,6 +91,28 @@ async function altaCrm(req, res) {
   send(res, 200, { ok: true, guardadas: Object.keys(v) });
 }
 
+// Avisa a Bing y otros buscadores (IndexNow) de las páginas nuevas o cambiadas: al arrancar y cada 6 horas.
+let aviso = null;
+async function avisar() {
+  const SITIO = "https://www.erealpy.com", KEY = "475e4edacd71d716c0d5c5af0d6207b8", f = path.join(PRIV, "indexnow.json");
+  let antes = {}; try { antes = JSON.parse(fs.readFileSync(f, "utf8")); } catch {}
+  try {
+    const xml = await (await fetch(SITIO + "/sitemap.xml", { signal: AbortSignal.timeout(60000) })).text(), ahora = { ...antes }, urlList = [];
+    for (const [, l] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const r = await fetch(l, { signal: AbortSignal.timeout(20000) }).catch(() => null); if (!r || !r.ok) continue;
+      const m = (await r.text()).match(/<main[\s\S]*<\/main>/), h = crypto.createHash("sha1").update((m ? m[0] : "").replace(/<[^>]+>|\s+/g, " ")).digest("hex");
+      if (antes[l] !== h) { ahora[l] = h; urlList.push(l); }
+    }
+    let estado = 0;
+    if (urlList.length) {
+      estado = (await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify({ host: "www.erealpy.com", key: KEY, keyLocation: `${SITIO}/${KEY}.txt`, urlList }), signal: AbortSignal.timeout(30000) })).status;
+      if (estado === 200 || estado === 202) fs.writeFileSync(f, JSON.stringify(ahora));
+    }
+    aviso = { fecha: new Date().toISOString(), avisadas: urlList.length, estado };
+  } catch (e) { aviso = { fecha: new Date().toISOString(), error: e.message }; }
+}
+if (WEB === "/srv/ereal/web") { setTimeout(avisar, 60000); setInterval(avisar, 6 * 3600e3); }
+
 http.createServer(async (req, res) => {
   try {
     const host = req.headers["x-forwarded-host"] || req.headers.host, proto = req.headers["x-forwarded-proto"] || "http";
@@ -100,7 +122,7 @@ http.createServer(async (req, res) => {
       const f = path.resolve(DATOS, "." + u.pathname.slice(9)); if (!f.startsWith(path.resolve(DATOS) + path.sep)) return send(res, 404, {});
       return fs.createReadStream(f).on("error", () => { res.statusCode = 404; res.end(); }).pipe(res);
     }
-    if (u.pathname === "/api/salud") return send(res, 200, { ok: true, clave: !!process.env.ADMIN_PASSWORD, crm: fs.existsSync(path.join(PRIV, "crm.env")) });
+    if (u.pathname === "/api/salud") return send(res, 200, { ok: true, clave: !!process.env.ADMIN_PASSWORD, crm: fs.existsSync(path.join(PRIV, "crm.env")), buscadores: aviso });
     if (req.method === "POST" && (u.pathname === "/api/login" || u.pathname === "/api/alta") && frenado(req.ip)) return send(res, 429, { error: "Demasiados intentos. Espera 15 minutos." });
     if (u.pathname === "/api/subir" && req.method === "POST") return await subir(req, res, u);
     if (u.pathname === "/api/alta" && req.method === "POST") return await alta(req, res);

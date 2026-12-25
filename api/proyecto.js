@@ -195,7 +195,8 @@ export async function GET(request) {
   const L = ruta.match(/^(?:\/([a-z]{2}))?\/comprar$/);
   if (L) {   // listado: las tarjetas ya vienen escritas; inner.js las vuelve a pintar con los filtros
     const t = leer((L[1] ? L[1] + "/" : "") + "comprar.html");
-    return html(!todos.length ? t : t.replace(/(<div class="lgrid" id="l-grid">)[\s\S]*?(<\/div>)/, (_, x, y) => x + todos.map(E.listCard).join("") + y));
+    const lista = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Proyectos inmobiliarios en Paraguay", numberOfItems: todos.length, itemListElement: todos.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.titulo, url: `${WEB}/proyectos/${E.slug(x)}` })) }).replace(/</g, "\\u003c")}</script>\n</head>`;
+    return html(!todos.length ? t : t.replace("</head>", () => lista).replace(/(<div class="lgrid" id="l-grid">)[\s\S]*?(<\/div>)/, (_, x, y) => x + todos.map(E.listCard).join("") + y));
   }
   if (ruta === "/presentacion") {
     const p = todos.find((x) => x.id === u.searchParams.get("p")), t = leer("presentacion.html");

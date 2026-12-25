@@ -499,7 +499,7 @@ def cmd_build():
             h2 = add_alternates(h2, p, langs, c, lang)
             h2 = switcher(h2, p, lang, c)
             h2 = h2.replace("<head>", f'<head>\n<script>window.EREAL_LANG="{lang}";</script>', 1)
-            h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js?v=4"></script>\n</body>', 1)
+            h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js?v=5"></script>\n</body>', 1)
             with open(os.path.join(outdir, p), "w", encoding="utf-8") as fh:
                 fh.write(h2)
         for j in c["scripts"]:

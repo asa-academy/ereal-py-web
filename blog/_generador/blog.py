@@ -10,6 +10,8 @@ Salida: blog.html, blog/<slug>.html, blog/ultimas.json  y  <idioma>/blog.html, <
 La cabecera y el pie se copian de empresa.html de cada idioma: si cambia el menú, antes hay que ejecutar i18n/i18n.py build.
 Los enlaces /blog/<slug español> dentro de un artículo se cambian solos a la versión del idioma."""
 import html, json, os, re, sys
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode=True
+import guias  # pestaña «Guías»: guias.py y guias_textos.py
 SITE="https://ereal-py-web.vercel.app"
 CFG=json.load(open("i18n/config.json",encoding="utf-8")); LANGS=["es"]+CFG["langs"]
 BASE=json.load(open("blog/_generador/articulos.json",encoding="utf-8"))
@@ -59,7 +61,7 @@ def genera(L):
   def hreflang(alt): return "\n".join([f'<link rel="alternate" hreflang="{l}" href="{SITE}{u}">' for l,u in alt.items()]+[f'<link rel="alternate" hreflang="x-default" href="{SITE}{alt["es"]}">'])
   def meta(a): return f'<span class="bCat">{e(cat(a["categoria"]))}</span><time datetime="{a["fecha"]}">{fecha(a["fecha"])}</time><span>{mins(a)} min</span>'
   def card(a,h="h2"): return f'''<a class="bCard" href="{a["url"]}" data-c="{e("|".join(a["temas"]))}"><span class="bImg"><img src="{a["img"]}" alt="{e(a["alt"])}" width="1200" height="675"></span><span class="bTxt"><span class="bMeta">{meta(a)}</span><{h}>{a["titulo"]}</{h}><span class="bDesc">{a["entradilla"]}</span><span class="bMore">{T["leer"]} {ARR}</span></span></a>'''
-  def page(t,d,url,img,body,ld,alt):
+  def page(t,d,url,img,body,ld,alt,tipo="article"):
     return f'''<!DOCTYPE html>
 <html lang="{L}">
 <head>
@@ -69,7 +71,7 @@ def genera(L):
 <meta name="description" content="{e(d)}">
 <link rel="canonical" href="{SITE}{url}">
 {hreflang(alt)}
-<meta property="og:type" content="{"article" if not url.endswith("/blog") else "website"}">
+<meta property="og:type" content="{tipo}">
 <meta property="og:url" content="{SITE}{url}">
 <meta property="og:title" content="{e(t)}">
 <meta property="og:description" content="{e(d)}">
@@ -83,7 +85,7 @@ def genera(L):
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{VER("styles.css")}">
 <link rel="stylesheet" href="{VER("agenda.css")}">
-<link rel="stylesheet" href="/blog/blog.css?v=1">
+<link rel="stylesheet" href="/blog/blog.css?v=2">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace("</","<\\/")}</script>
 <script src="/medicion.js?v=1" defer></script>
 </head>
@@ -104,12 +106,12 @@ def genera(L):
   usados={t for a in A for t in a["temas"]}
   fil="".join(f'<button type="button" data-f="{e(c)}" aria-pressed="{"true" if c=="Todas" else "false"}">{e(T["todas"] if c=="Todas" else cat(c))}</button>' for c in ["Todas"]+[c for c in ORDEN if c in usados])
   D=T["intro"]
-  body=f'''<section class="bTop"><div class="container"><h1>{T["h1"]}</h1><p>{D}</p><div class="bFil" role="group" aria-label="{e(T["filtrar"])}">{fil}</div></div></section>
+  body=f'''<section class="bTop"><div class="container">{guias.pestanas(L,"blog")}<h1>{T["h1"]}</h1><p>{D}</p><div class="bFil" role="group" aria-label="{e(T["filtrar"])}">{fil}</div></div></section>
 <section class="bList"><div class="container"><div class="bGrid" id="bGrid">{"".join(card(a) for a in A)}</div></div></section>
 <div data-tg="band"></div>'''
   os.makedirs(("" if L=="es" else L+"/")+"blog",exist_ok=True)
   PB=pre(L)+"/blog"; ALT={l:pre(l)+"/blog" for l in LANGS}
-  open(PB[1:]+".html","w",encoding="utf-8").write(page(T["titulo"],D,PB,"/og.jpg",body,{"@context":"https://schema.org","@type":"Blog","name":T["titulo"],"url":SITE+PB,"inLanguage":L,"publisher":ORG},ALT))
+  open(PB[1:]+".html","w",encoding="utf-8").write(page(T["titulo"],D,PB,"/og.jpg",body,{"@context":"https://schema.org","@type":"Blog","name":T["titulo"],"url":SITE+PB,"inLanguage":L,"publisher":ORG},ALT,"website"))
   for i,a in enumerate(A):
     url=a["url"]; img=a["img"]; alt={l:ruta(a["orig"],l) for l in LANGS if hay(a["orig"],l)}
     otras=[x for x in A if x is not a]; otras.sort(key=lambda x:-len(set(x["temas"])&set(a["temas"])))
@@ -130,5 +132,6 @@ def genera(L):
   json.dump([{k:a[k] for k in("url","img","titulo","entradilla","alt")}|{"slug":a["url"].split("/")[-1],"categoria":cat(a["categoria"]),"fecha":fecha(a["fecha"]),"min":mins(a)} for a in A[:3]],open(PB[1:]+"/ultimas.json","w",encoding="utf-8"),ensure_ascii=False,indent=1)
   viejos={f for f in os.listdir(PB[1:]) if f.endswith(".html")}-{a["url"].split("/")[-1]+".html" for a in A}
   if viejos: print("AVISO, páginas que ya no se generan:",L,viejos)
-  print(L,len(A),"artículos")
+  guias.genera(L,LANGS,page,pega,fecha,SITE,ORG,T)
+  print(L,len(A),"artículos y la guía")
 for l in LANGS: genera(l)

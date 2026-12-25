@@ -19,7 +19,7 @@
 
   // Dirección de la ficha: el nombre del proyecto antes de los dos puntos («Torre Iberá: …» → torre-ibera)
   const slug = (p) => String(p.titulo || "").split(":")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || String(p.id);
-  const url = (p) => "/proyectos/" + slug(p);
+  const url = (p) => "/ca/proyectos/" + slug(p);
   const cover = (p, w) => {
     const f = (p.fotos && p.fotos[0]) || "/linen.jpg";
     return w && f.includes("images.pexels.com") ? f.replace(/w=\d+/, "w=" + w) : f;

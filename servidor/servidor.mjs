@@ -127,7 +127,7 @@ http.createServer(async (req, res) => {
     if (u.pathname === "/api/subir" && req.method === "POST") return await subir(req, res, u);
     if (u.pathname === "/api/alta" && req.method === "POST") return await alta(req, res);
     if (u.pathname === "/api/alta-crm" && req.method === "POST") return await altaCrm(req, res);
-    const ruta = RUTAS[u.pathname] || (/^\/proyectos\/[^/]+\/?$|^(\/[a-z]{2})?\/comprar\/?$|^\/presentacion$/.test(u.pathname) && "proyecto");
+    const ruta = RUTAS[u.pathname] || (/^(\/(?:ca|pt|en|de|fr))?\/proyectos\/[^/]+\/?$|^(\/[a-z]{2})?\/comprar\/?$|^\/presentacion$/.test(u.pathname) && "proyecto");
     const h = ruta && (await api(ruta))[req.method === "HEAD" ? "GET" : req.method];
     if (!h) return send(res, 404, { error: "No existe" });
     const body = req.method === "POST" ? await cuerpo(req) : undefined;

@@ -153,7 +153,7 @@
         <li><b>Net rental yield:</b> deducts ${A.vacancia} month without a tenant per year, ${A.admin ? A.admin * 100 + " % rental management, " : ""}${(A.impMant * 100).toLocaleString("en-GB")} % of the value for property tax and maintenance, and adds ${A.gastosCompra * 100} % purchase costs to the investment.</li>
         <li><b>Total return:</b> net rent plus the estimated annual rise in the area.</li>
       </ul>
-      <p>${fuentes.length ? "Market data: " + E.esc(fuentes.join(" · ")) + ". " : ""}These are EReal PY estimates based on market data, not guaranteed returns.</p></details>`;
+      <p>${fuentes.length ? "Market data: " + (window.EREAL_LANG ? "InfoCasas (2026)" : E.esc(fuentes.join(" · "))) + ". " : ""}These are EReal PY estimates based on market data, not guaranteed returns.</p></details>`;
   }
 
   function render() {

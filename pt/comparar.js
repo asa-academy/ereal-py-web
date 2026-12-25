@@ -153,7 +153,7 @@
         <li><b>Rentabilidade líquida do aluguel:</b> desconta ${A.vacancia} mês sem inquilino por ano, ${A.admin ? A.admin * 100 + " % de administração do aluguel, " : ""}${(A.impMant * 100).toLocaleString("pt-BR")} % do valor para imposto predial e manutenção, e soma ${A.gastosCompra * 100} % de custos de compra ao investimento.</li>
         <li><b>Rentabilidade total:</b> renda líquida mais a alta anual estimada da região.</li>
       </ul>
-      <p>${fuentes.length ? "Dados de mercado: " + E.esc(fuentes.join(" · ")) + ". " : ""}São estimativas da EReal PY com dados de mercado, não rentabilidades garantidas.</p></details>`;
+      <p>${fuentes.length ? "Dados de mercado: " + (window.EREAL_LANG ? "InfoCasas (2026)" : E.esc(fuentes.join(" · "))) + ". " : ""}São estimativas da EReal PY com dados de mercado, não rentabilidades garantidas.</p></details>`;
   }
 
   function render() {

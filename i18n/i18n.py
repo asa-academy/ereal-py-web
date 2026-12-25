@@ -499,7 +499,7 @@ def cmd_build():
             h2 = add_alternates(h2, p, langs, c, lang)
             h2 = switcher(h2, p, lang, c)
             h2 = h2.replace("<head>", f'<head>\n<script>window.EREAL_LANG="{lang}";</script>', 1)
-            h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js"></script>\n</body>', 1)
+            h2 = h2.replace("</body>", f'<script src="/{lang}/i18n-data.js?v=2"></script>\n</body>', 1)
             with open(os.path.join(outdir, p), "w", encoding="utf-8") as fh:
                 fh.write(h2)
         for j in c["scripts"]:
@@ -518,7 +518,9 @@ def cmd_build():
         # traducción en pantalla de los valores que vienen de la intranet (estado, tipo, Sí/No...)
         data = {k: tr(k) for k in c.get("data", [])}
         data = {k: v for k, v in data.items() if v != k}
-        with open(os.path.join(outdir, "i18n-data.js"), "w", encoding="utf-8") as fh:
+        # textos de los proyectos (títulos, resúmenes, amenities...): los mismos que usa el servidor en las fichas
+        data.update(load(os.path.join(ROOT, "api", "_proyectos", f"{lang}.json"), {}))
+        with open(os.path.join(outdir, "i18n-data.js?v=2"), "w", encoding="utf-8") as fh:
             fh.write(DATA_JS.replace("__DICT__", json.dumps(data, ensure_ascii=False)))
         pending[lang] = sorted(miss)
     # páginas en español: hreflang y selector
@@ -540,12 +542,23 @@ def cmd_build():
 DATA_JS = r"""/* Generado por i18n.py: traduce en pantalla los valores de la intranet. No editar. */
 (function () {
   var D = __DICT__;
+  var L = window.EREAL_LANG, A = { en: " to ", de: " bis ", fr: " à " }[L] || " a ";
+  function de(k) { return Object.prototype.hasOwnProperty.call(D, k) ? D[k] : null; }
+  function tr(k) {
+    var v = de(k); if (v) return v;
+    if (/^[\d.,]+ a [\d.,]+( m²)?$/.test(k)) { k = k.replace(" a ", A); return L === "en" ? k.replace(/(\d),(\d)/g, "$1.$2") : k; }
+    if (/\n\s*\n/.test(k)) return k.split(/\n\s*\n/).map(function (x) { return de(x.trim()); }).filter(Boolean).join("\n\n") || k;
+    if (k.indexOf(" · ") > 0) return k.split(" · ").map(function (x) { return de(x) || x; }).join(" · ");
+    var i = k.lastIndexOf(" En Asunción solo"), a = i > 0 && de(k.slice(0, i)), b = i > 0 && de(k.slice(i + 1));
+    return a && b ? a + " " + b : k;
+  }
   function fix(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = w.nextNode())) list.push(n);
     list.forEach(function (t) {
       var raw = t.nodeValue, k = raw.trim();
-      if (k && Object.prototype.hasOwnProperty.call(D, k)) t.nodeValue = raw.replace(k, D[k]);
+      var v = k && tr(k);
+      if (v && v !== k) t.nodeValue = raw.replace(k, function () { return v; });
     });
   }
   function start() {

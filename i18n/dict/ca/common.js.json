@@ -5,6 +5,7 @@
  "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>",
  "/mes a la entrega": "/mes a l'entrega",
  "/mes hoy ·": "/mes avui ·",
+ "/proyectos/": "/ca/proyectos/",
  "1 km": "1 km",
  "Alquiler de larga duración": "Lloguer de llarga durada",
  "Alquiler estimado": "Lloguer estimat",
@@ -23,6 +24,7 @@
  "Demanda de la zona (Censo 2022)": "Demanda de la zona (Cens 2022)",
  "Descuento frente a la zona": "Descompte respecte a la zona",
  "Educación": "Educació",
+ "En construcción": "En construcció",
  "En obra ·": "En obra ·",
  "Entrada para reservar": "Entrada per reservar",
  "Entrega estimada": "Entrega estimada",
@@ -95,6 +97,5 @@
  "noviembre": "novembre",
  "octubre": "octubre",
  "personas": "persones",
- "septiembre": "setembre",
- "En construcción": "En construcció"
+ "septiembre": "setembre"
 }

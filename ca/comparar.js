@@ -153,7 +153,7 @@
         <li><b>Rendibilitat neta del lloguer:</b> descompta ${A.vacancia} mes sense llogater a l'any, ${A.admin ? A.admin * 100 + " % de gestió del lloguer, " : ""}${(A.impMant * 100).toLocaleString("ca-ES")} % del valor per a impost immobiliari i manteniment, i suma un ${A.gastosCompra * 100} % de despeses de compra a la inversió.</li>
         <li><b>Rendibilitat total:</b> renda neta més la pujada anual estimada de la zona.</li>
       </ul>
-      <p>${fuentes.length ? "Dades de mercat: " + E.esc(fuentes.join(" · ")) + ". " : ""}Són estimacions d'EReal PY amb dades de mercat, no rendibilitats garantides.</p></details>`;
+      <p>${fuentes.length ? "Dades de mercat: " + (window.EREAL_LANG ? "InfoCasas (2026)" : E.esc(fuentes.join(" · "))) + ". " : ""}Són estimacions d'EReal PY amb dades de mercat, no rendibilitats garantides.</p></details>`;
   }
 
   function render() {

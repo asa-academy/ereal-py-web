@@ -153,7 +153,7 @@
         <li><b>Rentabilité locative nette :</b> déduit ${A.vacancia} mois sans locataire par an, ${A.admin ? A.admin * 100 + " % de gestion locative, " : ""}${(A.impMant * 100).toLocaleString("fr-FR")} % de la valeur pour la taxe foncière et l'entretien, et ajoute ${A.gastosCompra * 100} % de frais d'achat à l'investissement.</li>
         <li><b>Rentabilité totale :</b> revenu net plus la hausse annuelle estimée de la zone.</li>
       </ul>
-      <p>${fuentes.length ? "Données de marché : " + E.esc(fuentes.join(" · ")) + ". " : ""}Ce sont des estimations d'EReal PY fondées sur des données de marché, pas des rentabilités garanties.</p></details>`;
+      <p>${fuentes.length ? "Données de marché : " + (window.EREAL_LANG ? "InfoCasas (2026)" : E.esc(fuentes.join(" · "))) + ". " : ""}Ce sont des estimations d'EReal PY fondées sur des données de marché, pas des rentabilités garanties.</p></details>`;
   }
 
   function render() {

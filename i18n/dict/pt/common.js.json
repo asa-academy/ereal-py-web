@@ -5,6 +5,7 @@
  "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>": "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">OpenStreetMap</a>",
  "/mes a la entrega": "/mês na entrega",
  "/mes hoy ·": "/mês hoje ·",
+ "/proyectos/": "/pt/proyectos/",
  "1 km": "1 km",
  "Alquiler de larga duración": "Aluguel de longa duração",
  "Alquiler estimado": "Aluguel estimado",
@@ -23,6 +24,7 @@
  "Demanda de la zona (Censo 2022)": "Demanda da região (Censo 2022)",
  "Descuento frente a la zona": "Desconto em relação à região",
  "Educación": "Educação",
+ "En construcción": "Em construção",
  "En obra ·": "Em obras ·",
  "Entrada para reservar": "Entrada para reservar",
  "Entrega estimada": "Entrega estimada",
@@ -95,6 +97,5 @@
  "noviembre": "novembro",
  "octubre": "outubro",
  "personas": "pessoas",
- "septiembre": "setembro",
- "En construcción": "Em construção"
+ "septiembre": "setembro"
 }

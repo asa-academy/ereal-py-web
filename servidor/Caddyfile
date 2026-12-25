@@ -14,7 +14,9 @@
 		}
 	}
 	redir /proyectos /comprar 308
-	@api path /api/* /sitemap.xml /proyectos/* /comprar /ca/comprar /pt/comprar /en/comprar /de/comprar /fr/comprar /presentacion
+	@proyIdioma path_regexp pi ^/(ca|pt|en|de|fr)/proyectos/?$
+	redir @proyIdioma /{re.pi.1}/comprar 308
+	@api path /api/* /sitemap.xml /proyectos/* /comprar /ca/comprar /pt/comprar /en/comprar /de/comprar /fr/comprar /presentacion /ca/proyectos/* /pt/proyectos/* /en/proyectos/* /de/proyectos/* /fr/proyectos/*
 	handle @api {
 		reverse_proxy 127.0.0.1:3000
 	}

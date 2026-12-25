@@ -153,7 +153,7 @@
         <li><b>Nettomietrendite:</b> zieht ${A.vacancia} Monat Leerstand pro Jahr, ${A.admin ? A.admin * 100 + " % Mietverwaltung, " : ""}${(A.impMant * 100).toLocaleString("de-DE")} % des Werts für Grundsteuer und Instandhaltung ab und addiert ${A.gastosCompra * 100} % Kaufnebenkosten zur Investition.</li>
         <li><b>Gesamtrendite:</b> Nettomiete plus der geschätzte jährliche Anstieg in der Gegend.</li>
       </ul>
-      <p>${fuentes.length ? "Marktdaten: " + E.esc(fuentes.join(" · ")) + ". " : ""}Dies sind Schätzungen von EReal PY auf Basis von Marktdaten, keine garantierten Renditen.</p></details>`;
+      <p>${fuentes.length ? "Marktdaten: " + (window.EREAL_LANG ? "InfoCasas (2026)" : E.esc(fuentes.join(" · "))) + ". " : ""}Dies sind Schätzungen von EReal PY auf Basis von Marktdaten, keine garantierten Renditen.</p></details>`;
   }
 
   function render() {

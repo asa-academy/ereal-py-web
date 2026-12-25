@@ -24,7 +24,8 @@ export async function GET(request) {
       if (!p.id || p.publicada === false) continue;
       // mismo nombre que E.slug en common.js
       const slug = String(p.titulo || "").split(":")[0].normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || p.id;
-      urls.push(`<url><loc>${esc(origin + "/proyectos/" + slug)}</loc>${data.updatedAt ? `<lastmod>${String(data.updatedAt).slice(0, 10)}</lastmod>` : ""}</url>`);
+      const al = [["es", loc("", "proyectos/" + slug)], ...LANGS.map((l) => [l, loc(l, "proyectos/" + slug)]), ["x-default", loc("", "proyectos/" + slug)]].map(([l, u]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(u)}"/>`).join("");
+      for (const l of ["", ...LANGS]) urls.push(`<url><loc>${esc(loc(l, "proyectos/" + slug))}</loc>${data.updatedAt ? `<lastmod>${String(data.updatedAt).slice(0, 10)}</lastmod>` : ""}${al}</url>`);
     }
   } catch { partial = true; }
   try {

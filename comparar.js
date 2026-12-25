@@ -153,7 +153,7 @@
         <li><b>Rentabilidad neta del alquiler:</b> descuenta ${A.vacancia} mes sin inquilino al año, ${A.admin ? A.admin * 100 + " % de gestión del alquiler, " : ""}${(A.impMant * 100).toLocaleString("es-ES")} % del valor para impuesto inmobiliario y mantenimiento, y suma un ${A.gastosCompra * 100} % de gastos de compra a la inversión.</li>
         <li><b>Rentabilidad total:</b> renta neta más la subida anual estimada de la zona.</li>
       </ul>
-      <p>${fuentes.length ? "Datos de mercado: " + E.esc(fuentes.join(" · ")) + ". " : ""}Son estimaciones de EReal PY con datos de mercado, no rentabilidades garantizadas.</p></details>`;
+      <p>${fuentes.length ? "Datos de mercado: " + (window.EREAL_LANG ? "InfoCasas (2026)" : E.esc(fuentes.join(" · "))) + ". " : ""}Son estimaciones de EReal PY con datos de mercado, no rentabilidades garantizadas.</p></details>`;
   }
 
   function render() {

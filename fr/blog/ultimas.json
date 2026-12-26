@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/paraguay-tourisme-visiteurs-hotels",
+  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.fr.jpg",
+  "titulo": "Le Paraguay accueille 34 % de visiteurs en plus et les hôtels se positionnent",
+  "entradilla": "Près d’un million de voyageurs en six mois et plusieurs chaînes avec des projets à Asunción. Ce qui est solide dans l’essor du tourisme et ce qui reste à voir.",
+  "alt": "Immeubles élevés au milieu d’espaces verts à Asunción",
+  "slug": "paraguay-tourisme-visiteurs-hotels",
+  "categoria": "Paraguay",
+  "fecha": "26 décembre 2026",
+  "min": 2
+ },
+ {
+  "url": "/fr/blog/etats-unis-ventes-maisons-plus-bas-2010",
+  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.fr.jpg",
+  "titulo": "Aux États-Unis, les ventes de maisons tombent au plus bas depuis 2010",
+  "entradilla": "Avec des taux immobiliers supérieurs à 7 %, les acheteurs sont moins nombreux. Les prix, eux, bougent à peine.",
+  "alt": "Vue aérienne d’un quartier résidentiel de maisons individuelles",
+  "slug": "etats-unis-ventes-maisons-plus-bas-2010",
+  "categoria": "Immobilier",
+  "fecha": "26 décembre 2026",
+  "min": 3
+ },
+ {
   "url": "/fr/blog/espagne-impot-residence-secondaire-2027",
   "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.fr.jpg",
   "titulo": "Vous avez une résidence secondaire en Espagne ? L’impôt change le 1er janvier",
@@ -8,28 +30,6 @@
   "slug": "espagne-impot-residence-secondaire-2027",
   "categoria": "Espagne",
   "fecha": "25 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/portugal-prix-logement-hausse-ralentit",
-  "img": "/blog/img/portugal-precio-vivienda-sube-frena.fr.jpg",
-  "titulo": "Au Portugal, les prix du logement grimpent de 15,2 %, mais commencent à s’essouffler",
-  "entradilla": "La hausse ralentit pour le troisième trimestre consécutif et les ventes reculent. Dans le même temps, les acheteurs qui résident à l’étranger reviennent.",
-  "alt": "Toits rouges et façades claires dans un quartier ancien de Lisbonne",
-  "slug": "portugal-prix-logement-hausse-ralentit",
-  "categoria": "Immobilier",
-  "fecha": "25 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/espagne-credit-immobilier-moins-cher-que-loyer",
-  "img": "/blog/img/espana-hipoteca-mas-barata-que-alquiler.fr.jpg",
-  "titulo": "En Espagne, le crédit immobilier coûte 22 % de moins que le loyer, mais il faut d’abord épargner 82 000 US$",
-  "entradilla": "Rembourser son propre appartement revient en moyenne moins cher chaque mois que d’en louer un comparable. Le problème, c’est l’apport, surtout à Madrid, Palma et Barcelone.",
-  "alt": "Main tenant les clés d’un logement et un porte-clés en forme de maison",
-  "slug": "espagne-credit-immobilier-moins-cher-que-loyer",
-  "categoria": "Espagne",
-  "fecha": "24 décembre 2026",
   "min": 3
  }
 ]

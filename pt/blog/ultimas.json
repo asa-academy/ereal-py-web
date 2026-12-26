@@ -1,5 +1,27 @@
 [
  {
+  "url": "/pt/blog/paraguai-turismo-cresce-visitantes-hoteis",
+  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.pt.jpg",
+  "titulo": "Paraguai recebe 34% mais visitantes e os hotéis tomam posição",
+  "entradilla": "Quase um milhão de viajantes em seis meses e várias redes com planos em Assunção. O que há de sólido no avanço do turismo e o que falta ver.",
+  "alt": "Prédios altos entre áreas verdes em Assunção",
+  "slug": "paraguai-turismo-cresce-visitantes-hoteis",
+  "categoria": "Paraguai",
+  "fecha": "26 de dezembro de 2026",
+  "min": 2
+ },
+ {
+  "url": "/pt/blog/estados-unidos-venda-casas-minimo-2010",
+  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.pt.jpg",
+  "titulo": "A venda de casas nos Estados Unidos cai ao nível mais baixo desde 2010",
+  "entradilla": "Com o financiamento imobiliário acima de 7%, menos gente compra. Os preços, porém, quase não se mexem.",
+  "alt": "Vista aérea de um bairro residencial de casas unifamiliares",
+  "slug": "estados-unidos-venda-casas-minimo-2010",
+  "categoria": "Mercado imobiliário",
+  "fecha": "26 de dezembro de 2026",
+  "min": 2
+ },
+ {
   "url": "/pt/blog/espanha-imposto-segunda-moradia-2027",
   "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.pt.jpg",
   "titulo": "Tem um segundo imóvel na Espanha? O imposto muda em 1 de janeiro",
@@ -8,28 +30,6 @@
   "slug": "espanha-imposto-segunda-moradia-2027",
   "categoria": "Espanha",
   "fecha": "25 de dezembro de 2026",
-  "min": 3
- },
- {
-  "url": "/pt/blog/portugal-preco-imoveis-sobe-perde-forca",
-  "img": "/blog/img/portugal-precio-vivienda-sube-frena.pt.jpg",
-  "titulo": "Preço dos imóveis em Portugal sobe 15,2%, mas começa a perder força",
-  "entradilla": "Os preços desaceleram pelo terceiro trimestre seguido e vendem-se menos casas. Ao mesmo tempo, voltam os compradores que residem fora do país.",
-  "alt": "Telhados vermelhos e fachadas claras em um bairro antigo de Lisboa",
-  "slug": "portugal-preco-imoveis-sobe-perde-forca",
-  "categoria": "Mercado imobiliário",
-  "fecha": "25 de dezembro de 2026",
-  "min": 3
- },
- {
-  "url": "/pt/blog/espanha-financiamento-mais-barato-que-aluguel",
-  "img": "/blog/img/espana-hipoteca-mas-barata-que-alquiler.pt.jpg",
-  "titulo": "Na Espanha, a parcela do financiamento custa 22% menos que o aluguel, mas antes é preciso juntar US$ 82.000",
-  "entradilla": "Pagar o apartamento próprio sai, em média, mais barato por mês do que alugar um parecido. O problema está na entrada, sobretudo em Madri, Palma e Barcelona.",
-  "alt": "Mão com as chaves de um imóvel e um chaveiro em forma de casa",
-  "slug": "espanha-financiamento-mais-barato-que-aluguel",
-  "categoria": "Espanha",
-  "fecha": "24 de dezembro de 2026",
   "min": 3
  }
 ]

@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/paraguay-tourism-visitors-up-hotels",
+  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.en.jpg",
+  "titulo": "Paraguay welcomes 34% more visitors and hotel chains move in",
+  "entradilla": "Almost a million travellers in six months and several chains with plans in Asunción. What is solid about the tourism boom and what remains to be seen.",
+  "alt": "Tall buildings among green areas in Asunción",
+  "slug": "paraguay-tourism-visitors-up-hotels",
+  "categoria": "Paraguay",
+  "fecha": "26 December 2026",
+  "min": 2
+ },
+ {
+  "url": "/en/blog/us-home-sales-lowest-since-2010",
+  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.en.jpg",
+  "titulo": "US home sales fall to their lowest level since 2010",
+  "entradilla": "With mortgage rates above 7%, fewer people are buying. Prices, however, are barely moving.",
+  "alt": "Aerial view of a residential neighbourhood of detached houses",
+  "slug": "us-home-sales-lowest-since-2010",
+  "categoria": "Real estate",
+  "fecha": "26 December 2026",
+  "min": 2
+ },
+ {
   "url": "/en/blog/spain-second-home-tax-2027",
   "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.en.jpg",
   "titulo": "Do you own a second home in Spain? The tax changes on 1 January",
@@ -9,27 +31,5 @@
   "categoria": "Spain",
   "fecha": "25 December 2026",
   "min": 3
- },
- {
-  "url": "/en/blog/portugal-house-prices-rise-slowing",
-  "img": "/blog/img/portugal-precio-vivienda-sube-frena.en.jpg",
-  "titulo": "Home prices in Portugal are up 15.2%, but starting to lose momentum",
-  "entradilla": "Price growth has slowed for a third quarter in a row and fewer homes are being sold. At the same time, buyers living outside the country are coming back.",
-  "alt": "Red rooftops and pale façades in an old quarter of Lisbon",
-  "slug": "portugal-house-prices-rise-slowing",
-  "categoria": "Real estate",
-  "fecha": "25 December 2026",
-  "min": 3
- },
- {
-  "url": "/en/blog/spain-mortgage-cheaper-than-rent",
-  "img": "/blog/img/espana-hipoteca-mas-barata-que-alquiler.en.jpg",
-  "titulo": "In Spain a mortgage costs 22% less than rent, but first you need US$ 82,000 in savings",
-  "entradilla": "On average, paying for your own apartment works out cheaper each month than renting a similar one. The problem is the deposit, especially in Madrid, Palma and Barcelona.",
-  "alt": "Hand holding the keys to a home on a house-shaped key ring",
-  "slug": "spain-mortgage-cheaper-than-rent",
-  "categoria": "Spain",
-  "fecha": "24 December 2026",
-  "min": 2
  }
 ]

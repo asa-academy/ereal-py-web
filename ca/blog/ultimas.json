@@ -1,5 +1,27 @@
 [
  {
+  "url": "/ca/blog/paraguai-turisme-creix-visitants-hotels",
+  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.ca.jpg",
+  "titulo": "El Paraguai rep un 34 % més de visitants i els hotels prenen posicions",
+  "entradilla": "Gairebé un milió de viatgers en sis mesos i diverses cadenes amb plans a Asunción. Què hi ha de sòlid en l'auge del turisme i què falta per veure.",
+  "alt": "Edificis alts entre zones verdes a Asunción",
+  "slug": "paraguai-turisme-creix-visitants-hotels",
+  "categoria": "Paraguai",
+  "fecha": "26 de desembre del 2026",
+  "min": 2
+ },
+ {
+  "url": "/ca/blog/estats-units-venda-cases-minim-2010",
+  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.ca.jpg",
+  "titulo": "La venda de cases als Estats Units cau al nivell més baix des del 2010",
+  "entradilla": "Amb les hipoteques per sobre del 7 %, compra menys gent. Els preus, en canvi, amb prou feines es mouen.",
+  "alt": "Vista aèria d'un barri residencial de cases unifamiliars",
+  "slug": "estats-units-venda-cases-minim-2010",
+  "categoria": "Real estate",
+  "fecha": "26 de desembre del 2026",
+  "min": 2
+ },
+ {
   "url": "/ca/blog/espanya-impost-segona-residencia-2027",
   "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.ca.jpg",
   "titulo": "Tens una segona residència a Espanya? L'impost canvia l'1 de gener",
@@ -9,27 +31,5 @@
   "categoria": "Espanya",
   "fecha": "25 de desembre del 2026",
   "min": 3
- },
- {
-  "url": "/ca/blog/portugal-preu-habitatge-puja-i-frena",
-  "img": "/blog/img/portugal-precio-vivienda-sube-frena.ca.jpg",
-  "titulo": "L'habitatge a Portugal puja un 15,2 %, però comença a perdre força",
-  "entradilla": "Els preus frenen per tercer trimestre seguit i es venen menys cases. Alhora, tornen els compradors que resideixen fora del país.",
-  "alt": "Teulades vermelles i façanes clares en un barri antic de Lisboa",
-  "slug": "portugal-preu-habitatge-puja-i-frena",
-  "categoria": "Real estate",
-  "fecha": "25 de desembre del 2026",
-  "min": 3
- },
- {
-  "url": "/ca/blog/espanya-hipoteca-mes-barata-que-lloguer",
-  "img": "/blog/img/espana-hipoteca-mas-barata-que-alquiler.ca.jpg",
-  "titulo": "A Espanya la hipoteca costa un 22 % menys que el lloguer, però abans cal estalviar US$ 82.000",
-  "entradilla": "Pagar el pis propi surt de mitjana més barat cada mes que llogar-ne un de semblant. El problema és l'entrada, sobretot a Madrid, Palma i Barcelona.",
-  "alt": "Mà amb les claus d'un habitatge i un clauer en forma de casa",
-  "slug": "espanya-hipoteca-mes-barata-que-lloguer",
-  "categoria": "Espanya",
-  "fecha": "24 de desembre del 2026",
-  "min": 2
  }
 ]

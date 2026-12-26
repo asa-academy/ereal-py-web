@@ -1,5 +1,27 @@
 [
  {
+  "url": "/blog/paraguay-turismo-crece-visitantes-hoteles",
+  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.jpg",
+  "titulo": "Paraguay recibe un 34 % más de visitantes y los hoteles toman posiciones",
+  "entradilla": "Casi un millón de viajeros en seis meses y varias cadenas con planes en Asunción. Qué hay de sólido en el auge del turismo y qué falta por ver.",
+  "alt": "Edificios altos entre zonas verdes en Asunción",
+  "slug": "paraguay-turismo-crece-visitantes-hoteles",
+  "categoria": "Paraguay",
+  "fecha": "26 de diciembre de 2026",
+  "min": 2
+ },
+ {
+  "url": "/blog/estados-unidos-venta-casas-minimo-2010",
+  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.jpg",
+  "titulo": "La venta de casas en Estados Unidos cae a su nivel más bajo desde 2010",
+  "entradilla": "Con las hipotecas por encima del 7 %, compran menos personas. Los precios, sin embargo, apenas se mueven.",
+  "alt": "Vista aérea de un barrio residencial de casas unifamiliares",
+  "slug": "estados-unidos-venta-casas-minimo-2010",
+  "categoria": "Real estate",
+  "fecha": "26 de diciembre de 2026",
+  "min": 2
+ },
+ {
   "url": "/blog/espana-impuesto-segunda-vivienda-2027",
   "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.jpg",
   "titulo": "¿Tienes una segunda vivienda en España? El impuesto cambia el 1 de enero",
@@ -9,27 +31,5 @@
   "categoria": "España",
   "fecha": "25 de diciembre de 2026",
   "min": 3
- },
- {
-  "url": "/blog/portugal-precio-vivienda-sube-frena",
-  "img": "/blog/img/portugal-precio-vivienda-sube-frena.jpg",
-  "titulo": "La vivienda en Portugal sube un 15,2 %, pero empieza a perder fuerza",
-  "entradilla": "Los precios se frenan por tercer trimestre seguido y se venden menos casas. A la vez, vuelven los compradores que residen fuera del país.",
-  "alt": "Tejados rojos y fachadas claras en un barrio antiguo de Lisboa",
-  "slug": "portugal-precio-vivienda-sube-frena",
-  "categoria": "Real estate",
-  "fecha": "25 de diciembre de 2026",
-  "min": 3
- },
- {
-  "url": "/blog/espana-hipoteca-mas-barata-que-alquiler",
-  "img": "/blog/img/espana-hipoteca-mas-barata-que-alquiler.jpg",
-  "titulo": "En España la hipoteca cuesta un 22 % menos que el alquiler, pero antes hay que ahorrar US$ 82.000",
-  "entradilla": "Pagar el piso propio sale de media más barato cada mes que alquilar uno parecido. El problema está en la entrada, sobre todo en Madrid, Palma y Barcelona.",
-  "alt": "Mano con las llaves de una vivienda y un llavero en forma de casa",
-  "slug": "espana-hipoteca-mas-barata-que-alquiler",
-  "categoria": "España",
-  "fecha": "24 de diciembre de 2026",
-  "min": 2
  }
 ]

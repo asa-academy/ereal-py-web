@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/prix-logement-mondial-baisse-inflation",
+  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.fr.jpg",
+  "titulo": "Le logement mondial perd de sa valeur réelle pour le seizième trimestre de suite",
+  "entradilla": "Les prix montent, mais moins que l’inflation. C’est la plus longue série depuis 2008, même si, dans la plupart des pays analysés, le logement continue de prendre de la valeur.",
+  "alt": "Vue aérienne d’un quartier résidentiel avec des maisons et des arbres",
+  "slug": "prix-logement-mondial-baisse-inflation",
+  "categoria": "Immobilier",
+  "fecha": "27 décembre 2026",
+  "min": 3
+ },
+ {
+  "url": "/fr/blog/espagne-hausse-loyer-2027-plafond",
+  "img": "/blog/img/espana-subida-alquiler-2027-limite.fr.jpg",
+  "titulo": "Loyers en Espagne : qui ne peut rien augmenter en 2027 et qui peut aller jusqu’à 2 %",
+  "entradilla": "Les révisions annuelles sont soumises à un plafond spécial jusqu’au 31 décembre 2027. Tout dépend de deux points : le loyer dépasse-t-il déjà l’indice officiel et y a-t-il un nouvel accord ?",
+  "alt": "Balcons avec des drapeaux espagnols sur un immeuble d’habitation",
+  "slug": "espagne-hausse-loyer-2027-plafond",
+  "categoria": "Espagne",
+  "fecha": "27 décembre 2026",
+  "min": 3
+ },
+ {
   "url": "/fr/blog/paraguay-tourisme-visiteurs-hotels",
   "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.fr.jpg",
   "titulo": "Le Paraguay accueille 34 % de visiteurs en plus et les hôtels se positionnent",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "26 décembre 2026",
   "min": 2
- },
- {
-  "url": "/fr/blog/etats-unis-ventes-maisons-plus-bas-2010",
-  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.fr.jpg",
-  "titulo": "Aux États-Unis, les ventes de maisons tombent au plus bas depuis 2010",
-  "entradilla": "Avec des taux immobiliers supérieurs à 7 %, les acheteurs sont moins nombreux. Les prix, eux, bougent à peine.",
-  "alt": "Vue aérienne d’un quartier résidentiel de maisons individuelles",
-  "slug": "etats-unis-ventes-maisons-plus-bas-2010",
-  "categoria": "Immobilier",
-  "fecha": "26 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/espagne-impot-residence-secondaire-2027",
-  "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.fr.jpg",
-  "titulo": "Vous avez une résidence secondaire en Espagne ? L’impôt change le 1er janvier",
-  "entradilla": "Le fisc espagnol va calculer autrement le montant à déclarer pour un logement que vous ne louez pas. Certains propriétaires paieront plus, d’autres moins. Voici comment savoir dans quel groupe vous êtes.",
-  "alt": "Immeubles d’appartements face à la mer sur la côte de Benidorm",
-  "slug": "espagne-impot-residence-secondaire-2027",
-  "categoria": "Espagne",
-  "fecha": "25 décembre 2026",
-  "min": 3
  }
 ]

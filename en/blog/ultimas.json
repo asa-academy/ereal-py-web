@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/world-house-prices-fall-after-inflation",
+  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.en.jpg",
+  "titulo": "World housing loses real value for the sixteenth quarter in a row",
+  "entradilla": "Prices are rising, but by less than inflation. It is the longest streak since 2008, although in most of the countries analysed housing is still gaining value.",
+  "alt": "Aerial view of a residential neighbourhood with houses and trees",
+  "slug": "world-house-prices-fall-after-inflation",
+  "categoria": "Real estate",
+  "fecha": "27 December 2026",
+  "min": 2
+ },
+ {
+  "url": "/en/blog/spain-rent-increase-cap-2027",
+  "img": "/blog/img/espana-subida-alquiler-2027-limite.en.jpg",
+  "titulo": "Renting in Spain: who cannot raise the rent at all in 2027, and who can by up to 2%",
+  "entradilla": "Annual reviews are subject to a special cap until 31 December 2027. It all depends on whether the rent is already above the official index and whether there is a new agreement.",
+  "alt": "Balconies with Spanish flags on a residential building",
+  "slug": "spain-rent-increase-cap-2027",
+  "categoria": "Spain",
+  "fecha": "27 December 2026",
+  "min": 3
+ },
+ {
   "url": "/en/blog/paraguay-tourism-visitors-up-hotels",
   "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.en.jpg",
   "titulo": "Paraguay welcomes 34% more visitors and hotel chains move in",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "26 December 2026",
   "min": 2
- },
- {
-  "url": "/en/blog/us-home-sales-lowest-since-2010",
-  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.en.jpg",
-  "titulo": "US home sales fall to their lowest level since 2010",
-  "entradilla": "With mortgage rates above 7%, fewer people are buying. Prices, however, are barely moving.",
-  "alt": "Aerial view of a residential neighbourhood of detached houses",
-  "slug": "us-home-sales-lowest-since-2010",
-  "categoria": "Real estate",
-  "fecha": "26 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/spain-second-home-tax-2027",
-  "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.en.jpg",
-  "titulo": "Do you own a second home in Spain? The tax changes on 1 January",
-  "entradilla": "The Spanish tax authority will use a new method to work out what you declare for a home you do not rent out. Some owners will pay more and others less. Here is how to tell which group you are in.",
-  "alt": "Apartment buildings on the seafront in Benidorm",
-  "slug": "spain-second-home-tax-2027",
-  "categoria": "Spain",
-  "fecha": "25 December 2026",
-  "min": 3
  }
 ]

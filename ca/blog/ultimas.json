@@ -1,5 +1,27 @@
 [
  {
+  "url": "/ca/blog/preu-habitatge-mundial-cau-inflacio",
+  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.ca.jpg",
+  "titulo": "L'habitatge mundial perd valor real per setzè trimestre seguit",
+  "entradilla": "Els preus pugen, però menys que la inflació. És la ratxa més llarga des del 2008, tot i que a la majoria dels països analitzats l'habitatge continua guanyant valor.",
+  "alt": "Vista aèria d'un barri residencial amb cases i arbres",
+  "slug": "preu-habitatge-mundial-cau-inflacio",
+  "categoria": "Real estate",
+  "fecha": "27 de desembre del 2026",
+  "min": 2
+ },
+ {
+  "url": "/ca/blog/espanya-pujada-lloguer-2027-limit",
+  "img": "/blog/img/espana-subida-alquiler-2027-limite.ca.jpg",
+  "titulo": "Lloguer a Espanya: qui no pot apujar res el 2027 i qui fins a un 2 %",
+  "entradilla": "Les revisions anuals tenen un límit especial fins al 31 de desembre del 2027. Tot depèn de si la renda ja supera l'índex oficial i de si hi ha un nou acord.",
+  "alt": "Balcons amb banderes d'Espanya en un edifici d'habitatges",
+  "slug": "espanya-pujada-lloguer-2027-limit",
+  "categoria": "Espanya",
+  "fecha": "27 de desembre del 2026",
+  "min": 3
+ },
+ {
   "url": "/ca/blog/paraguai-turisme-creix-visitants-hotels",
   "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.ca.jpg",
   "titulo": "El Paraguai rep un 34 % més de visitants i els hotels prenen posicions",
@@ -9,27 +31,5 @@
   "categoria": "Paraguai",
   "fecha": "26 de desembre del 2026",
   "min": 2
- },
- {
-  "url": "/ca/blog/estats-units-venda-cases-minim-2010",
-  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.ca.jpg",
-  "titulo": "La venda de cases als Estats Units cau al nivell més baix des del 2010",
-  "entradilla": "Amb les hipoteques per sobre del 7 %, compra menys gent. Els preus, en canvi, amb prou feines es mouen.",
-  "alt": "Vista aèria d'un barri residencial de cases unifamiliars",
-  "slug": "estats-units-venda-cases-minim-2010",
-  "categoria": "Real estate",
-  "fecha": "26 de desembre del 2026",
-  "min": 2
- },
- {
-  "url": "/ca/blog/espanya-impost-segona-residencia-2027",
-  "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.ca.jpg",
-  "titulo": "Tens una segona residència a Espanya? L'impost canvia l'1 de gener",
-  "entradilla": "Hisenda calcularà d'una altra manera el que declares per una casa que no llogues. Alguns propietaris pagaran més i d'altres, menys. Així pots saber en quin grup ets.",
-  "alt": "Edificis d'apartaments davant del mar a la costa de Benidorm",
-  "slug": "espanya-impost-segona-residencia-2027",
-  "categoria": "Espanya",
-  "fecha": "25 de desembre del 2026",
-  "min": 3
  }
 ]

@@ -1,5 +1,27 @@
 [
  {
+  "url": "/de/blog/immobilienpreise-weltweit-fallen-inflation",
+  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.de.jpg",
+  "titulo": "Wohnimmobilien verlieren weltweit das sechzehnte Quartal in Folge real an Wert",
+  "entradilla": "Die Preise steigen, aber langsamer als die Inflation. Es ist die längste Serie seit 2008, auch wenn Wohnraum in den meisten untersuchten Ländern weiter an Wert gewinnt.",
+  "alt": "Luftaufnahme eines Wohnviertels mit Häusern und Bäumen",
+  "slug": "immobilienpreise-weltweit-fallen-inflation",
+  "categoria": "Immobilien",
+  "fecha": "27. Dezember 2026",
+  "min": 2
+ },
+ {
+  "url": "/de/blog/spanien-mieterhoehung-2027-obergrenze",
+  "img": "/blog/img/espana-subida-alquiler-2027-limite.de.jpg",
+  "titulo": "Miete in Spanien: Wer 2027 gar nicht erhöhen darf und wer um bis zu 2 %",
+  "entradilla": "Für jährliche Mietanpassungen gilt bis zum 31. Dezember 2027 eine besondere Obergrenze. Entscheidend ist, ob die Miete bereits über dem offiziellen Index liegt und ob es eine neue Vereinbarung gibt.",
+  "alt": "Balkone mit spanischen Flaggen an einem Wohnhaus",
+  "slug": "spanien-mieterhoehung-2027-obergrenze",
+  "categoria": "Spanien",
+  "fecha": "27. Dezember 2026",
+  "min": 2
+ },
+ {
   "url": "/de/blog/paraguay-tourismus-waechst-hotels",
   "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.de.jpg",
   "titulo": "Paraguay empfängt 34 % mehr Besucher, und Hotelketten bringen sich in Stellung",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "26. Dezember 2026",
   "min": 2
- },
- {
-  "url": "/de/blog/usa-hausverkaeufe-tiefster-stand-seit-2010",
-  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.de.jpg",
-  "titulo": "Hausverkäufe in den USA fallen auf den tiefsten Stand seit 2010",
-  "entradilla": "Bei Hypothekenzinsen von über 7 % kaufen weniger Menschen. Die Preise bewegen sich dagegen kaum.",
-  "alt": "Luftaufnahme eines Wohngebiets mit Einfamilienhäusern",
-  "slug": "usa-hausverkaeufe-tiefster-stand-seit-2010",
-  "categoria": "Immobilien",
-  "fecha": "26. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/spanien-zweitwohnung-steuer-2027",
-  "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.de.jpg",
-  "titulo": "Zweitwohnung in Spanien? Die Steuerregeln ändern sich am 1. Januar",
-  "entradilla": "Das spanische Finanzamt berechnet künftig anders, was Sie für eine nicht vermietete Immobilie angeben müssen. Manche Eigentümer zahlen mehr, andere weniger. So finden Sie heraus, zu welcher Gruppe Sie gehören.",
-  "alt": "Apartmenthäuser am Meer an der Küste von Benidorm",
-  "slug": "spanien-zweitwohnung-steuer-2027",
-  "categoria": "Spanien",
-  "fecha": "25. Dezember 2026",
-  "min": 3
  }
 ]

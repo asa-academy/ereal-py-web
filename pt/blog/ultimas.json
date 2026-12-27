@@ -1,5 +1,27 @@
 [
  {
+  "url": "/pt/blog/preco-imoveis-mundo-cai-inflacao",
+  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.pt.jpg",
+  "titulo": "Imóveis no mundo perdem valor real pelo décimo sexto trimestre seguido",
+  "entradilla": "Os preços sobem, mas menos que a inflação. É a sequência mais longa desde 2008, embora na maioria dos países analisados a moradia continue ganhando valor.",
+  "alt": "Vista aérea de um bairro residencial com casas e árvores",
+  "slug": "preco-imoveis-mundo-cai-inflacao",
+  "categoria": "Mercado imobiliário",
+  "fecha": "27 de dezembro de 2026",
+  "min": 2
+ },
+ {
+  "url": "/pt/blog/espanha-reajuste-aluguel-2027-limite",
+  "img": "/blog/img/espana-subida-alquiler-2027-limite.pt.jpg",
+  "titulo": "Aluguel na Espanha: quem não pode aumentar nada em 2027 e quem pode até 2%",
+  "entradilla": "Os reajustes anuais têm um teto especial até 31 de dezembro de 2027. Tudo depende de o aluguel já superar ou não o índice oficial e de haver um novo acordo.",
+  "alt": "Sacadas com bandeiras da Espanha em um prédio residencial",
+  "slug": "espanha-reajuste-aluguel-2027-limite",
+  "categoria": "Espanha",
+  "fecha": "27 de dezembro de 2026",
+  "min": 2
+ },
+ {
   "url": "/pt/blog/paraguai-turismo-cresce-visitantes-hoteis",
   "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.pt.jpg",
   "titulo": "Paraguai recebe 34% mais visitantes e os hotéis tomam posição",
@@ -9,27 +31,5 @@
   "categoria": "Paraguai",
   "fecha": "26 de dezembro de 2026",
   "min": 2
- },
- {
-  "url": "/pt/blog/estados-unidos-venda-casas-minimo-2010",
-  "img": "/blog/img/estados-unidos-venta-casas-minimo-2010.pt.jpg",
-  "titulo": "A venda de casas nos Estados Unidos cai ao nível mais baixo desde 2010",
-  "entradilla": "Com o financiamento imobiliário acima de 7%, menos gente compra. Os preços, porém, quase não se mexem.",
-  "alt": "Vista aérea de um bairro residencial de casas unifamiliares",
-  "slug": "estados-unidos-venda-casas-minimo-2010",
-  "categoria": "Mercado imobiliário",
-  "fecha": "26 de dezembro de 2026",
-  "min": 2
- },
- {
-  "url": "/pt/blog/espanha-imposto-segunda-moradia-2027",
-  "img": "/blog/img/espana-impuesto-segunda-vivienda-2027.pt.jpg",
-  "titulo": "Tem um segundo imóvel na Espanha? O imposto muda em 1 de janeiro",
-  "entradilla": "O fisco espanhol vai calcular de outra forma o que você declara por uma casa que não aluga. Alguns proprietários pagarão mais e outros, menos. Veja como saber em que grupo você está.",
-  "alt": "Prédios de apartamentos em frente ao mar na costa de Benidorm",
-  "slug": "espanha-imposto-segunda-moradia-2027",
-  "categoria": "Espanha",
-  "fecha": "25 de dezembro de 2026",
-  "min": 3
  }
 ]

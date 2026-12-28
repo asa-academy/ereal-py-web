@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/paraguay-record-approved-investment-2026",
+  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.en.jpg",
+  "titulo": "Paraguay approves US$ 2,167 million in investment, a record with small print",
+  "entradilla": "207 projects received tax incentives in 2026, more than ever. Almost two thirds of the money was approved in a single session and has yet to be spent.",
+  "alt": "Construction cranes above an industrial area at dusk",
+  "slug": "paraguay-record-approved-investment-2026",
+  "categoria": "Paraguay",
+  "fecha": "28 December 2026",
+  "min": 2
+ },
+ {
+  "url": "/en/blog/spain-house-price-forecast-2027",
+  "img": "/blog/img/espana-prevision-precio-vivienda-2027.en.jpg",
+  "titulo": "Spanish housing in 2027: why some expect a 0.4% rise and others 7%",
+  "entradilla": "Banks and valuers see another clear rise. Estate agents, by contrast, expect prices to be almost flat. None of them forecasts a general fall.",
+  "alt": "Residential buildings with balconies on a street in central Madrid",
+  "slug": "spain-house-price-forecast-2027",
+  "categoria": "Spain",
+  "fecha": "28 December 2026",
+  "min": 2
+ },
+ {
   "url": "/en/blog/world-house-prices-fall-after-inflation",
   "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.en.jpg",
   "titulo": "World housing loses real value for the sixteenth quarter in a row",
@@ -8,28 +30,6 @@
   "slug": "world-house-prices-fall-after-inflation",
   "categoria": "Real estate",
   "fecha": "27 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/spain-rent-increase-cap-2027",
-  "img": "/blog/img/espana-subida-alquiler-2027-limite.en.jpg",
-  "titulo": "Renting in Spain: who cannot raise the rent at all in 2027, and who can by up to 2%",
-  "entradilla": "Annual reviews are subject to a special cap until 31 December 2027. It all depends on whether the rent is already above the official index and whether there is a new agreement.",
-  "alt": "Balconies with Spanish flags on a residential building",
-  "slug": "spain-rent-increase-cap-2027",
-  "categoria": "Spain",
-  "fecha": "27 December 2026",
-  "min": 3
- },
- {
-  "url": "/en/blog/paraguay-tourism-visitors-up-hotels",
-  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.en.jpg",
-  "titulo": "Paraguay welcomes 34% more visitors and hotel chains move in",
-  "entradilla": "Almost a million travellers in six months and several chains with plans in Asunción. What is solid about the tourism boom and what remains to be seen.",
-  "alt": "Tall buildings among green areas in Asunción",
-  "slug": "paraguay-tourism-visitors-up-hotels",
-  "categoria": "Paraguay",
-  "fecha": "26 December 2026",
   "min": 2
  }
 ]

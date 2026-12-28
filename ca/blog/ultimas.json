@@ -1,5 +1,27 @@
 [
  {
+  "url": "/ca/blog/paraguai-record-inversio-aprovada-2026",
+  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.ca.jpg",
+  "titulo": "El Paraguai aprova US$ 2.167 milions en inversions, un rècord amb lletra petita",
+  "entradilla": "207 projectes van rebre incentius fiscals el 2026, més que mai. Gairebé dos terços dels diners es van aprovar en una sola sessió i encara s'han d'executar.",
+  "alt": "Grues de construcció sobre una zona industrial al capvespre",
+  "slug": "paraguai-record-inversio-aprovada-2026",
+  "categoria": "Paraguai",
+  "fecha": "28 de desembre del 2026",
+  "min": 2
+ },
+ {
+  "url": "/ca/blog/espanya-previsio-preu-habitatge-2027",
+  "img": "/blog/img/espana-prevision-precio-vivienda-2027.ca.jpg",
+  "titulo": "Habitatge a Espanya el 2027: per què uns esperen un 0,4 % més i d'altres un 7 %",
+  "entradilla": "Bancs i taxadores veuen una altra pujada clara. Els agents immobiliaris, en canvi, esperen preus gairebé aturats. Ningú no anuncia una baixada general.",
+  "alt": "Edificis d'habitatges amb balcons en un carrer del centre de Madrid",
+  "slug": "espanya-previsio-preu-habitatge-2027",
+  "categoria": "Espanya",
+  "fecha": "28 de desembre del 2026",
+  "min": 2
+ },
+ {
   "url": "/ca/blog/preu-habitatge-mundial-cau-inflacio",
   "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.ca.jpg",
   "titulo": "L'habitatge mundial perd valor real per setzè trimestre seguit",
@@ -8,28 +30,6 @@
   "slug": "preu-habitatge-mundial-cau-inflacio",
   "categoria": "Real estate",
   "fecha": "27 de desembre del 2026",
-  "min": 2
- },
- {
-  "url": "/ca/blog/espanya-pujada-lloguer-2027-limit",
-  "img": "/blog/img/espana-subida-alquiler-2027-limite.ca.jpg",
-  "titulo": "Lloguer a Espanya: qui no pot apujar res el 2027 i qui fins a un 2 %",
-  "entradilla": "Les revisions anuals tenen un límit especial fins al 31 de desembre del 2027. Tot depèn de si la renda ja supera l'índex oficial i de si hi ha un nou acord.",
-  "alt": "Balcons amb banderes d'Espanya en un edifici d'habitatges",
-  "slug": "espanya-pujada-lloguer-2027-limit",
-  "categoria": "Espanya",
-  "fecha": "27 de desembre del 2026",
-  "min": 3
- },
- {
-  "url": "/ca/blog/paraguai-turisme-creix-visitants-hotels",
-  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.ca.jpg",
-  "titulo": "El Paraguai rep un 34 % més de visitants i els hotels prenen posicions",
-  "entradilla": "Gairebé un milió de viatgers en sis mesos i diverses cadenes amb plans a Asunción. Què hi ha de sòlid en l'auge del turisme i què falta per veure.",
-  "alt": "Edificis alts entre zones verdes a Asunción",
-  "slug": "paraguai-turisme-creix-visitants-hotels",
-  "categoria": "Paraguai",
-  "fecha": "26 de desembre del 2026",
   "min": 2
  }
 ]

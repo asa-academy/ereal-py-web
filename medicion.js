@@ -52,6 +52,7 @@
     else if (/\/agendar(\?|#|$)/.test(h)) track("clic_agendar", p);
   }, true);
   document.addEventListener("ereal:reserva", function (e) { track("generate_lead", { servicio: (e.detail || {}).servicio || "" }); });
+  document.addEventListener("ereal:colabora", function () { track("generate_lead", { servicio: "colabora" }); });
   function init() { var v = get(); if (v === "si") start(); else if (v !== "no") banner(); }
   document.body ? init() : document.addEventListener("DOMContentLoaded", init);
 })();

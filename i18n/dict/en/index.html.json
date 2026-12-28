@@ -1,4 +1,5 @@
 {
+ "<a class=\"cbBtn\" href=\"/colabora\">Colabora con EReal PY</a>": "<a class=\"cbBtn\" href=\"/colabora\">Partner with EReal PY</a>",
  "<a class=\"emp__btn\" href=\"/comprar\">Ver proyectos</a><a class=\"emp__btn emp__btn--g\" href=\"/sobre-ereal-py\">Conoce EReal PY</a>": "<a class=\"emp__btn\" href=\"/comprar\">View projects</a><a class=\"emp__btn emp__btn--g\" href=\"/sobre-ereal-py\">About EReal PY</a>",
  "<a href=\"#contacto\">Casas en venta en Luque</a><a href=\"#contacto\">Casas en venta en San Bernardino</a><a href=\"#contacto\">Terrenos en venta en Luque</a>": "<a href=\"#contacto\">Houses for sale in Luque</a><a href=\"#contacto\">Houses for sale in San Bernardino</a><a href=\"#contacto\">Land for sale in Luque</a>",
  "<a href=\"#contacto\">Departamentos en venta en Asunción</a><a href=\"#contacto\">Departamentos en preventa en Asunción</a><a href=\"#contacto\">Casas en venta en Asunción</a><a href=\"#contacto\">Dúplex en venta en Asunción</a><a href=\"#contacto\">Departamentos en alquiler en Asunción</a><a href=\"#contacto\">Obra nueva en venta en Asunción</a><a href=\"#contacto\">Terrenos en venta en Asunción</a><a href=\"#contacto\">Oficinas en venta en Asunción</a>": "<a href=\"#contacto\">Apartments for sale in Asunción</a><a href=\"#contacto\">Pre-sale apartments in Asunción</a><a href=\"#contacto\">Houses for sale in Asunción</a><a href=\"#contacto\">Duplexes for sale in Asunción</a><a href=\"#contacto\">Apartments for rent in Asunción</a><a href=\"#contacto\">New builds for sale in Asunción</a><a href=\"#contacto\">Land for sale in Asunción</a><a href=\"#contacto\">Offices for sale in Asunción</a>",
@@ -62,6 +63,8 @@
  "Promoción de obra nueva en Recoleta": "New-build development in Recoleta",
  "Promoción de obra nueva en Villa Morra": "New-build development in Villa Morra",
  "Propiedades en": "Properties in",
+ "Si eres agente, agencia inmobiliaria o asesor de inversiones, colabora con EReal PY. Ponemos a tu alcance proyectos seleccionados y te acompañamos en cada operación.": "If you are an agent, a real estate agency or an investment advisor, partner with EReal PY. We give you access to selected projects and support you in every transaction.",
  "Ver en el mapa": "View on the map",
- "YouTube": "YouTube"
+ "YouTube": "YouTube",
+ "¿Tienes clientes interesados en invertir en Paraguay?": "Do you have clients interested in investing in Paraguay?"
 }

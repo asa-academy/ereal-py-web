@@ -28,6 +28,7 @@
   "propiedad.html",
   "comparar.html",
   "agendar.html",
+  "colabora.html",
   "residencia.html",
   "empresa.html",
   "personal-shopper.html",
@@ -44,13 +45,15 @@
   "script.js",
   "inner.js",
   "comparar.js",
-  "agenda.js"
+  "agenda.js",
+  "colabora.js"
  ],
  "slugs": [
   "comprar",
   "propiedad",
   "comparar",
   "agendar",
+  "colabora",
   "residencia",
   "empresa",
   "personal-shopper",

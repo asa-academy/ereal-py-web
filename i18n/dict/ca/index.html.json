@@ -1,4 +1,5 @@
 {
+ "<a class=\"cbBtn\" href=\"/colabora\">Colabora con EReal PY</a>": "<a class=\"cbBtn\" href=\"/colabora\">Col·labora amb EReal PY</a>",
  "<a class=\"emp__btn\" href=\"/comprar\">Ver proyectos</a><a class=\"emp__btn emp__btn--g\" href=\"/sobre-ereal-py\">Conoce EReal PY</a>": "<a class=\"emp__btn\" href=\"/comprar\">Veure projectes</a><a class=\"emp__btn emp__btn--g\" href=\"/sobre-ereal-py\">Coneix EReal PY</a>",
  "<a href=\"#contacto\">Casas en venta en Luque</a><a href=\"#contacto\">Casas en venta en San Bernardino</a><a href=\"#contacto\">Terrenos en venta en Luque</a>": "<a href=\"#contacto\">Cases en venda a Luque</a><a href=\"#contacto\">Cases en venda a San Bernardino</a><a href=\"#contacto\">Terrenys en venda a Luque</a>",
  "<a href=\"#contacto\">Departamentos en venta en Asunción</a><a href=\"#contacto\">Departamentos en preventa en Asunción</a><a href=\"#contacto\">Casas en venta en Asunción</a><a href=\"#contacto\">Dúplex en venta en Asunción</a><a href=\"#contacto\">Departamentos en alquiler en Asunción</a><a href=\"#contacto\">Obra nueva en venta en Asunción</a><a href=\"#contacto\">Terrenos en venta en Asunción</a><a href=\"#contacto\">Oficinas en venta en Asunción</a>": "<a href=\"#contacto\">Pisos en venda a Asunción</a><a href=\"#contacto\">Pisos en prevenda a Asunción</a><a href=\"#contacto\">Cases en venda a Asunción</a><a href=\"#contacto\">Dúplex en venda a Asunción</a><a href=\"#contacto\">Pisos de lloguer a Asunción</a><a href=\"#contacto\">Obra nova en venda a Asunción</a><a href=\"#contacto\">Terrenys en venda a Asunción</a><a href=\"#contacto\">Oficines en venda a Asunción</a>",
@@ -62,6 +63,8 @@
  "Promoción de obra nueva en Recoleta": "Promoció d'obra nova a Recoleta",
  "Promoción de obra nueva en Villa Morra": "Promoció d'obra nova a Villa Morra",
  "Propiedades en": "Propietats a",
+ "Si eres agente, agencia inmobiliaria o asesor de inversiones, colabora con EReal PY. Ponemos a tu alcance proyectos seleccionados y te acompañamos en cada operación.": "Si ets agent, agència immobiliària o assessor d'inversions, col·labora amb EReal PY. Posem al teu abast projectes seleccionats i t'acompanyem en cada operació.",
  "Ver en el mapa": "Veure al mapa",
- "YouTube": "YouTube"
+ "YouTube": "YouTube",
+ "¿Tienes clientes interesados en invertir en Paraguay?": "Tens clients interessats a invertir al Paraguai?"
 }

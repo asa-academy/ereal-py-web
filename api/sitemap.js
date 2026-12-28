@@ -3,7 +3,7 @@ import { list } from "@vercel/blob";
 // Mapa del sitio para Google: se genera solo con las páginas, los proyectos publicados y el blog.
 const LANGS = ["ca", "pt", "en", "de", "fr"];
 const PAGES = ["", "comprar", "comparar", "residencia", "empresa", "personal-shopper", "sobre-ereal-py",
-  "paso-a-paso", "preguntas-frecuentes", "agendar", "aviso-legal", "privacidad", "cookies"];
+  "paso-a-paso", "preguntas-frecuentes", "agendar", "colabora", "aviso-legal", "privacidad", "cookies"];
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export async function GET(request) {

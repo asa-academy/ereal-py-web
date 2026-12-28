@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/paraguay-record-investissements-approuves-2026",
+  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.fr.jpg",
+  "titulo": "Le Paraguay approuve 2 167 millions US$ d’investissements, un record avec ses petites lignes",
+  "entradilla": "207 projets ont reçu des incitations fiscales en 2026, plus que jamais. Près des deux tiers de l’argent ont été approuvés en une seule séance et restent à investir.",
+  "alt": "Grues de chantier au-dessus d’une zone industrielle au crépuscule",
+  "slug": "paraguay-record-investissements-approuves-2026",
+  "categoria": "Paraguay",
+  "fecha": "28 décembre 2026",
+  "min": 2
+ },
+ {
+  "url": "/fr/blog/espagne-prevision-prix-logement-2027",
+  "img": "/blog/img/espana-prevision-precio-vivienda-2027.fr.jpg",
+  "titulo": "Logement en Espagne en 2027 : pourquoi les uns attendent 0,4 % de plus et les autres 7 %",
+  "entradilla": "Banques et sociétés d’expertise voient une nouvelle hausse nette. Les agents immobiliers, eux, attendent des prix presque à l’arrêt. Aucun n’annonce de baisse générale.",
+  "alt": "Immeubles d’habitation avec balcons dans une rue du centre de Madrid",
+  "slug": "espagne-prevision-prix-logement-2027",
+  "categoria": "Espagne",
+  "fecha": "28 décembre 2026",
+  "min": 2
+ },
+ {
   "url": "/fr/blog/prix-logement-mondial-baisse-inflation",
   "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.fr.jpg",
   "titulo": "Le logement mondial perd de sa valeur réelle pour le seizième trimestre de suite",
@@ -9,27 +31,5 @@
   "categoria": "Immobilier",
   "fecha": "27 décembre 2026",
   "min": 3
- },
- {
-  "url": "/fr/blog/espagne-hausse-loyer-2027-plafond",
-  "img": "/blog/img/espana-subida-alquiler-2027-limite.fr.jpg",
-  "titulo": "Loyers en Espagne : qui ne peut rien augmenter en 2027 et qui peut aller jusqu’à 2 %",
-  "entradilla": "Les révisions annuelles sont soumises à un plafond spécial jusqu’au 31 décembre 2027. Tout dépend de deux points : le loyer dépasse-t-il déjà l’indice officiel et y a-t-il un nouvel accord ?",
-  "alt": "Balcons avec des drapeaux espagnols sur un immeuble d’habitation",
-  "slug": "espagne-hausse-loyer-2027-plafond",
-  "categoria": "Espagne",
-  "fecha": "27 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/paraguay-tourisme-visiteurs-hotels",
-  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.fr.jpg",
-  "titulo": "Le Paraguay accueille 34 % de visiteurs en plus et les hôtels se positionnent",
-  "entradilla": "Près d’un million de voyageurs en six mois et plusieurs chaînes avec des projets à Asunción. Ce qui est solide dans l’essor du tourisme et ce qui reste à voir.",
-  "alt": "Immeubles élevés au milieu d’espaces verts à Asunción",
-  "slug": "paraguay-tourisme-visiteurs-hotels",
-  "categoria": "Paraguay",
-  "fecha": "26 décembre 2026",
-  "min": 2
  }
 ]

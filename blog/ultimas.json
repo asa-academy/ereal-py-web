@@ -1,5 +1,27 @@
 [
  {
+  "url": "/blog/paraguay-record-inversion-aprobada-2026",
+  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.jpg",
+  "titulo": "Paraguay aprueba US$ 2.167 millones en inversiones, un récord con letra pequeña",
+  "entradilla": "207 proyectos recibieron incentivos fiscales en 2026, más que nunca. Casi dos tercios del dinero se aprobaron en una sola sesión y todavía hay que ejecutarlo.",
+  "alt": "Grúas de construcción sobre una zona industrial al atardecer",
+  "slug": "paraguay-record-inversion-aprobada-2026",
+  "categoria": "Paraguay",
+  "fecha": "28 de diciembre de 2026",
+  "min": 2
+ },
+ {
+  "url": "/blog/espana-prevision-precio-vivienda-2027",
+  "img": "/blog/img/espana-prevision-precio-vivienda-2027.jpg",
+  "titulo": "Vivienda en España en 2027: por qué unos esperan un 0,4 % más y otros un 7 %",
+  "entradilla": "Bancos y tasadoras ven otra subida clara. Los agentes inmobiliarios, en cambio, esperan precios casi parados. Ninguno anuncia una bajada general.",
+  "alt": "Edificios de viviendas con balcones en una calle del centro de Madrid",
+  "slug": "espana-prevision-precio-vivienda-2027",
+  "categoria": "España",
+  "fecha": "28 de diciembre de 2026",
+  "min": 2
+ },
+ {
   "url": "/blog/precio-vivienda-mundial-cae-inflacion",
   "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.jpg",
   "titulo": "La vivienda mundial pierde valor real por decimosexto trimestre seguido",
@@ -8,28 +30,6 @@
   "slug": "precio-vivienda-mundial-cae-inflacion",
   "categoria": "Real estate",
   "fecha": "27 de diciembre de 2026",
-  "min": 2
- },
- {
-  "url": "/blog/espana-subida-alquiler-2027-limite",
-  "img": "/blog/img/espana-subida-alquiler-2027-limite.jpg",
-  "titulo": "Alquiler en España: quién no puede subir nada en 2027 y quién hasta un 2 %",
-  "entradilla": "Las revisiones anuales tienen un tope especial hasta el 31 de diciembre de 2027. Todo depende de si la renta ya supera el índice oficial y de si hay un nuevo acuerdo.",
-  "alt": "Balcones con banderas de España en un edificio de viviendas",
-  "slug": "espana-subida-alquiler-2027-limite",
-  "categoria": "España",
-  "fecha": "27 de diciembre de 2026",
-  "min": 3
- },
- {
-  "url": "/blog/paraguay-turismo-crece-visitantes-hoteles",
-  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.jpg",
-  "titulo": "Paraguay recibe un 34 % más de visitantes y los hoteles toman posiciones",
-  "entradilla": "Casi un millón de viajeros en seis meses y varias cadenas con planes en Asunción. Qué hay de sólido en el auge del turismo y qué falta por ver.",
-  "alt": "Edificios altos entre zonas verdes en Asunción",
-  "slug": "paraguay-turismo-crece-visitantes-hoteles",
-  "categoria": "Paraguay",
-  "fecha": "26 de diciembre de 2026",
   "min": 2
  }
 ]

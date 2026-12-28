@@ -1,5 +1,27 @@
 [
  {
+  "url": "/de/blog/paraguay-rekord-genehmigte-investitionen-2026",
+  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.de.jpg",
+  "titulo": "Paraguay genehmigt Investitionen von 2.167 Millionen US$: ein Rekord mit Kleingedrucktem",
+  "entradilla": "207 Projekte erhielten 2026 Steueranreize, so viele wie nie zuvor. Fast zwei Drittel des Geldes wurden in einer einzigen Sitzung genehmigt und müssen erst noch investiert werden.",
+  "alt": "Baukräne über einem Industriegebiet in der Abenddämmerung",
+  "slug": "paraguay-rekord-genehmigte-investitionen-2026",
+  "categoria": "Paraguay",
+  "fecha": "28. Dezember 2026",
+  "min": 2
+ },
+ {
+  "url": "/de/blog/spanien-prognose-immobilienpreise-2027",
+  "img": "/blog/img/espana-prevision-precio-vivienda-2027.de.jpg",
+  "titulo": "Wohnen in Spanien 2027: Warum die einen 0,4 % mehr erwarten und die anderen 7 %",
+  "entradilla": "Banken und Gutachter sehen einen weiteren deutlichen Anstieg. Die Makler dagegen erwarten fast unveränderte Preise. Einen allgemeinen Rückgang sagt niemand voraus.",
+  "alt": "Wohnhäuser mit Balkonen in einer Straße im Zentrum von Madrid",
+  "slug": "spanien-prognose-immobilienpreise-2027",
+  "categoria": "Spanien",
+  "fecha": "28. Dezember 2026",
+  "min": 2
+ },
+ {
   "url": "/de/blog/immobilienpreise-weltweit-fallen-inflation",
   "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.de.jpg",
   "titulo": "Wohnimmobilien verlieren weltweit das sechzehnte Quartal in Folge real an Wert",
@@ -8,28 +30,6 @@
   "slug": "immobilienpreise-weltweit-fallen-inflation",
   "categoria": "Immobilien",
   "fecha": "27. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/spanien-mieterhoehung-2027-obergrenze",
-  "img": "/blog/img/espana-subida-alquiler-2027-limite.de.jpg",
-  "titulo": "Miete in Spanien: Wer 2027 gar nicht erhöhen darf und wer um bis zu 2 %",
-  "entradilla": "Für jährliche Mietanpassungen gilt bis zum 31. Dezember 2027 eine besondere Obergrenze. Entscheidend ist, ob die Miete bereits über dem offiziellen Index liegt und ob es eine neue Vereinbarung gibt.",
-  "alt": "Balkone mit spanischen Flaggen an einem Wohnhaus",
-  "slug": "spanien-mieterhoehung-2027-obergrenze",
-  "categoria": "Spanien",
-  "fecha": "27. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/paraguay-tourismus-waechst-hotels",
-  "img": "/blog/img/paraguay-turismo-crece-visitantes-hoteles.de.jpg",
-  "titulo": "Paraguay empfängt 34 % mehr Besucher, und Hotelketten bringen sich in Stellung",
-  "entradilla": "Fast eine Million Reisende in sechs Monaten und mehrere Ketten mit Plänen in Asunción. Was am Tourismusboom solide ist und was sich noch zeigen muss.",
-  "alt": "Hochhäuser zwischen Grünflächen in Asunción",
-  "slug": "paraguay-tourismus-waechst-hotels",
-  "categoria": "Paraguay",
-  "fecha": "26. Dezember 2026",
   "min": 2
  }
 ]

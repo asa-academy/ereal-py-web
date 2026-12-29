@@ -5,7 +5,7 @@ const comida = ["Amandau", "Arabia Kebab", "Bellini", "Burger King", "Café Mart
 const L = (name, tags, lat = P[0], lon = P[1]) => ({ type: "node", lat, lon, tags: { name, ...tags } });
 export const LUGARES = [
   // Fuente: directorio de pinedo.com.py y Google Maps, 29-dic-2026
-  L("Pinedo Shopping", { shop: "mall" }, -25.323858, -57.518856), // punto de acceso más cercano al este (Medvital)
+  L("Pinedo Shopping", { shop: "mall" }, -25.3241, -57.518235), // límite del recinto: 50 m de Six Towers (dato de Eduardo y de la desarrolladora)
   L("Súper Areté", { shop: "supermarket" }, -25.32302, -57.51943),
   L("Banco Atlas", { amenity: "bank" }), L("Banco Familiar", { amenity: "bank" }),
   L("Medvital Centro Médico Integral", { amenity: "clinic" }, -25.323858, -57.518856),
@@ -21,7 +21,7 @@ export const QUITAR = new Set(["Hospital Regional de San Lorenzo"]);
 // Frase y fuente propias de una ficha (clave: comienzo del id del proyecto)
 export const ENTORNO = {
   "six-towers": {
-    nota: "Pinedo Shopping está al lado, con más de 100 tiendas y servicios, supermercado, cine, gimnasio, bancos y patio de comidas.",
+    nota: "Pinedo Shopping está a 50 m, con más de 100 tiendas y servicios, supermercado, cine, gimnasio, bancos y patio de comidas.",
     // Distancias en línea recta según Google Maps, 29-dic-2026 (metros)
     medicos: [["Medvital Centro Médico Integral", 120], ["Hospital de Clínicas", 670], ["Hospital General de San Lorenzo (Calle'i)", 1500], ["Sanatorio San Nicolás", 1600], ["Hospital Ingavi del IPS", 1700], ["Sanatorio Christian", 2200], ["Sanatorio Santo Domingo", 2300], ["Sanatorio Domingo Savio", 2700], ["Sanatorio Metropolitano", 2800]],
     fuente: `<a href="https://pinedo.com.py/tiendas/" target="_blank" rel="noopener">Pinedo Shopping</a>, Google Maps`,

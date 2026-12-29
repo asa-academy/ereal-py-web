@@ -45,7 +45,7 @@
   /* ---------- Resumen: lo importante en 10 segundos ---------- */
   function summary(sel) {
     return `<div class="cmpSum">${sel.map((p, i) => {
-      if (p._noTipo) return `<article class="cmpSum__c cmpSum__c--na" style="--c:${COLORS[i]}"><header><i></i><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small></header><p class="cmpSum__na">Aquest projecte no té ${E.esc(p._noTipo.toLowerCase())}.</p>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Què hi ha a prop<span>${E.servItems(p).length} llocs a 1 km</span></button>` : `<span class="svBtn--none"></span>`}</article>`;
+      if (p._noTipo) return `<article class="cmpSum__c cmpSum__c--na" style="--c:${COLORS[i]}"><header><i></i><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small></header><p class="cmpSum__na">Aquest projecte no té ${E.esc(p._noTipo.toLowerCase())}.</p>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Què hi ha a prop<span>${E.cercaItems(p).length} ${p.medicos ? "llocs a la zona" : "llocs a 1 km"}</span></button>` : `<span class="svBtn--none"></span>`}</article>`;
       const a = E.analysis(p), pr = E.priceLabel(p);
       const kpi = (lab, val, sub) => `<div class="cmpSum__k"><span>${lab}</span><b>${val ?? '<i class="na">Sense dada</i>'}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
       return `<article class="cmpSum__c" style="--c:${COLORS[i]}">
@@ -55,7 +55,7 @@
           ${kpi("Valor estimat a l'entrega", a.valorEntrega ? E.money(a.valorEntrega) : null, a.meses != null ? a.meses + " mesos fins a l'entrega" : "")}
           ${kpi("Plusvàlua estimada", a.plusvalia != null ? (a.plusvalia >= 0 ? "+" : "") + pct(a.plusvalia, a.plusvalia % 1 !== 0 && Math.abs(a.plusvalia * 10 - Math.round(a.plusvalia * 10)) < 1e-9 ? 1 : 0) : null, a.plusAnual != null ? pct(a.plusAnual) + " l'any" : "")}
           ${kpi("Renda neta en lloguer", a.neta != null ? pct(a.neta) : null, a.bruta != null ? "Rendibilitat bruta: " + pct(a.bruta) : "llarga durada")}
-        </div>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Què hi ha a prop<span>${E.servItems(p).length} llocs a 1 km</span></button>` : `<span class="svBtn--none"></span>`}</article>`;
+        </div>${E.servItems(p).length ? `<button type="button" class="svBtn" data-sv="${E.esc(p.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Què hi ha a prop<span>${E.cercaItems(p).length} ${p.medicos ? "llocs a la zona" : "llocs a 1 km"}</span></button>` : `<span class="svBtn--none"></span>`}</article>`;
     }).join("")}</div>`;
   }
   function svModal(id) {
@@ -119,7 +119,7 @@
 
   /* ---------- Tabla agrupada ---------- */
   function table(sel) {
-    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><div class="cmp__headImg"><img src="${E.esc(E.cover(p, 800))}" alt="">${E.cardLogo(p)}</div><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Veure presentació</a>${E.servItems(p).length ? `<button type="button" class="svBtn svBtn--s" data-sv="${E.esc(p.id)}">📍 Qué hay cerca (${E.servItems(p).length})</button>` : ""}</td>`).join("");
+    const head = sel.map((p, i) => `<td class="cmp__head" style="--c:${COLORS[i]}"><div class="cmp__headImg"><img src="${E.esc(E.cover(p, 800))}" alt="">${E.cardLogo(p)}</div><b>${E.esc(p.titulo)}</b><small>${E.esc(E.locLabel({ ciudad: p.ciudad, zona: p.zona }))}</small><a href="${E.url(p)}">Veure presentació</a>${E.servItems(p).length ? `<button type="button" class="svBtn svBtn--s" data-sv="${E.esc(p.id)}">📍 Qué hay cerca (${E.cercaItems(p).length})</button>` : ""}</td>`).join("");
     let lastG = "", rows = "";
     E.METRICS.forEach((m) => {
       const vals = sel.map((p) => E.metricValue(p, m));

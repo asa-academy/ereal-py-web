@@ -15,7 +15,7 @@ process.env.ADMIN_PASSWORD = read(CLAVE);
 process.env.BLOB_READ_WRITE_TOKEN = "local";
 const api = (n) => import(pathToFileURL(path.join(WEB, "api", n + ".js")).href);
 const { checkToken } = await api("_auth");
-const RUTAS = { "/api/content": "content", "/api/login": "login", "/api/save": "save", "/api/servicios": "servicios", "/sitemap.xml": "sitemap", "/api/sitemap": "sitemap" };
+const RUTAS = { "/api/content": "content", "/api/login": "login", "/api/save": "save", "/api/versiones": "versiones", "/api/servicios": "servicios", "/sitemap.xml": "sitemap", "/api/sitemap": "sitemap" };
 const MAXJSON = 25e6, MAXFILE = 300 * 1024 * 1024;
 const EXT = new Set("jpg jpeg png webp gif avif svg pdf mp4 webm mov html htm mp3 m4a wav woff woff2 ttf otf json".split(" "));
 const send = (res, s, o, h = {}) => { res.writeHead(s, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...h }); res.end(JSON.stringify(o)); };

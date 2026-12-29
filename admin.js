@@ -65,8 +65,10 @@ async function save() {
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) { toast("Tu sesión ha caducado. Vuelve a entrar (no perderás nada si no recargas).", "bad", 6000); showLogin(); throw new Error(); }
     if (!r.ok) throw new Error(j.error || "Error al guardar");
+    if (j.updatedAt) data.updatedAt = j.updatedAt;
     setDirty(false);
-    toast("Guardado. Los cambios ya están en la web.", "ok");
+    if (j.unido) { const id = current; await start(); if (id && data.properties.some((p) => p.id === id)) open(id); }
+    toast(j.unido ? "Guardado, junto con los cambios que se habían hecho desde otra pestaña." : "Guardado. Los cambios ya están en la web.", "ok");
   } catch (err) {
     if (err.message) toast(err.message, "bad", 6000);
     b.disabled = false; b.textContent = "Guardar cambios ●";

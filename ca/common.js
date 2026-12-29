@@ -399,10 +399,15 @@
   }
   const amenHTML = (p) => { const a = amenities(p); return a.length ? `<ul class="amen">${a.map((x) => `<li><span class="amen__ic" aria-hidden="true">${x.ic}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>` : ""; };
   const servItems = (p) => (p && p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
+  // Todo lo que sale en «Qué hay cerca»: lugares a 1 km y hospitales de la zona. La cifra es la misma en todos los desplegables.
+  const HOSP = "Hospitals i centres mèdics";
+  const cercaItems = (p) => {
+    const cerca = servItems(p); if (!cerca.length) return [];
+    const med = (p.medicos || []).map(([n, d]) => ({ n, d, c: HOSP }));
+    return med.concat(cerca.filter((x) => !med.some((m) => m.n === x.n)));
+  };
   function servicesHTML(p, id) {
-    const cerca = servItems(p); if (!cerca.length) return "";
-    const HOSP = "Hospitals i centres mèdics", med = (p.medicos || []).map(([n, d]) => ({ n, d, c: HOSP }));
-    const items = med.concat(cerca.filter((x) => !med.some((m) => m.n === x.n)));
+    const items = cercaItems(p); if (!items.length) return "";
     const dist = (d) => d < 995 ? Math.round(d / 10) * 10 + " m" : d <= 1000 ? "1 km" : (d / 1000).toLocaleString(document.documentElement.lang || "es", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " km";
     const cats = [HOSP].concat(SERV_CATS).filter((c) => items.some((x) => x.c === c));
     const tabs = [`<button type="button" class="on" data-c="">${"Tots"} (${items.length})</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}">${esc(SERV_LBL[c] || c)} (${items.filter((x) => x.c === c).length})</button>`)).join("");
@@ -416,7 +421,7 @@
       const c = b.dataset.c; root.querySelectorAll(".sv__i").forEach((i) => { i.hidden = !!c && i.dataset.c !== c; });
     }));
   }
-  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, GHELP, gTipHTML, servicesHTML, servicesBind, servItems, amenities, amenHTML });
+  Object.assign(window.EREAL, { norm, locations, resolveLoc, matchLoc, locLabel, locPicker, locQuery, loadLeaflet, projectMap, hasPos, METRICS, metricValue, firstNum, analysis, scores, RADAR, monthsTo, ASSUME, SEGMENTOS, HELP, tipHTML, GHELP, gTipHTML, servicesHTML, servicesBind, servItems, cercaItems, amenities, amenHTML });
 
   // Aplica automáticamente los textos al cargar cualquier página
   // esperar a que el resto de scripts de la página estén cargados antes de avisar (la copia guardada llega al instante)

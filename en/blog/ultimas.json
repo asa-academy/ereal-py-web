@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/brazilians-paraguay-residency-record-2026",
+  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.en.jpg",
+  "titulo": "Are Brazilians fleeing to Paraguay? What the figures say",
+  "entradilla": "Paraguay is granting more residence permits to Brazilians than ever. Taxes, studies and politics all play a part, but there is no evidence of a sudden flight.",
+  "alt": "Old suitcases tied to the roof of a car",
+  "slug": "brazilians-paraguay-residency-record-2026",
+  "categoria": "Paraguay",
+  "fecha": "29 December 2026",
+  "min": 3
+ },
+ {
+  "url": "/en/blog/us-attack-cuba-who-backs-trump-markets",
+  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.en.jpg",
+  "titulo": "US attack on Cuba: who backs Trump and how money is reacting",
+  "entradilla": "Argentina and Colombia support the bombing; Brazil, Mexico and much of Europe criticise it or call for restraint. Markets moved little.",
+  "alt": "Aerial view of the rooftops of Havana under a cloudy sky",
+  "slug": "us-attack-cuba-who-backs-trump-markets",
+  "categoria": "International",
+  "fecha": "29 December 2026",
+  "min": 2
+ },
+ {
   "url": "/en/blog/paraguay-record-approved-investment-2026",
   "img": "/blog/img/paraguay-record-inversion-aprobada-2026.en.jpg",
   "titulo": "Paraguay approves US$ 2,167 million in investment, a record with small print",
@@ -8,28 +30,6 @@
   "slug": "paraguay-record-approved-investment-2026",
   "categoria": "Paraguay",
   "fecha": "28 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/spain-house-price-forecast-2027",
-  "img": "/blog/img/espana-prevision-precio-vivienda-2027.en.jpg",
-  "titulo": "Spanish housing in 2027: why some expect a 0.4% rise and others 7%",
-  "entradilla": "Banks and valuers see another clear rise. Estate agents, by contrast, expect prices to be almost flat. None of them forecasts a general fall.",
-  "alt": "Residential buildings with balconies on a street in central Madrid",
-  "slug": "spain-house-price-forecast-2027",
-  "categoria": "Spain",
-  "fecha": "28 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/world-house-prices-fall-after-inflation",
-  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.en.jpg",
-  "titulo": "World housing loses real value for the sixteenth quarter in a row",
-  "entradilla": "Prices are rising, but by less than inflation. It is the longest streak since 2008, although in most of the countries analysed housing is still gaining value.",
-  "alt": "Aerial view of a residential neighbourhood with houses and trees",
-  "slug": "world-house-prices-fall-after-inflation",
-  "categoria": "Real estate",
-  "fecha": "27 December 2026",
   "min": 2
  }
 ]

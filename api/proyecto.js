@@ -129,7 +129,7 @@ function ficha(p, todos, actualizado, lang) {
   const zona = `<h2 class="pd__sub" id="ubicacion">${t("Ubicación y zona")}</h2>${dir0 ? `<p class="pd__addr">${esc(dir0)} · ${esc(LUG)}, Paraguay</p>` : ""}
     ${dem ? `<p>${esc(dem)}</p>` : ""}
     ${B.hasPos(p) ? `<div class="pd__map"><iframe loading="lazy" title="${t("Mapa de {0}", esc(nom))}" src="https://maps.google.com/maps?q=${p.lat},${p.lng}&z=15&hl=${lang}&output=embed"></iframe></div>` : ""}
-    ${cerca.length ? `<h3 class="fH3">${t("Qué hay cerca")}</h3><p>${t("Hay {0} servicios identificados a menos de 1 km. Los más cercanos de cada tipo:", sv.length)}</p><ul class="fCerca">${cerca.join("")}</ul>${ent ? `<p>${t(ent.nota)} ${t(ent.salud)}</p>` : ""}<p class="fNota">${t("Fuente:")} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors${ent ? `; ${ent.fuente}` : ""}.</p>` : ""}`;
+    ${cerca.length ? `<h3 class="fH3">${t("Qué hay cerca")}</h3><p>${t("Hay {0} servicios identificados a menos de 1 km. Los más cercanos de cada tipo:", sv.length)}</p><ul class="fCerca">${cerca.join("")}</ul>${ent ? `<p>${t(ent.nota)}</p><h3 class="fH3">${t("Hospitales y centros médicos")}</h3><ul class="fCerca">${ent.medicos.map(([x, m]) => `<li><b>${esc(x)}</b> <span>${m < 1000 ? t("a {0} m", m) : t("a {0} km", dec(m / 1000))}</span></li>`).join("")}</ul><p class="fNota">${t("Distancias en línea recta.")}</p>` : ""}<p class="fNota">${t("Fuente:")} © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors${ent ? `; ${ent.fuente}` : ""}.</p>` : ""}`;
 
   // 5 · Seguridad
   const seg = [], oe = n(p.obrasEntregadas), oc = n(p.obrasEnConstruccion);

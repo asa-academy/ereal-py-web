@@ -22,7 +22,8 @@ export const QUITAR = new Set(["Hospital Regional de San Lorenzo"]);
 export const ENTORNO = {
   "six-towers": {
     nota: "Pinedo Shopping está al lado, con más de 100 tiendas y servicios, supermercado, cine, gimnasio, bancos y patio de comidas.",
-    salud: "Hospitales cercanos: el Hospital de Clínicas, a menos de 700 m, y el Hospital General de San Lorenzo (Calle'i) y el Hospital Ingavi del IPS, a menos de 2 km.",
+    // Distancias en línea recta según Google Maps, 29-dic-2026 (metros)
+    medicos: [["Medvital Centro Médico Integral", 120], ["Hospital de Clínicas", 670], ["Hospital General de San Lorenzo (Calle'i)", 1500], ["Sanatorio San Nicolás", 1600], ["Hospital Ingavi del IPS", 1700], ["Sanatorio Christian", 2200], ["Sanatorio Santo Domingo", 2300], ["Sanatorio Domingo Savio", 2700], ["Sanatorio Metropolitano", 2800]],
     fuente: `<a href="https://pinedo.com.py/tiendas/" target="_blank" rel="noopener">Pinedo Shopping</a>, Google Maps`,
   },
 };

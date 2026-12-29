@@ -1,5 +1,27 @@
 [
  {
+  "url": "/blog/brasilenos-residencia-paraguay-record-2026",
+  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.jpg",
+  "titulo": "¿Huyen los brasileños a Paraguay? Lo que dicen los datos",
+  "entradilla": "Paraguay concede más residencias a brasileños que nunca. Pesan los impuestos, los estudios y la política, pero no hay pruebas de una huida repentina.",
+  "alt": "Maletas antiguas atadas en el techo de un coche",
+  "slug": "brasilenos-residencia-paraguay-record-2026",
+  "categoria": "Paraguay",
+  "fecha": "29 de diciembre de 2026",
+  "min": 3
+ },
+ {
+  "url": "/blog/ataque-estados-unidos-cuba-apoyos-mercados",
+  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.jpg",
+  "titulo": "Ataque de Estados Unidos a Cuba: quién apoya a Trump y cómo reacciona el dinero",
+  "entradilla": "Argentina y Colombia respaldan el bombardeo; Brasil, México y buena parte de Europa lo critican o piden contención. Los mercados se movieron poco.",
+  "alt": "Vista aérea de los tejados de La Habana bajo un cielo nublado",
+  "slug": "ataque-estados-unidos-cuba-apoyos-mercados",
+  "categoria": "Internacional",
+  "fecha": "29 de diciembre de 2026",
+  "min": 2
+ },
+ {
   "url": "/blog/paraguay-record-inversion-aprobada-2026",
   "img": "/blog/img/paraguay-record-inversion-aprobada-2026.jpg",
   "titulo": "Paraguay aprueba US$ 2.167 millones en inversiones, un récord con letra pequeña",
@@ -8,28 +30,6 @@
   "slug": "paraguay-record-inversion-aprobada-2026",
   "categoria": "Paraguay",
   "fecha": "28 de diciembre de 2026",
-  "min": 2
- },
- {
-  "url": "/blog/espana-prevision-precio-vivienda-2027",
-  "img": "/blog/img/espana-prevision-precio-vivienda-2027.jpg",
-  "titulo": "Vivienda en España en 2027: por qué unos esperan un 0,4 % más y otros un 7 %",
-  "entradilla": "Bancos y tasadoras ven otra subida clara. Los agentes inmobiliarios, en cambio, esperan precios casi parados. Ninguno anuncia una bajada general.",
-  "alt": "Edificios de viviendas con balcones en una calle del centro de Madrid",
-  "slug": "espana-prevision-precio-vivienda-2027",
-  "categoria": "España",
-  "fecha": "28 de diciembre de 2026",
-  "min": 2
- },
- {
-  "url": "/blog/precio-vivienda-mundial-cae-inflacion",
-  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.jpg",
-  "titulo": "La vivienda mundial pierde valor real por decimosexto trimestre seguido",
-  "entradilla": "Los precios suben, pero menos que la inflación. Es la racha más larga desde 2008, aunque en la mayoría de los países analizados la vivienda sigue ganando valor.",
-  "alt": "Vista aérea de un barrio residencial con casas y árboles",
-  "slug": "precio-vivienda-mundial-cae-inflacion",
-  "categoria": "Real estate",
-  "fecha": "27 de diciembre de 2026",
   "min": 2
  }
 ]

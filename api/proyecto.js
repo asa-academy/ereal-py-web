@@ -133,7 +133,8 @@ function ficha(p, todos, actualizado, lang) {
   // 5 · Seguridad
   const seg = [], oe = n(p.obrasEntregadas), oc = n(p.obrasEnConstruccion);
   if (p.permisoMunicipal === "Aprobado") seg.push(t("El permiso municipal de obra está <b>aprobado</b>."));
-  if (p.fideicomiso) seg.push(p.fideicomiso === "No tiene" ? t("El proyecto <b>no tiene fideicomiso</b>: conviene revisar el contrato, los plazos y las garantías antes de firmar.") : t("Tiene fideicomiso: <b>{0}</b>.", esc(lang === "de" ? v(p.fideicomiso) : v(p.fideicomiso).replace(/^./, (c) => c.toLowerCase()))));
+  // Sin fideicomiso no se añade frase aquí (decisión de Eduardo, 29-dic-2026): el dato ya figura en la tabla de datos
+  if (p.fideicomiso && p.fideicomiso !== "No tiene") seg.push(t("Tiene fideicomiso: <b>{0}</b>.", esc(lang === "de" ? v(p.fideicomiso) : v(p.fideicomiso).replace(/^./, (c) => c.toLowerCase()))));
   if (oe) seg.push(oc ? t(oe === 1 ? "La desarrolladora ha entregado <b>1</b> proyecto y tiene {1} en construcción o por empezar." : "La desarrolladora ha entregado <b>{0}</b> proyectos y tiene {1} en construcción o por empezar.", oe, oc) : t("La desarrolladora ha entregado <b>{0}</b> proyectos.", oe));
 
   // 6 · Preguntas frecuentes, con respuestas que salen de los datos

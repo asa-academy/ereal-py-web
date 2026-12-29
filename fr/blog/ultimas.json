@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/bresiliens-paraguay-residence-record-2026",
+  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.fr.jpg",
+  "titulo": "Les Brésiliens fuient-ils au Paraguay ? Ce que disent les chiffres",
+  "entradilla": "Le Paraguay accorde plus de titres de résidence aux Brésiliens que jamais. Les impôts, les études et la politique comptent, mais rien ne prouve une fuite soudaine.",
+  "alt": "Vieilles valises attachées sur le toit d’une voiture",
+  "slug": "bresiliens-paraguay-residence-record-2026",
+  "categoria": "Paraguay",
+  "fecha": "29 décembre 2026",
+  "min": 3
+ },
+ {
+  "url": "/fr/blog/attaque-etats-unis-cuba-soutiens-marches",
+  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.fr.jpg",
+  "titulo": "Attaque des États-Unis contre Cuba : qui soutient Trump et comment l’argent réagit",
+  "entradilla": "L’Argentine et la Colombie soutiennent le bombardement ; le Brésil, le Mexique et une bonne partie de l’Europe le critiquent ou appellent à la retenue. Les marchés ont peu bougé.",
+  "alt": "Vue aérienne des toits de La Havane sous un ciel nuageux",
+  "slug": "attaque-etats-unis-cuba-soutiens-marches",
+  "categoria": "International",
+  "fecha": "29 décembre 2026",
+  "min": 3
+ },
+ {
   "url": "/fr/blog/paraguay-record-investissements-approuves-2026",
   "img": "/blog/img/paraguay-record-inversion-aprobada-2026.fr.jpg",
   "titulo": "Le Paraguay approuve 2 167 millions US$ d’investissements, un record avec ses petites lignes",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "28 décembre 2026",
   "min": 2
- },
- {
-  "url": "/fr/blog/espagne-prevision-prix-logement-2027",
-  "img": "/blog/img/espana-prevision-precio-vivienda-2027.fr.jpg",
-  "titulo": "Logement en Espagne en 2027 : pourquoi les uns attendent 0,4 % de plus et les autres 7 %",
-  "entradilla": "Banques et sociétés d’expertise voient une nouvelle hausse nette. Les agents immobiliers, eux, attendent des prix presque à l’arrêt. Aucun n’annonce de baisse générale.",
-  "alt": "Immeubles d’habitation avec balcons dans une rue du centre de Madrid",
-  "slug": "espagne-prevision-prix-logement-2027",
-  "categoria": "Espagne",
-  "fecha": "28 décembre 2026",
-  "min": 2
- },
- {
-  "url": "/fr/blog/prix-logement-mondial-baisse-inflation",
-  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.fr.jpg",
-  "titulo": "Le logement mondial perd de sa valeur réelle pour le seizième trimestre de suite",
-  "entradilla": "Les prix montent, mais moins que l’inflation. C’est la plus longue série depuis 2008, même si, dans la plupart des pays analysés, le logement continue de prendre de la valeur.",
-  "alt": "Vue aérienne d’un quartier résidentiel avec des maisons et des arbres",
-  "slug": "prix-logement-mondial-baisse-inflation",
-  "categoria": "Immobilier",
-  "fecha": "27 décembre 2026",
-  "min": 3
  }
 ]

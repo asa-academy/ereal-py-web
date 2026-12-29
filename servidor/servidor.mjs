@@ -27,10 +27,15 @@ async function cuerpo(req) {
   for await (const c of req) { n += c.length; if (n > MAXJSON) throw Object.assign(new Error("Demasiado grande"), { status: 413 }); b.push(c); }
   return Buffer.concat(b);
 }
+// Al rechazar una subida se lee y se descarta lo que falta: si no, el navegador se queda esperando sin ver el aviso
+function rechazar(req, res, s, error) {
+  let n = 0; req.on("data", (c) => { if ((n += c.length) > MAXFILE) req.destroy(); }); req.on("end", () => send(res, s, { error })); req.on("error", () => {});
+}
 async function subir(req, res, u) {
-  if (!checkToken((req.headers.authorization || "").replace(/^Bearer /, ""))) return send(res, 401, { error: "Sesión caducada. Vuelve a entrar." });
-  const m = (u.searchParams.get("nombre") || "").match(/^([a-z0-9-]{1,40})\/([a-z0-9-]{0,120})\.([a-z0-9]{2,5})$/i);
-  if (!m || !EXT.has(m[3].toLowerCase())) return send(res, 400, { error: "Tipo de archivo no permitido" });
+  if (!checkToken((req.headers.authorization || "").replace(/^Bearer /, ""))) return rechazar(req, res, 401, "Sesión caducada. Vuelve a entrar.");
+  // Carpeta y, si acaso, una subcarpeta (los archivos de las presentaciones van en «presentaciones/archivos»)
+  const m = (u.searchParams.get("nombre") || "").match(/^([a-z0-9-]{1,40}(?:\/[a-z0-9-]{1,40})?)\/([a-z0-9-]{0,120})\.([a-z0-9]{2,5})$/i);
+  if (!m || !EXT.has(m[3].toLowerCase())) return rechazar(req, res, 400, "Tipo de archivo no permitido");
   const rel = `${m[1]}/${m[2] || "archivo"}-${crypto.randomBytes(9).toString("hex")}.${m[3].toLowerCase()}`.toLowerCase();
   const f = path.join(ARCH, rel), tmp = f + ".parte"; let n = 0;
   await fs.promises.mkdir(path.dirname(f), { recursive: true });

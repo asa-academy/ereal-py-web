@@ -10,6 +10,9 @@
     espera: "We have received many requests at once. Please try again in a minute.",
     servidor: "We could not send your request. Please try again or message us on WhatsApp."
   };
+  // Invitación: el código del enlace acompaña a la solicitud, aunque se cambie de idioma
+  var ref = new URLSearchParams(location.search).get("r") || "";
+  try { if (ref) sessionStorage.setItem("cb-ref", ref); else ref = sessionStorage.getItem("cb-ref") || ""; } catch (e) {}
   function show(code, field) { err.textContent = MSG[code] || MSG.servidor; if (field) field.focus(); }
   form.addEventListener("submit", function (ev) {
     ev.preventDefault(); err.textContent = "";
@@ -27,7 +30,7 @@
       body: JSON.stringify({
         name: f.nombre.value, email: f.correo.value, phone: f.telefono.value, country: f.pais.value, profile: f.perfil.value,
         company: f.empresa.value, team: f.equipo.value, sales: f.ventas.value, clients: f.clientes.value, web: f.enlace.value,
-        comment: f.comentario.value, website: f.website.value, lang: window.EREAL_LANG || "es"
+        comment: f.comentario.value, website: f.website.value, ref: ref, lang: window.EREAL_LANG || "es"
       })
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) { btn.disabled = false; btn.textContent = label; return show(j.error); }

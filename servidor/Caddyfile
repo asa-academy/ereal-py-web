@@ -34,6 +34,13 @@
 			header_up Host crm.erealpy.com
 		}
 	}
+	# Zona privada: la sirve la aplicación de este mismo servidor (solo esta ruta y sus archivos)
+	@zona path /panel /panel/* /_next/*
+	handle @zona {
+		header X-Robots-Tag "noindex, nofollow"
+		header X-Frame-Options DENY
+		reverse_proxy 127.0.0.1:3001
+	}
 	redir /proyectos /comprar 308
 	@proyIdioma path_regexp pi ^/(ca|pt|en|de|fr)/proyectos/?$
 	redir @proyIdioma /{re.pi.1}/comprar 308
@@ -101,6 +108,8 @@ crm.erealpy.com {
 	}
 	# Las tareas diarias solo se lanzan desde el propio servidor
 	respond /api/cron/* 404
+	@zona path /panel /panel/*
+	redir @zona https://www.erealpy.com{uri} 308
 	reverse_proxy 127.0.0.1:3001 {
 		header_down Location "^https?://(127\.0\.0\.1|localhost|crm\.erealpy\.com):3001" "https://crm.erealpy.com"
 	}

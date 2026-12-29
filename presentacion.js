@@ -32,6 +32,15 @@
   // Enlaces a la dirección antigua de la web → dirección actual
   html = html.replace(/ereal-py-web\.vercel\.app/g, () => location.host);
 
+  // Enlace compartido por otra persona (&c=…): se enseña su nombre y su WhatsApp
+  let contacto = null;
+  const cod = new URLSearchParams(location.search).get("c");
+  if (cod) try {
+    const r = await fetch("/panel/api/marca?c=" + encodeURIComponent(cod) + "&p=" + encodeURIComponent(id), { cache: "no-store", signal: AbortSignal.timeout(5000) }).then((x) => x.json());
+    if (r.ok && r.wa) contacto = r;
+  } catch (e) {}
+  if (contacto) html = html.replace(/595972900835/g, () => contacto.wa).replace(/\+?595[\s\u00a0]972[\s\u00a0]900[\s\u00a0]835/g, () => contacto.telefono.replace(/[<>"'&\\]/g, ""));
+
   // Botones flotantes de EReal PY: volver y descargar brochure
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sv = (p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
@@ -118,7 +127,16 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){var el=docu
 })();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";if(/^(https?:|mailto:|tel:)/i.test(h)&&a.closest("#ereal-fab")===null&&!/^https?:\\/\\/(www\\.)?(ereal-py|erealpy\\.com)/i.test(h)){a.target="_blank";a.rel="noopener";}},true);
 </script>`;
-  html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => ui + "</body>") : html + ui;
+  let extra = ui;
+  if (contacto) {
+    const oscuro = (h) => { const n = parseInt(String(h).slice(1), 16); return (0.299 * (n >> 16 & 255) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) <= 150; };
+    const color = /^#[0-9a-f]{6}$/i.test(contacto.color) ? contacto.color : "#0B1F3A";
+    // Sin volver a la web ni brochure (lleva el teléfono de EReal PY): los contactos van a quien ha compartido el enlace
+    extra = ui.replace(/<a class="er-back"[\s\S]*?<\/a>/, () => `<a class="er-br" style="background:${color};color:${oscuro(color) ? "#fff" : "#0B1F3A"}" href="https://wa.me/${esc(contacto.wa)}?text=${encodeURIComponent("Hola, me interesa " + (p.titulo || "").split(":")[0] + ".")}" target="_blank" rel="noopener">${contacto.logo ? `<img src="${esc(contacto.logo)}" alt="" style="height:24px;max-width:90px;object-fit:contain;background:#fff;border-radius:6px;padding:2px 4px">` : ""}<span>${esc(contacto.nombre)} · WhatsApp</span></a>`)
+      .replace(/<a class="er-br" href="[^"]*" download[\s\S]*?<\/a>/, "")
+      + `<style>a[href*=".pdf"],a[href*="/api/brochure"]{display:none!important}</style><script>(function(){var u="https://wa.me/${esc(contacto.wa)}";function f(){document.querySelectorAll('a[href*="/agendar"],a[href*="instagram.com"],a[href*="youtube.com/@"],a[href*="t.me/"],a[href*="erealpy.com"],a[href^="mailto:"]').forEach(function(a){if(a.closest("#ereal-fab"))return;a.href=u;});}f();addEventListener("load",f);setTimeout(f,1500);})();<\/script>`;
+  }
+  html = /<\/body>/i.test(html) ? html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => extra + "</body>") : html + extra;
 
   html = html.replace(/<\/body>(?![\s\S]*<\/body>)/i, () => '<script src="/medicion.js?v=1"><\/script></body>');
 

@@ -1,5 +1,27 @@
 [
  {
+  "url": "/pt/blog/brasileiros-residencia-paraguai-recorde-2026",
+  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.pt.jpg",
+  "titulo": "Os brasileiros estão fugindo para o Paraguai? O que dizem os dados",
+  "entradilla": "O Paraguai concede mais residências a brasileiros do que nunca. Pesam os impostos, os estudos e a política, mas não há provas de uma fuga repentina.",
+  "alt": "Malas antigas amarradas no teto de um carro",
+  "slug": "brasileiros-residencia-paraguai-recorde-2026",
+  "categoria": "Paraguai",
+  "fecha": "29 de dezembro de 2026",
+  "min": 2
+ },
+ {
+  "url": "/pt/blog/ataque-estados-unidos-cuba-apoios-mercados",
+  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.pt.jpg",
+  "titulo": "Ataque dos Estados Unidos a Cuba: quem apoia Trump e como o dinheiro reage",
+  "entradilla": "Argentina e Colômbia apoiam o bombardeio; Brasil, México e boa parte da Europa o criticam ou pedem contenção. Os mercados se mexeram pouco.",
+  "alt": "Vista aérea dos telhados de Havana sob um céu nublado",
+  "slug": "ataque-estados-unidos-cuba-apoios-mercados",
+  "categoria": "Internacional",
+  "fecha": "29 de dezembro de 2026",
+  "min": 2
+ },
+ {
   "url": "/pt/blog/paraguai-recorde-investimento-aprovado-2026",
   "img": "/blog/img/paraguay-record-inversion-aprobada-2026.pt.jpg",
   "titulo": "Paraguai aprova US$ 2.167 milhões em investimentos, um recorde com letras miúdas",
@@ -8,28 +30,6 @@
   "slug": "paraguai-recorde-investimento-aprovado-2026",
   "categoria": "Paraguai",
   "fecha": "28 de dezembro de 2026",
-  "min": 2
- },
- {
-  "url": "/pt/blog/espanha-previsao-preco-imoveis-2027",
-  "img": "/blog/img/espana-prevision-precio-vivienda-2027.pt.jpg",
-  "titulo": "Imóveis na Espanha em 2027: por que uns esperam alta de 0,4% e outros de 7%",
-  "entradilla": "Bancos e avaliadoras veem outra alta clara. Já os corretores de imóveis esperam preços quase parados. Ninguém anuncia uma queda geral.",
-  "alt": "Prédios residenciais com sacadas em uma rua do centro de Madri",
-  "slug": "espanha-previsao-preco-imoveis-2027",
-  "categoria": "Espanha",
-  "fecha": "28 de dezembro de 2026",
-  "min": 2
- },
- {
-  "url": "/pt/blog/preco-imoveis-mundo-cai-inflacao",
-  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.pt.jpg",
-  "titulo": "Imóveis no mundo perdem valor real pelo décimo sexto trimestre seguido",
-  "entradilla": "Os preços sobem, mas menos que a inflação. É a sequência mais longa desde 2008, embora na maioria dos países analisados a moradia continue ganhando valor.",
-  "alt": "Vista aérea de um bairro residencial com casas e árvores",
-  "slug": "preco-imoveis-mundo-cai-inflacao",
-  "categoria": "Mercado imobiliário",
-  "fecha": "27 de dezembro de 2026",
   "min": 2
  }
 ]

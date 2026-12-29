@@ -61,7 +61,7 @@ async function loadData() {
 async function save() {
   const b = $("#save"); b.disabled = true; b.textContent = "Guardando…";
   try {
-    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token }, body: JSON.stringify(data) });
+    const r = await fetch("/api/save", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + token, "x-intranet": "2" }, body: JSON.stringify(data) });
     const j = await r.json().catch(() => ({}));
     if (r.status === 401) { toast("Tu sesión ha caducado. Vuelve a entrar (no perderás nada si no recargas).", "bad", 6000); showLogin(); throw new Error(); }
     if (!r.ok) throw new Error(j.error || "Error al guardar");

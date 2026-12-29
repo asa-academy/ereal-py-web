@@ -371,8 +371,10 @@
   };
   const gTipHTML = (g) => GHELP[g] ? `<button type="button" class="tip" aria-label="¿Cómo funciona?">?<span class="tip__b" role="tooltip">${esc(GHELP[g]).replace(/\n/g, "<br>")}</span></button>` : "";
   const tipHTML = (k) => HELP[k] ? `<button type="button" class="tip" aria-label="¿Qué significa?">?<span class="tip__b" role="tooltip">${esc(HELP[k]).replace(/\n/g, "<br>")}</span></button>` : "";
-  const SERV_CATS = ["Verkehr", "Freizeit", "Shopping", "Restaurants", "Hotels", "Supermärkte", "Banken", "Gesundheit", "Bildung"];
+    // Las categorías llegan de los datos en español; aquí se muestran en el idioma de la página
+  const SERV_LBL = { Transporte: "Verkehr", Ocio: "Freizeit", Shopping: "Shopping", Restaurantes: "Restaurants", Hoteles: "Hotels", Supermercados: "Supermärkte", Bancos: "Banken", Salud: "Gesundheit", Educación: "Bildung" };
   const SERV_ICON = { Transporte: "🚌", Ocio: "🌳", Shopping: "🛍", Hoteles: "🏨", Restaurantes: "🍴", Supermercados: "🛒", Bancos: "🏦", Salud: "❤", Educación: "🎓" };
+  const SERV_CATS = Object.keys(SERV_LBL), aDist = (d) => "a {0}".replace("{0}", d);
   /* ---------- Amenities: texto limpio y orden fijo por tipo ---------- */
   const AMEN_CATS = [
     ["🏊", /piscina|pileta|jacuzzi|hidromasaje/i], ["💪", /gym|gimnasio|fitness|crossfit/i], ["🧖", /sauna|spa|wellness|vapor/i],
@@ -403,8 +405,8 @@
     const items = med.concat(cerca.filter((x) => !med.some((m) => m.n === x.n)));
     const dist = (d) => d < 995 ? Math.round(d / 10) * 10 + " m" : d <= 1000 ? "1 km" : (d / 1000).toLocaleString(document.documentElement.lang || "es", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " km";
     const cats = [HOSP].concat(SERV_CATS).filter((c) => items.some((x) => x.c === c));
-    const tabs = [`<button type="button" class="on" data-c="">Todos (${items.length})</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}">${esc(c)} (${items.filter((x) => x.c === c).length})</button>`)).join("");
-    const list = items.map((x) => `<div class="sv__i" data-c="${esc(x.c)}"><span class="sv__ic sv__ic--${x.c === HOSP ? 7 : SERV_CATS.indexOf(x.c)}">${x.c === HOSP ? "🏥" : SERV_ICON[x.c] || "•"}</span><span><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${dist(x.d)}</small></span></div>`).join("");
+    const tabs = [`<button type="button" class="on" data-c="">${"Todos"} (${items.length})</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}">${esc(SERV_LBL[c] || c)} (${items.filter((x) => x.c === c).length})</button>`)).join("");
+    const list = items.map((x) => `<div class="sv__i" data-c="${esc(x.c)}"><span class="sv__ic sv__ic--${x.c === HOSP ? 7 : SERV_CATS.indexOf(x.c)}">${x.c === HOSP ? "🏥" : SERV_ICON[x.c] || "•"}</span><span><b>${esc(x.n)}</b><small>${x.c === HOSP ? "" : esc(SERV_LBL[x.c] || x.c) + " · "}${aDist(dist(x.d))}</small></span></div>`).join("");
     return `<div class="sv" id="${id || "sv"}"><div class="sv__tabs">${tabs}</div><div class="sv__list">${list}</div><p class="sv__src">Benannte Orte im Umkreis von 1 km laut © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkenden. Einzelne Geschäfte können fehlen.</p></div>`;
   }
   function servicesBind(root) {

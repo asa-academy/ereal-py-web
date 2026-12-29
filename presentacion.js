@@ -54,7 +54,7 @@
   const svHTML = !sv.length ? "" : `<div id="ereal-sv" hidden><div class="ersv__bg"></div><div class="ersv__box" role="dialog" aria-label="Qué hay cerca">
 <button class="ersv__x" aria-label="Cerrar">×</button><h3>Qué hay cerca</h3><p class="ersv__sub">Lugares a menos de 1 km del proyecto${med.length ? " y hospitales de la zona" : ""}.</p>
 <div class="ersv__tabs"><button class="on" data-c="">Todos (${sv.length})</button>${svCats.map((c) => `<button data-c="${esc(c)}">${esc(c)} (${sv.filter((x) => x.c === c).length})</button>`).join("")}</div>
-<div class="ersv__list">${sv.map((x) => { const k = CATS.indexOf(x.c); return `<div class="ersv__i" data-c="${esc(x.c)}"><span style="background:${BG[k] || "#EEF1F6"}">${ICO[k] || "•"}</span><div><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${dist(x.d)}</small></div></div>`; }).join("")}</div>
+<div class="ersv__list">${sv.map((x) => { const k = CATS.indexOf(x.c); return `<div class="ersv__i" data-c="${esc(x.c)}"><span style="background:${BG[k] || "#EEF1F6"}">${ICO[k] || "•"}</span><div><b>${esc(x.n)}</b><small>${x.c === HOSP ? "" : esc(x.c) + " · "}a ${dist(x.d)}</small></div></div>`; }).join("")}</div>
 <p class="ersv__src">© OpenStreetMap contributors${med.length ? " y Google Maps. Distancias en línea recta" : ""}. Puede faltar algún comercio.</p></div></div>`;
   const name = (p.brochureNombre || p.titulo || "Brochure").replace(/[\\/:*?"<>|]+/g, "") + ".pdf";
   const ui = `

@@ -62,7 +62,7 @@
     const p = all.find((x) => x.id === id); if (!p) return;
     let m = document.getElementById("svm");
     if (!m) { m = document.createElement("div"); m.id = "svm"; m.className = "svm"; document.body.appendChild(m); }
-    m.innerHTML = `<div class="svm__bg"></div><div class="svm__box" role="dialog" aria-label="Què hi ha a prop"><button type="button" class="svm__x" aria-label="Tancar">×</button><h3>Què hi ha a prop</h3><p class="svm__sub">${E.esc(p.titulo)} · llocs a menys d'1 km</p>${E.servicesHTML(p, "svm-l")}</div>`;
+    m.innerHTML = `<div class="svm__bg"></div><div class="svm__box" role="dialog" aria-label="Què hi ha a prop"><button type="button" class="svm__x" aria-label="Tancar">×</button><h3>Què hi ha a prop</h3><p class="svm__sub">${E.esc(p.titulo)} · llocs a menys d'1 km${p.medicos ? " i hospitals de la zona" : ""}</p>${E.servicesHTML(p, "svm-l")}</div>`;
     m.hidden = false; document.body.style.overflow = "hidden";
     E.servicesBind(document.getElementById("svm-l"));
     const close = () => { m.hidden = true; document.body.style.overflow = ""; };

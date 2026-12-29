@@ -398,10 +398,13 @@
   const amenHTML = (p) => { const a = amenities(p); return a.length ? `<ul class="amen">${a.map((x) => `<li><span class="amen__ic" aria-hidden="true">${x.ic}</span><span>${esc(x.t)}</span></li>`).join("")}</ul>` : ""; };
   const servItems = (p) => (p && p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
   function servicesHTML(p, id) {
-    const items = servItems(p); if (!items.length) return "";
-    const cats = SERV_CATS.filter((c) => items.some((x) => x.c === c));
+    const cerca = servItems(p); if (!cerca.length) return "";
+    const HOSP = "Hôpitaux et centres médicaux", med = (p.medicos || []).map(([n, d]) => ({ n, d, c: HOSP }));
+    const items = med.concat(cerca.filter((x) => !med.some((m) => m.n === x.n)));
+    const dist = (d) => d < 995 ? Math.round(d / 10) * 10 + " m" : d <= 1000 ? "1 km" : (d / 1000).toLocaleString(document.documentElement.lang || "es", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " km";
+    const cats = [HOSP].concat(SERV_CATS).filter((c) => items.some((x) => x.c === c));
     const tabs = [`<button type="button" class="on" data-c="">Todos (${items.length})</button>`].concat(cats.map((c) => `<button type="button" data-c="${esc(c)}">${esc(c)} (${items.filter((x) => x.c === c).length})</button>`)).join("");
-    const list = items.map((x) => `<div class="sv__i" data-c="${esc(x.c)}"><span class="sv__ic sv__ic--${SERV_CATS.indexOf(x.c)}">${SERV_ICON[x.c] || "•"}</span><span><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${x.d < 1000 ? Math.round(x.d / 10) * 10 + " m" : "1 km"}</small></span></div>`).join("");
+    const list = items.map((x) => `<div class="sv__i" data-c="${esc(x.c)}"><span class="sv__ic sv__ic--${x.c === HOSP ? 7 : SERV_CATS.indexOf(x.c)}">${x.c === HOSP ? "🏥" : SERV_ICON[x.c] || "•"}</span><span><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${dist(x.d)}</small></span></div>`).join("");
     return `<div class="sv" id="${id || "sv"}"><div class="sv__tabs">${tabs}</div><div class="sv__list">${list}</div><p class="sv__src">Lieux nommés à moins de 1 km, selon les contributeurs © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Certains commerces peuvent manquer.</p></div>`;
   }
   function servicesBind(root) {

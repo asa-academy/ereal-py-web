@@ -43,16 +43,19 @@
 
   // Botones flotantes de EReal PY: volver y descargar brochure
   const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const sv = (p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
-  const CATS = ["Transporte", "Ocio", "Shopping", "Restaurantes", "Hoteles", "Supermercados", "Bancos", "Salud", "Educación"];
-  const ICO = ["🚌", "🌳", "🛍", "🍴", "🏨", "🛒", "🏦", "❤", "🎓"];
-  const BG = ["#FFF6E0", "#E6F6EE", "#FCE9F3", "#FFEDE6", "#EAF0FF", "#E8F7EA", "#F1EAFE", "#FDE8EC", "#E6EFFD"];
+  const HOSP = "Hospitales y centros médicos", med = (p.medicos || []).map(([n, d]) => ({ n, d, c: HOSP }));
+  const cerca1 = (p.servicios && Array.isArray(p.servicios.items)) ? p.servicios.items : [];
+  const sv = cerca1.length ? med.concat(cerca1.filter((x) => !med.some((m) => m.n === x.n))) : [];
+  const dist = (d) => d < 995 ? Math.round(d / 10) * 10 + " m" : d <= 1000 ? "1 km" : (d / 1000).toFixed(1).replace(".", ",") + " km";
+  const CATS = [HOSP, "Transporte", "Ocio", "Shopping", "Restaurantes", "Hoteles", "Supermercados", "Bancos", "Salud", "Educación"];
+  const ICO = ["🏥", "🚌", "🌳", "🛍", "🍴", "🏨", "🛒", "🏦", "❤", "🎓"];
+  const BG = ["#FDE8EC", "#FFF6E0", "#E6F6EE", "#FCE9F3", "#FFEDE6", "#EAF0FF", "#E8F7EA", "#F1EAFE", "#FDE8EC", "#E6EFFD"];
   const svCats = CATS.filter((c) => sv.some((x) => x.c === c));
   const svHTML = !sv.length ? "" : `<div id="ereal-sv" hidden><div class="ersv__bg"></div><div class="ersv__box" role="dialog" aria-label="Qué hay cerca">
-<button class="ersv__x" aria-label="Cerrar">×</button><h3>Qué hay cerca</h3><p class="ersv__sub">Lugares a menos de 1 km del proyecto.</p>
+<button class="ersv__x" aria-label="Cerrar">×</button><h3>Qué hay cerca</h3><p class="ersv__sub">Lugares a menos de 1 km del proyecto${med.length ? " y hospitales de la zona" : ""}.</p>
 <div class="ersv__tabs"><button class="on" data-c="">Todos (${sv.length})</button>${svCats.map((c) => `<button data-c="${esc(c)}">${esc(c)} (${sv.filter((x) => x.c === c).length})</button>`).join("")}</div>
-<div class="ersv__list">${sv.map((x) => { const k = CATS.indexOf(x.c); return `<div class="ersv__i" data-c="${esc(x.c)}"><span style="background:${BG[k] || "#EEF1F6"}">${ICO[k] || "•"}</span><div><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${x.d < 1000 ? Math.round(x.d / 10) * 10 + " m" : "1 km"}</small></div></div>`; }).join("")}</div>
-<p class="ersv__src">© OpenStreetMap contributors. Puede faltar algún comercio.</p></div></div>`;
+<div class="ersv__list">${sv.map((x) => { const k = CATS.indexOf(x.c); return `<div class="ersv__i" data-c="${esc(x.c)}"><span style="background:${BG[k] || "#EEF1F6"}">${ICO[k] || "•"}</span><div><b>${esc(x.n)}</b><small>${esc(x.c)} · a ${dist(x.d)}</small></div></div>`; }).join("")}</div>
+<p class="ersv__src">© OpenStreetMap contributors${med.length ? " y Google Maps. Distancias en línea recta" : ""}. Puede faltar algún comercio.</p></div></div>`;
   const name = (p.brochureNombre || p.titulo || "Brochure").replace(/[\\/:*?"<>|]+/g, "") + ".pdf";
   const ui = `
 <style>

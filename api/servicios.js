@@ -1,4 +1,5 @@
 import { json } from "./_auth.js";
+import { LUGARES, QUITAR } from "./_lugares.js";
 
 // Lugares con nombre a menos de 1 km de un punto (OpenStreetMap, vía Overpass).
 // Se consulta desde el servidor porque algunas redes bloquean Overpass en el navegador.
@@ -24,7 +25,8 @@ export async function GET(request) {
       const text = await r.text();
       if (!r.ok || text.trim()[0] !== "{") { errors.push(ep + " " + r.status); continue; }
       const j = JSON.parse(text);
-      return json({ elements: j.elements || [], source: ep }, 200, { "cache-control": "public, s-maxage=86400" });
+      const osm = (j.elements || []).filter((e) => !QUITAR.has(e.tags && e.tags.name));
+      return json({ elements: osm.concat(LUGARES), source: ep }, 200, { "cache-control": "public, s-maxage=86400" });
     } catch (e) { errors.push(ep + " " + (e && e.name)); }
   }
   return json({ error: "OpenStreetMap no respondió", detail: errors }, 502);

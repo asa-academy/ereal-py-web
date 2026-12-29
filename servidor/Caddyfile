@@ -20,6 +20,13 @@
 			header_up Host crm.erealpy.com
 		}
 	}
+	# Unidades y precios al día de los proyectos: los revisa el CRM de este mismo servidor
+	handle /api/disponibilidad {
+		rewrite * /api/public/disponibilidad?{query}
+		reverse_proxy 127.0.0.1:3001 {
+			header_up Host crm.erealpy.com
+		}
+	}
 	redir /proyectos /comprar 308
 	@proyIdioma path_regexp pi ^/(ca|pt|en|de|fr)/proyectos/?$
 	redir @proyIdioma /{re.pi.1}/comprar 308

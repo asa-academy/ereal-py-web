@@ -13,6 +13,12 @@
   try { html = await fetch(p.presentacion).then((r) => { if (!r.ok) throw 0; return r.text(); }); }
   catch (e) { return msg('No se pudo cargar la presentación.<br><a href="' + location.href + '">Reintentar</a> · <a href="/comprar">Volver</a>'); }
 
+  // Unidades al día: se cambia la lista de la presentación por la última revisada (si no llega a tiempo, se queda la suya)
+  try {
+    const v = await fetch("/api/disponibilidad?p=" + encodeURIComponent(id), { signal: AbortSignal.timeout(4000) }).then((r) => r.json());
+    if (v.ok && v.archivo === p.presentacion) html = ponerUnidades(html, v);
+  } catch (e) {}
+
   // Archivos que la presentación usa por su nombre (vídeos, imágenes…): apuntan a su copia subida
   const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   (p.presentacionArchivos || []).forEach((f) => {
@@ -118,3 +124,23 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
   document.write(html);
   document.close();
 })();
+
+// Sustituye «UN = […]», «DATA = {u: […]}» o «PRICES = {u: […]}» dentro del código de la presentación
+function ponerUnidades(html, v) {
+  const m = html.match(new RegExp("(?:var|let|const|,)\\s*" + v.variable + "\\s*=\\s*([\\[{])"));
+  if (!m) return html;
+  const ini = m.index + m[0].length - 1;
+  let n = 0, q = "", fin = -1;
+  for (let i = ini; i < html.length; i++) {
+    const c = html[i];
+    if (q) { if (c === "\\") i++; else if (c === q) q = ""; continue; }
+    if (c === '"' || c === "'") q = c;
+    else if (c === "[" || c === "{") n++;
+    else if ((c === "]" || c === "}") && --n === 0) { fin = i + 1; break; }
+  }
+  if (fin < 0) return html;
+  const d = JSON.parse(html.slice(ini, fin));
+  const nuevo = JSON.stringify(Array.isArray(d) ? v.unidades : Object.assign(d, { u: v.unidades })).replace(/</g, "\\u003c");
+  const dia = new Date(v.revisada).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Asuncion" });
+  return (html.slice(0, ini) + nuevo + html.slice(fin)).replace(/según la lista del \d{1,2} de [a-z]+ de \d{4}/g, "según la lista del " + dia);
+}

@@ -4,6 +4,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { list } from "@vercel/blob";
 import { LANGS, LOCALE, UI } from "./_fichas-i18n.js";
+import { conDisponibilidad } from "./_vivo.js";
 
 // Fichas de proyecto (/proyectos/<nombre>), listado de /comprar y cabecera de /presentacion, escritos en el servidor
 // para que los lean Google y los buscadores con IA, que no ejecutan la programación de la página.
@@ -25,7 +26,7 @@ function comun(lang = "es") {
 async function datos() {
   const { blobs } = await list({ prefix: "data/content-", limit: 1000 });
   blobs.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt));
-  return (await fetch(blobs[0].url, { cache: "no-store" })).json();
+  return conDisponibilidad(await (await fetch(blobs[0].url, { cache: "no-store" })).json());
 }
 
 // Traducción: textos fijos (UI) y textos de cada proyecto (api/_proyectos/<idioma>.json). Lo que falte sale en español.

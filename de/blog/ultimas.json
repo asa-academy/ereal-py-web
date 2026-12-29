@@ -1,5 +1,27 @@
 [
  {
+  "url": "/de/blog/brasilianer-paraguay-aufenthalt-rekord-2026",
+  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.de.jpg",
+  "titulo": "Fliehen die Brasilianer nach Paraguay? Was die Zahlen sagen",
+  "entradilla": "Paraguay erteilt Brasilianern so viele Aufenthaltsgenehmigungen wie nie. Steuern, Studium und Politik spielen eine Rolle, doch Belege für eine plötzliche Flucht gibt es nicht.",
+  "alt": "Alte Koffer, auf dem Dach eines Autos festgebunden",
+  "slug": "brasilianer-paraguay-aufenthalt-rekord-2026",
+  "categoria": "Paraguay",
+  "fecha": "29. Dezember 2026",
+  "min": 2
+ },
+ {
+  "url": "/de/blog/us-angriff-kuba-unterstuetzer-maerkte",
+  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.de.jpg",
+  "titulo": "US-Angriff auf Kuba: wer Trump unterstützt und wie das Geld reagiert",
+  "entradilla": "Argentinien und Kolumbien stellen sich hinter die Bombardierung; Brasilien, Mexiko und ein großer Teil Europas kritisieren sie oder mahnen zur Zurückhaltung. Die Märkte bewegten sich wenig.",
+  "alt": "Luftaufnahme der Dächer von Havanna unter bewölktem Himmel",
+  "slug": "us-angriff-kuba-unterstuetzer-maerkte",
+  "categoria": "International",
+  "fecha": "29. Dezember 2026",
+  "min": 2
+ },
+ {
   "url": "/de/blog/paraguay-rekord-genehmigte-investitionen-2026",
   "img": "/blog/img/paraguay-record-inversion-aprobada-2026.de.jpg",
   "titulo": "Paraguay genehmigt Investitionen von 2.167 Millionen US$: ein Rekord mit Kleingedrucktem",
@@ -8,28 +30,6 @@
   "slug": "paraguay-rekord-genehmigte-investitionen-2026",
   "categoria": "Paraguay",
   "fecha": "28. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/spanien-prognose-immobilienpreise-2027",
-  "img": "/blog/img/espana-prevision-precio-vivienda-2027.de.jpg",
-  "titulo": "Wohnen in Spanien 2027: Warum die einen 0,4 % mehr erwarten und die anderen 7 %",
-  "entradilla": "Banken und Gutachter sehen einen weiteren deutlichen Anstieg. Die Makler dagegen erwarten fast unveränderte Preise. Einen allgemeinen Rückgang sagt niemand voraus.",
-  "alt": "Wohnhäuser mit Balkonen in einer Straße im Zentrum von Madrid",
-  "slug": "spanien-prognose-immobilienpreise-2027",
-  "categoria": "Spanien",
-  "fecha": "28. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/immobilienpreise-weltweit-fallen-inflation",
-  "img": "/blog/img/precio-vivienda-mundial-cae-inflacion.de.jpg",
-  "titulo": "Wohnimmobilien verlieren weltweit das sechzehnte Quartal in Folge real an Wert",
-  "entradilla": "Die Preise steigen, aber langsamer als die Inflation. Es ist die längste Serie seit 2008, auch wenn Wohnraum in den meisten untersuchten Ländern weiter an Wert gewinnt.",
-  "alt": "Luftaufnahme eines Wohnviertels mit Häusern und Bäumen",
-  "slug": "immobilienpreise-weltweit-fallen-inflation",
-  "categoria": "Immobilien",
-  "fecha": "27. Dezember 2026",
   "min": 2
  }
 ]

@@ -28,7 +28,7 @@ export function alDia(p, v) {
     tipos[k] = { ...t, precio: n.precio, m2: m1 ?? "", disp: n.disp,
       ...(lleno(t.plus) ? { plus: plus(t.plus, p0, m0, n.precio, m1) } : {}), ...(lleno(t.alq) ? { alq: alq(t.alq, m0, m1) } : {}) };
   }
-  const r = { ...p, precio: v.precio, disponibles: v.disponibles, tipos }, antes = num(p.precio);
+  const r = { ...p, precio: v.precio, disponibles: v.disponibles, tipos, ...(v.brochure ? { brochure: `/api/brochure?p=${encodeURIComponent(p.id)}&v=${v.brochure}` } : {}) }, antes = num(p.precio);
   if (antes === v.precio) return r;
   if (v.m2) r.precioM2 = Math.round(v.precio / v.m2);
   const k0 = barata(p.tipos), k1 = barata(tipos);

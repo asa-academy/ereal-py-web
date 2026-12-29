@@ -24,7 +24,9 @@
   (p.presentacionArchivos || []).forEach((f) => {
     if (!f || !f.name || !f.url) return;
     const re = new RegExp("([\"'(=\\s])(?:\\./)?" + escRe(f.name) + "([\"')\\s>?#])", "g");
-    html = html.replace(re, (m, a, b) => a + f.url + b);
+    // El PDF de precios es el brochure al día, si lo hay
+    const url = /\.pdf$/i.test(f.name) && /^\/api\/brochure\?/.test(p.brochure || "") ? p.brochure : f.url;
+    html = html.replace(re, (m, a, b) => a + url + b);
   });
 
   // Enlaces a la dirección antigua de la web → dirección actual

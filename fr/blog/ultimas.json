@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/euro-dollar-pire-annee-depuis-2015",
+  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.fr.jpg",
+  "titulo": "L’euro se dirige vers sa pire année depuis 2015 : ce qui change si vous investissez en dollars",
+  "entradilla": "Il perd près de 9,5 % face au dollar en 2026. Avec les mêmes euros, vous achetez aujourd’hui moins de dollars qu’en janvier, et cela se ressent quand on investit à l’étranger.",
+  "alt": "Billets en euros et en dollars mélangés sur une table",
+  "slug": "euro-dollar-pire-annee-depuis-2015",
+  "categoria": "International",
+  "fecha": "30 décembre 2026",
+  "min": 3
+ },
+ {
+  "url": "/fr/blog/royaume-uni-prix-logement-baisse-2026",
+  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.fr.jpg",
+  "titulo": "Le logement au Royaume-Uni termine 2026 dans le rouge après quatre mois de baisse",
+  "entradilla": "Le prix moyen recule de 0,1 % en un an, le plus mauvais chiffre depuis janvier 2024. Londres et le sud baissent ; le nord monte nettement.",
+  "alt": "Rue bordée de maisons mitoyennes en brique au Royaume-Uni",
+  "slug": "royaume-uni-prix-logement-baisse-2026",
+  "categoria": "Immobilier",
+  "fecha": "30 décembre 2026",
+  "min": 3
+ },
+ {
   "url": "/fr/blog/bresiliens-paraguay-residence-record-2026",
   "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.fr.jpg",
   "titulo": "Les Brésiliens fuient-ils au Paraguay ? Ce que disent les chiffres",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "29 décembre 2026",
   "min": 3
- },
- {
-  "url": "/fr/blog/attaque-etats-unis-cuba-soutiens-marches",
-  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.fr.jpg",
-  "titulo": "Attaque des États-Unis contre Cuba : qui soutient Trump et comment l’argent réagit",
-  "entradilla": "L’Argentine et la Colombie soutiennent le bombardement ; le Brésil, le Mexique et une bonne partie de l’Europe le critiquent ou appellent à la retenue. Les marchés ont peu bougé.",
-  "alt": "Vue aérienne des toits de La Havane sous un ciel nuageux",
-  "slug": "attaque-etats-unis-cuba-soutiens-marches",
-  "categoria": "International",
-  "fecha": "29 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/paraguay-record-investissements-approuves-2026",
-  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.fr.jpg",
-  "titulo": "Le Paraguay approuve 2 167 millions US$ d’investissements, un record avec ses petites lignes",
-  "entradilla": "207 projets ont reçu des incitations fiscales en 2026, plus que jamais. Près des deux tiers de l’argent ont été approuvés en une seule séance et restent à investir.",
-  "alt": "Grues de chantier au-dessus d’une zone industrielle au crépuscule",
-  "slug": "paraguay-record-investissements-approuves-2026",
-  "categoria": "Paraguay",
-  "fecha": "28 décembre 2026",
-  "min": 2
  }
 ]

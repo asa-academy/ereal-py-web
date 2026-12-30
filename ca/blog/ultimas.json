@@ -1,5 +1,27 @@
 [
  {
+  "url": "/ca/blog/euro-dolar-pitjor-any-des-del-2015",
+  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.ca.jpg",
+  "titulo": "L'euro va camí del seu pitjor any des del 2015: què canvia si inverteixes en dòlars",
+  "entradilla": "Perd prop d'un 9,5 % davant del dòlar el 2026. Amb els mateixos euros, avui compres menys dòlars que al gener, i això es nota en invertir fora.",
+  "alt": "Bitllets d'euro i de dòlar barrejats sobre una taula",
+  "slug": "euro-dolar-pitjor-any-des-del-2015",
+  "categoria": "Internacional",
+  "fecha": "30 de desembre del 2026",
+  "min": 2
+ },
+ {
+  "url": "/ca/blog/regne-unit-preu-habitatge-cau-2026",
+  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.ca.jpg",
+  "titulo": "L'habitatge al Regne Unit tanca el 2026 en negatiu després de quatre mesos de caigudes",
+  "entradilla": "El preu mitjà baixa un 0,1 % en un any, la pitjor dada des del gener del 2024. Londres i el sud cauen; el nord puja amb força.",
+  "alt": "Carrer amb cases adossades de maó al Regne Unit",
+  "slug": "regne-unit-preu-habitatge-cau-2026",
+  "categoria": "Real estate",
+  "fecha": "30 de desembre del 2026",
+  "min": 2
+ },
+ {
   "url": "/ca/blog/brasilers-residencia-paraguai-record-2026",
   "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.ca.jpg",
   "titulo": "Fugen els brasilers al Paraguai? El que diuen les dades",
@@ -9,27 +31,5 @@
   "categoria": "Paraguai",
   "fecha": "29 de desembre del 2026",
   "min": 3
- },
- {
-  "url": "/ca/blog/atac-estats-units-cuba-suports-mercats",
-  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.ca.jpg",
-  "titulo": "Atac dels Estats Units a Cuba: qui dona suport a Trump i com reaccionen els diners",
-  "entradilla": "L'Argentina i Colòmbia donen suport al bombardeig; el Brasil, Mèxic i bona part d'Europa el critiquen o demanen contenció. Els mercats es van moure poc.",
-  "alt": "Vista aèria de les teulades de l'Havana sota un cel ennuvolat",
-  "slug": "atac-estats-units-cuba-suports-mercats",
-  "categoria": "Internacional",
-  "fecha": "29 de desembre del 2026",
-  "min": 3
- },
- {
-  "url": "/ca/blog/paraguai-record-inversio-aprovada-2026",
-  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.ca.jpg",
-  "titulo": "El Paraguai aprova US$ 2.167 milions en inversions, un rècord amb lletra petita",
-  "entradilla": "207 projectes van rebre incentius fiscals el 2026, més que mai. Gairebé dos terços dels diners es van aprovar en una sola sessió i encara s'han d'executar.",
-  "alt": "Grues de construcció sobre una zona industrial al capvespre",
-  "slug": "paraguai-record-inversio-aprovada-2026",
-  "categoria": "Paraguai",
-  "fecha": "28 de desembre del 2026",
-  "min": 2
  }
 ]

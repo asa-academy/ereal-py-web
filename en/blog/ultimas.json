@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/euro-dollar-worst-year-since-2015",
+  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.en.jpg",
+  "titulo": "The euro is heading for its worst year since 2015: what changes if you invest in dollars",
+  "entradilla": "It has lost close to 9.5% against the dollar in 2026. The same euros buy fewer dollars today than in January, and that matters when you invest abroad.",
+  "alt": "Euro and dollar banknotes mixed together on a table",
+  "slug": "euro-dollar-worst-year-since-2015",
+  "categoria": "International",
+  "fecha": "30 December 2026",
+  "min": 2
+ },
+ {
+  "url": "/en/blog/uk-house-prices-end-2026-lower",
+  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.en.jpg",
+  "titulo": "UK house prices end 2026 in the red after four months of falls",
+  "entradilla": "The average price is down 0.1% over the year, the worst reading since January 2024. London and the south are falling; the north is rising strongly.",
+  "alt": "Street of brick terraced houses in the United Kingdom",
+  "slug": "uk-house-prices-end-2026-lower",
+  "categoria": "Real estate",
+  "fecha": "30 December 2026",
+  "min": 2
+ },
+ {
   "url": "/en/blog/brazilians-paraguay-residency-record-2026",
   "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.en.jpg",
   "titulo": "Are Brazilians fleeing to Paraguay? What the figures say",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "29 December 2026",
   "min": 3
- },
- {
-  "url": "/en/blog/us-attack-cuba-who-backs-trump-markets",
-  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.en.jpg",
-  "titulo": "US attack on Cuba: who backs Trump and how money is reacting",
-  "entradilla": "Argentina and Colombia support the bombing; Brazil, Mexico and much of Europe criticise it or call for restraint. Markets moved little.",
-  "alt": "Aerial view of the rooftops of Havana under a cloudy sky",
-  "slug": "us-attack-cuba-who-backs-trump-markets",
-  "categoria": "International",
-  "fecha": "29 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/paraguay-record-approved-investment-2026",
-  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.en.jpg",
-  "titulo": "Paraguay approves US$ 2,167 million in investment, a record with small print",
-  "entradilla": "207 projects received tax incentives in 2026, more than ever. Almost two thirds of the money was approved in a single session and has yet to be spent.",
-  "alt": "Construction cranes above an industrial area at dusk",
-  "slug": "paraguay-record-approved-investment-2026",
-  "categoria": "Paraguay",
-  "fecha": "28 December 2026",
-  "min": 2
  }
 ]

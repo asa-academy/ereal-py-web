@@ -1,3 +1,16 @@
+{
+	# www.erealpy.com pasa por el proxy de Cloudflare: solo desde sus direcciones (cloudflare.com/ips-v4) se acepta la IP real del visitante
+	servers {
+		trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22
+		client_ip_headers CF-Connecting-IP
+	}
+}
+# IP real del visitante para las aplicaciones (límite de intentos de acceso, registros)
+(visitante) {
+	header_up X-Forwarded-For {client_ip}
+	header_up X-Forwarded-Host {host}
+	header_up X-Forwarded-Proto {scheme}
+}
 (web) {
 	encode zstd gzip
 	header {
@@ -9,6 +22,7 @@
 	handle /api/agenda {
 		rewrite * /api/public/booking?{query}
 		reverse_proxy 127.0.0.1:3001 {
+			import visitante
 			header_up Host crm.erealpy.com
 			header_down -Access-Control-Allow-Origin
 		}
@@ -17,6 +31,7 @@
 	handle /api/colabora {
 		rewrite * /api/public/colaborador
 		reverse_proxy 127.0.0.1:3001 {
+			import visitante
 			header_up Host crm.erealpy.com
 		}
 	}
@@ -24,6 +39,7 @@
 	handle /api/disponibilidad {
 		rewrite * /api/public/disponibilidad?{query}
 		reverse_proxy 127.0.0.1:3001 {
+			import visitante
 			header_up Host crm.erealpy.com
 		}
 	}
@@ -31,6 +47,7 @@
 	handle /api/brochure {
 		rewrite * /api/public/brochure?{query}
 		reverse_proxy 127.0.0.1:3001 {
+			import visitante
 			header_up Host crm.erealpy.com
 		}
 	}
@@ -39,14 +56,18 @@
 	handle @zona {
 		header X-Robots-Tag "noindex, nofollow"
 		header X-Frame-Options DENY
-		reverse_proxy 127.0.0.1:3001
+		reverse_proxy 127.0.0.1:3001 {
+			import visitante
+		}
 	}
 	redir /proyectos /comprar 308
 	@proyIdioma path_regexp pi ^/(ca|pt|en|de|fr)/proyectos/?$
 	redir @proyIdioma /{re.pi.1}/comprar 308
 	@api path /api/* /sitemap.xml /proyectos/* /comprar /ca/comprar /pt/comprar /en/comprar /de/comprar /fr/comprar /presentacion /ca/proyectos/* /pt/proyectos/* /en/proyectos/* /de/proyectos/* /fr/proyectos/*
 	handle @api {
-		reverse_proxy 127.0.0.1:3000
+		reverse_proxy 127.0.0.1:3000 {
+			import visitante
+		}
 	}
 	handle /blob-upload.js {
 		root * /srv/ereal/web/servidor

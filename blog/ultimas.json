@@ -1,5 +1,27 @@
 [
  {
+  "url": "/blog/euro-dolar-peor-ano-desde-2015",
+  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.jpg",
+  "titulo": "El euro va camino de su peor año desde 2015: qué cambia si inviertes en dólares",
+  "entradilla": "Pierde cerca de un 9,5 % frente al dólar en 2026. Con los mismos euros, hoy compras menos dólares que en enero, y eso se nota al invertir fuera.",
+  "alt": "Billetes de euro y de dólar mezclados sobre una mesa",
+  "slug": "euro-dolar-peor-ano-desde-2015",
+  "categoria": "Internacional",
+  "fecha": "30 de diciembre de 2026",
+  "min": 2
+ },
+ {
+  "url": "/blog/reino-unido-precio-vivienda-cae-2026",
+  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.jpg",
+  "titulo": "La vivienda en Reino Unido cierra 2026 en negativo tras cuatro meses de caídas",
+  "entradilla": "El precio medio baja un 0,1 % en un año, el peor dato desde enero de 2024. Londres y el sur caen; el norte sube con fuerza.",
+  "alt": "Calle con casas adosadas de ladrillo en Reino Unido",
+  "slug": "reino-unido-precio-vivienda-cae-2026",
+  "categoria": "Real estate",
+  "fecha": "30 de diciembre de 2026",
+  "min": 2
+ },
+ {
   "url": "/blog/brasilenos-residencia-paraguay-record-2026",
   "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.jpg",
   "titulo": "¿Huyen los brasileños a Paraguay? Lo que dicen los datos",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "29 de diciembre de 2026",
   "min": 3
- },
- {
-  "url": "/blog/ataque-estados-unidos-cuba-apoyos-mercados",
-  "img": "/blog/img/ataque-estados-unidos-cuba-apoyos-mercados.jpg",
-  "titulo": "Ataque de Estados Unidos a Cuba: quién apoya a Trump y cómo reacciona el dinero",
-  "entradilla": "Argentina y Colombia respaldan el bombardeo; Brasil, México y buena parte de Europa lo critican o piden contención. Los mercados se movieron poco.",
-  "alt": "Vista aérea de los tejados de La Habana bajo un cielo nublado",
-  "slug": "ataque-estados-unidos-cuba-apoyos-mercados",
-  "categoria": "Internacional",
-  "fecha": "29 de diciembre de 2026",
-  "min": 2
- },
- {
-  "url": "/blog/paraguay-record-inversion-aprobada-2026",
-  "img": "/blog/img/paraguay-record-inversion-aprobada-2026.jpg",
-  "titulo": "Paraguay aprueba US$ 2.167 millones en inversiones, un récord con letra pequeña",
-  "entradilla": "207 proyectos recibieron incentivos fiscales en 2026, más que nunca. Casi dos tercios del dinero se aprobaron en una sola sesión y todavía hay que ejecutarlo.",
-  "alt": "Grúas de construcción sobre una zona industrial al atardecer",
-  "slug": "paraguay-record-inversion-aprobada-2026",
-  "categoria": "Paraguay",
-  "fecha": "28 de diciembre de 2026",
-  "min": 2
  }
 ]

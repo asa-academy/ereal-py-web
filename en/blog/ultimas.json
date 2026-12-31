@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/paraguay-property-tax-2027-fiscal-value",
+  "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.en.jpg",
+  "titulo": "Paraguay: the property tax base rises by just 1.7% in 2027",
+  "entradilla": "The adjustment follows inflation and applies from 1 January. We explain what is really going up, what it means for a 60 m² apartment and when you might pay more.",
+  "alt": "View of Asunción with residential towers among houses and trees",
+  "slug": "paraguay-property-tax-2027-fiscal-value",
+  "categoria": "Paraguay",
+  "fecha": "31 December 2026",
+  "min": 3
+ },
+ {
+  "url": "/en/blog/spain-euribor-ends-2026-mortgage-rises",
+  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.en.jpg",
+  "titulo": "Euribor ends 2026 at 3.33%, its highest level since July 2024: how much mortgages go up",
+  "entradilla": "Anyone in Spain with a variable-rate mortgage of around US$ 159,000 that is reviewed using December's figure will pay around US$ 96 more a month. This is what analysts expect for 2027.",
+  "alt": "House keys next to euro banknotes, coins and a calculator",
+  "slug": "spain-euribor-ends-2026-mortgage-rises",
+  "categoria": "Spain",
+  "fecha": "31 December 2026",
+  "min": 2
+ },
+ {
   "url": "/en/blog/euro-dollar-worst-year-since-2015",
   "img": "/blog/img/euro-dolar-peor-ano-desde-2015.en.jpg",
   "titulo": "The euro is heading for its worst year since 2015: what changes if you invest in dollars",
@@ -9,27 +31,5 @@
   "categoria": "International",
   "fecha": "30 December 2026",
   "min": 2
- },
- {
-  "url": "/en/blog/uk-house-prices-end-2026-lower",
-  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.en.jpg",
-  "titulo": "UK house prices end 2026 in the red after four months of falls",
-  "entradilla": "The average price is down 0.1% over the year, the worst reading since January 2024. London and the south are falling; the north is rising strongly.",
-  "alt": "Street of brick terraced houses in the United Kingdom",
-  "slug": "uk-house-prices-end-2026-lower",
-  "categoria": "Real estate",
-  "fecha": "30 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/brazilians-paraguay-residency-record-2026",
-  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.en.jpg",
-  "titulo": "Are Brazilians fleeing to Paraguay? What the figures say",
-  "entradilla": "Paraguay is granting more residence permits to Brazilians than ever. Taxes, studies and politics all play a part, but there is no evidence of a sudden flight.",
-  "alt": "Old suitcases tied to the roof of a car",
-  "slug": "brazilians-paraguay-residency-record-2026",
-  "categoria": "Paraguay",
-  "fecha": "29 December 2026",
-  "min": 3
  }
 ]

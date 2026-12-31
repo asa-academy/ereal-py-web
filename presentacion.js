@@ -165,5 +165,13 @@ function ponerUnidades(html, v) {
   const d = JSON.parse(html.slice(ini, fin));
   const nuevo = JSON.stringify(Array.isArray(d) ? v.unidades : Object.assign(d, { u: v.unidades })).replace(/</g, "\\u003c");
   const dia = new Date(v.revisada).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Asuncion" });
-  return (html.slice(0, ini) + nuevo + html.slice(fin)).replace(/según la lista del \d{1,2} de [a-z]+ de \d{4}/g, "según la lista del " + dia);
+  // Presentaciones con solo las unidades libres (sin columna de estado): el resumen de la portada también se pone al día
+  const viv = Array.isArray(d) && v.unidades.every((u) => u && "g" in u && !("st" in u)) ? v.unidades.filter((u) => u.c) : null;
+  let antes = html.slice(0, ini), resto = html.slice(fin);
+  if (viv) {
+    const k = viv.length, min = Math.min(...viv.map((u) => u.c));
+    antes = antes.replace(/(<dt>Disponibles<\/dt>\s*<dd>)\d+ unidad(?:es)?/, (m, a) => a + k + (k === 1 ? " unidad" : " unidades"));
+    if (k) antes = antes.replace(/(<dt>Desde<\/dt>\s*<dd>USD )[\d.]+/, (m, a) => a + String(min).replace(/\B(?=(\d{3})+$)/g, "."));
+  }
+  return (antes + nuevo + resto).replace(/según la lista del \d{1,2} de [a-z]+ de \d{4}/g, "según la lista del " + dia);
 }

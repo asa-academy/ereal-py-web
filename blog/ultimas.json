@@ -1,5 +1,27 @@
 [
  {
+  "url": "/blog/paraguay-impuesto-inmobiliario-2027-valor-fiscal",
+  "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.jpg",
+  "titulo": "Paraguay: la base del impuesto inmobiliario sube solo un 1,7 % en 2027",
+  "entradilla": "El ajuste sigue a la inflación y se aplica desde el 1 de enero. Te explicamos qué sube de verdad, qué supone en un departamento de 60 m² y en qué casos puedes pagar más.",
+  "alt": "Vista de Asunción con torres de viviendas entre casas y árboles",
+  "slug": "paraguay-impuesto-inmobiliario-2027-valor-fiscal",
+  "categoria": "Paraguay",
+  "fecha": "31 de diciembre de 2026",
+  "min": 3
+ },
+ {
+  "url": "/blog/espana-euribor-cierra-2026-hipoteca-sube",
+  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.jpg",
+  "titulo": "El euríbor cierra 2026 en el 3,33 %, su nivel más alto desde julio de 2024: cuánto sube la hipoteca",
+  "entradilla": "Quien tenga una hipoteca variable de unos US$ 159.000 y la revise con el dato de diciembre pagará unos US$ 96 más al mes. Esto es lo que esperan los analistas para 2027.",
+  "alt": "Llaves de una casa junto a billetes de euro, monedas y una calculadora",
+  "slug": "espana-euribor-cierra-2026-hipoteca-sube",
+  "categoria": "España",
+  "fecha": "31 de diciembre de 2026",
+  "min": 3
+ },
+ {
   "url": "/blog/euro-dolar-peor-ano-desde-2015",
   "img": "/blog/img/euro-dolar-peor-ano-desde-2015.jpg",
   "titulo": "El euro va camino de su peor año desde 2015: qué cambia si inviertes en dólares",
@@ -9,27 +31,5 @@
   "categoria": "Internacional",
   "fecha": "30 de diciembre de 2026",
   "min": 2
- },
- {
-  "url": "/blog/reino-unido-precio-vivienda-cae-2026",
-  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.jpg",
-  "titulo": "La vivienda en Reino Unido cierra 2026 en negativo tras cuatro meses de caídas",
-  "entradilla": "El precio medio baja un 0,1 % en un año, el peor dato desde enero de 2024. Londres y el sur caen; el norte sube con fuerza.",
-  "alt": "Calle con casas adosadas de ladrillo en Reino Unido",
-  "slug": "reino-unido-precio-vivienda-cae-2026",
-  "categoria": "Real estate",
-  "fecha": "30 de diciembre de 2026",
-  "min": 2
- },
- {
-  "url": "/blog/brasilenos-residencia-paraguay-record-2026",
-  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.jpg",
-  "titulo": "¿Huyen los brasileños a Paraguay? Lo que dicen los datos",
-  "entradilla": "Paraguay concede más residencias a brasileños que nunca. Pesan los impuestos, los estudios y la política, pero no hay pruebas de una huida repentina.",
-  "alt": "Maletas antiguas atadas en el techo de un coche",
-  "slug": "brasilenos-residencia-paraguay-record-2026",
-  "categoria": "Paraguay",
-  "fecha": "29 de diciembre de 2026",
-  "min": 3
  }
 ]

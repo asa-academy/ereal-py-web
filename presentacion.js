@@ -170,7 +170,7 @@ function ponerUnidades(html, v) {
   let antes = html.slice(0, ini), resto = html.slice(fin);
   if (viv) {
     const k = viv.length, min = Math.min(...viv.map((u) => u.c));
-    antes = antes.replace(/(<dt>Disponibles<\/dt>\s*<dd>)\d+ unidad(?:es)?/, (m, a) => a + k + (k === 1 ? " unidad" : " unidades"));
+    antes = antes.replace(/(<dt>Disponibles<\/dt>\s*<dd>)\d+ (unidad|casa)(?:e?s)?/, (m, a, b) => a + k + " " + b + (k === 1 ? "" : b === "casa" ? "s" : "es"));
     if (k) antes = antes.replace(/(<dt>Desde<\/dt>\s*<dd>USD )[\d.]+/, (m, a) => a + String(min).replace(/\B(?=(\d{3})+$)/g, "."));
   }
   return (antes + nuevo + resto).replace(/según la lista del \d{1,2} de [a-z]+ de \d{4}/g, "según la lista del " + dia);

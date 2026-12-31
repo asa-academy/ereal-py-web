@@ -2,6 +2,14 @@
 export const LANGS = ["en", "ca", "pt", "de", "fr"];
 export const LOCALE = { es: "es-ES", en: "en-GB", ca: "ca-ES", pt: "pt-BR", de: "de-DE", fr: "fr-FR" };
 export const UI = {
+"El edificio está terminado y la entrega es inmediata.": ["The building is finished and handover is immediate.", "L'edifici està acabat i el lliurament és immediat.", "O edifício está pronto e a entrega é imediata.", "Das Gebäude ist fertiggestellt und sofort bezugsfertig.", "L'immeuble est terminé et la livraison est immédiate."],
+"Entrega": ["Handover", "Lliurament", "Entrega", "Übergabe", "Livraison"],
+"Inmediata": ["Immediate", "Immediat", "Imediata", "Sofort", "Immédiate"],
+"Terminada": ["Finished", "Acabada", "Concluída", "Fertiggestellt", "Terminé"],
+"{0} % de entrada y {1} cuotas mensuales.": ["{0}% down payment and {1} monthly instalments.", "{0} % d'entrada i {1} quotes mensuals.", "{0} % de entrada e {1} parcelas mensais.", "{0} % Anzahlung und {1} Monatsraten.", "{0} % d'acompte et {1} mensualités."],
+"Con un {0} % de entrada y {1} cuotas mensuales.": ["With a {0}% down payment and {1} monthly instalments.", "Amb un {0} % d'entrada i {1} quotes mensuals.", "Com {0} % de entrada e {1} parcelas mensais.", "Mit {0} % Anzahlung und {1} Monatsraten.", "Avec {0} % d'acompte et {1} mensualités."],
+"Alquiler mensual": ["Monthly rent", "Lloguer mensual", "Aluguel mensal", "Monatsmiete", "Loyer mensuel"],
+"larga duración": ["long-term", "llarga durada", "longa duração", "Langzeitmiete", "longue durée"],
 "Monoambiente": ["Studio","Estudi","Studio","Studio","Studio"],
 "1 dormitorio": ["1 bedroom","1 dormitori","1 dormitório","1 Schlafzimmer","1 chambre"],
 "2 dormitorios": ["2 bedrooms","2 dormitoris","2 dormitórios","2 Schlafzimmer","2 chambres"],

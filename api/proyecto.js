@@ -44,7 +44,7 @@ function idioma(lang) {
   const dia = (f) => i < 0 ? `${f.getUTCDate()} de ${MES[f.getUTCMonth()]} de ${f.getUTCFullYear()}` : f.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // proyecto con sus textos traducidos, para las tarjetas
   const largo = (x) => { const k = String(x || "").trim(); if (D[k]) return D[k]; const b = k.split(/\n\s*\n/).map((y) => D[y.trim()]).filter(Boolean); return b.length ? b.join("\n\n") : k; };
-  const tarjeta = (p) => i < 0 ? p : { ...p, ...Object.fromEntries(["titulo", "resumen", "estado", "tipo", "zona", "precioPrefijo", "dormitorios", "tipologias"].map((k) => [k, k === "resumen" ? largo(p[k]) : v(p[k])])), superficie: p.superficie ? rango(p.superficie) : p.superficie };
+  const tarjeta = (p) => i < 0 ? p : { ...p, ...Object.fromEntries(["titulo", "resumen", "estado", "tipo", "zona", "precioPrefijo", "dormitorios", "tipologias", ...(/^inmediata/i.test(p.entrega || "") ? ["entrega"] : [])].map((k) => [k, k === "resumen" ? largo(p[k]) : v(p[k])])), superficie: p.superficie ? rango(p.superficie) : p.superficie };
   return { lang, pre: i < 0 ? "" : "/" + lang, t, v, dec, rango, mes, trim, dia, tarjeta };
 }
 
@@ -66,18 +66,18 @@ function fuente(p, I) {
 }
 
 function ficha(p, todos, actualizado, lang) {
-  const E = comun(lang), B = comun(), I = idioma(lang), { t, v, dec, pre } = I, { esc, money } = E, a = B.analysis(p), nom = nombre(p), slug = B.slug(p);
+  const E = comun(lang), B = comun(), I = idioma(lang), { t, v, dec, pre } = I, { esc, money } = E, a = B.analysis(p), listo = /^inmediata/i.test(p.entrega || ""), nom = nombre(p), slug = B.slug(p);
   const P = n(p.precio), url = `${WEB}${pre}/proyectos/${slug}`, may = (x) => x.replace(/^./, (c) => c.toUpperCase());
   const LUG = [v(p.zona), p.ciudad].filter(Boolean).join(", "), dir0 = v(p.direccion);
   const mI = String(p.inicioObra || "").match(/(\d{4})-(\d{2})/), ini = /Q[1-4]\s*20\d\d/i.test(p.inicioObra || "");
   const obra = p.estadoObra === "Sin empezar" ? (mI ? t("Inicio previsto en {0}", I.mes(+mI[1], +mI[2])) : ini ? t("Inicio previsto en el {0}", I.trim(p.inicioObra)) : t("Sin empezar"))
-    : p.estadoObra === "En obra" ? t("En construcción") : "";
+    : p.estadoObra === "En obra" ? t("En construcción") : listo ? t("Terminada") : "";
   const tipos = TIPOS.map(([k, x]) => [t(x), (p.tipos || {})[k]]).filter(([, x]) => x && n(x.precio) && n(x.disp) !== 0);
   const ex = String(p.expensas || "").trim(), total = n(p.unidades), uds = t(casa(p) ? "{0} casas" : "{0} departamentos", total || "").trim();
   const z = String(p.zona || "").split(" / ")[0], lugar = p.ciudad === "Gran Asunción" ? t("en {0}", `${z}, Gran Asunción`) : z ? t("en el barrio {0} de {1}", z, p.ciudad) : t("en {0}", p.ciudad);
 
   // 1 · Resumen que responde de un vistazo
-  const cuando = p.mesesFijos && n(p.mesesEntrega) ? t("La entrega estimada es {0} meses después del pago.", p.mesesEntrega) : p.entrega ? t("La entrega está prevista para el {0}.", I.trim(p.entrega)) : "";
+  const cuando = listo ? t("El edificio está terminado y la entrega es inmediata.") : p.mesesFijos && n(p.mesesEntrega) ? t("La entrega estimada es {0} meses después del pago.", p.mesesEntrega) : p.entrega ? t("La entrega está prevista para el {0}.", I.trim(p.entrega)) : "";
   const intro = [t(p.estado === "Preventa" ? "<b>{0}</b> es un proyecto de {1} en preventa (en pozo) {2}, Paraguay." : "<b>{0}</b> es un proyecto de {1} en venta {2}, Paraguay.", esc(nom), uds, esc(lugar)),
     P ? (a.pm2 ? t("Los precios parten de <b>{0}</b>, unos {1} por m².", money(P), money(a.pm2)) : t("Los precios parten de <b>{0}</b>.", money(P))) : "", esc(cuando)].filter(Boolean).join(" ");
 
@@ -86,7 +86,7 @@ function ficha(p, todos, actualizado, lang) {
     ["Precio desde", P ? money(P) + (a.pm2 ? ` (${money(a.pm2)}/m²)` : "") : ""],
     ["Superficie", p.superficie ? I.rango(p.superficie) + " m²" : ""],
     ["Tipologías", v(p.tipologias)], ["Unidades", total ? (n(p.disponibles) ? t("{0} ({1} disponibles)", total, p.disponibles) : String(total)) : ""],
-    ["Entrega estimada", p.mesesFijos ? t("{0} meses después del pago", p.mesesEntrega) : may(I.trim(p.entrega))],
+    [listo ? "Entrega" : "Entrega estimada", listo ? t("Inmediata") : p.mesesFijos ? t("{0} meses después del pago", p.mesesEntrega) : may(I.trim(p.entrega))],
     ["Estado de la obra", obra], ["Permiso municipal", v(p.permisoMunicipal)], ["Fideicomiso", v(p.fideicomiso)],
     ["Alquiler temporal (Airbnb)", p.alquilerTemporal === "Sí" ? t("Permitido") : p.alquilerTemporal === "No" ? t("No permitido") : ""],
     ["Seguridad 24 h", v(p.seguridad24)], ["Expensas estimadas", ex ? t("US$ {0} por m² al mes", I.rango(ex)) : ""],
@@ -97,7 +97,7 @@ function ficha(p, todos, actualizado, lang) {
   const en = n(p.entrada), cu = n(p.cuotas), ce = n(p.contraEntrega) || 0;
   if (P && en != null && cu && en + ce < 100) {
     const E1 = P * en / 100, F = P * ce / 100, C = (P - E1 - F) / cu;
-    pago = `<h2 class="pd__sub" id="pago">${t("Forma de pago")}</h2><p>${ce ? t("{0} % de entrada, {1} cuotas durante la obra y {2} % a la entrega de llaves.", en, cu, dec(ce)) : t("{0} % de entrada, {1} cuotas durante la obra, sin pago final a la entrega.", en, cu)} ${t("Con la unidad de {0} sería así:", money(P))}</p>
+    pago = `<h2 class="pd__sub" id="pago">${t("Forma de pago")}</h2><p>${ce ? t("{0} % de entrada, {1} cuotas durante la obra y {2} % a la entrega de llaves.", en, cu, dec(ce)) : t(listo ? "{0} % de entrada y {1} cuotas mensuales." : "{0} % de entrada, {1} cuotas durante la obra, sin pago final a la entrega.", en, cu)} ${t("Con la unidad de {0} sería así:", money(P))}</p>
       <ol class="fPago"><li><small>${t("Entrada ({0} %)", en)}</small><b>${money(Math.round(E1))}</b></li><li><small>${t("{0} cuotas de", cu)}</small><b>${money(Math.round(C))}</b></li>${ce ? `<li><small>${t("A la entrega ({0} %)", dec(ce))}</small><b>${money(Math.round(F))}</b></li>` : ""}</ol>
       <p class="fNota">${t("Cálculo orientativo con cuotas iguales. El calendario exacto lo fija el contrato.")}</p>`;
   }
@@ -107,7 +107,7 @@ function ficha(p, todos, actualizado, lang) {
   if (a.alqHoy || a.plusvalia != null) {
     const k = [
       a.plusvalia != null && ["Plusvalía hasta la entrega", dec(a.plusvalia) + (lang === "en" ? "%" : " %"), a.plusTotal ? t("unos {0} más", money(a.plusTotal)) : ""],
-      a.alqEntrega && ["Alquiler mensual a la entrega", money(a.alqEntrega), t("hoy se pide {0}", money(a.alqHoy))],
+      a.alqEntrega && [listo ? "Alquiler mensual" : "Alquiler mensual a la entrega", money(a.alqEntrega), listo ? t("larga duración") : t("hoy se pide {0}", money(a.alqHoy))],
       a.bruta != null && ["Rentabilidad bruta", t("{0} % anual", dec(a.bruta)), ""],
       a.neta != null && ["Rentabilidad neta", t("{0} % anual", dec(a.neta)), t("tras gastos y un mes vacío")],
     ].filter(Boolean);
@@ -141,8 +141,8 @@ function ficha(p, todos, actualizado, lang) {
   // 6 · Preguntas frecuentes, con respuestas que salen de los datos
   const faq = [];
   if (P) faq.push([t(casa(p) ? "¿Cuánto cuesta una casa en {0}?" : "¿Cuánto cuesta un departamento en {0}?", nom), t("Desde {0}.", money(P)) + (tipos.length > 1 ? " " + t("Por tipología: {0}.", tipos.map(([x, y]) => t("{0} desde {1}", x, money(y.precio))).join("; ")) : "")]);
-  if (pago) faq.push([t("¿Cómo se paga?"), ce ? t("Con un {0} % de entrada, {1} cuotas durante la obra y un {2} % a la entrega.", en, cu, dec(ce)) : t("Con un {0} % de entrada, {1} cuotas durante la obra y sin pago final.", en, cu)]);
-  if (cuando) faq.push([t("¿Cuándo se entrega {0}?", nom), p.mesesFijos ? cuando : [cuando, obra && t("Estado de la obra: {0}.", obra.replace(/^./, (c) => lang === "de" ? c : c.toLowerCase())), t("Es una fecha estimada por la desarrolladora.")].filter(Boolean).join(" ")]);
+  if (pago) faq.push([t("¿Cómo se paga?"), ce ? t("Con un {0} % de entrada, {1} cuotas durante la obra y un {2} % a la entrega.", en, cu, dec(ce)) : t(listo ? "Con un {0} % de entrada y {1} cuotas mensuales." : "Con un {0} % de entrada, {1} cuotas durante la obra y sin pago final.", en, cu)]);
+  if (cuando) faq.push([t("¿Cuándo se entrega {0}?", nom), p.mesesFijos ? cuando : [cuando, obra && !listo && t("Estado de la obra: {0}.", obra.replace(/^./, (c) => lang === "de" ? c : c.toLowerCase())), !listo && t("Es una fecha estimada por la desarrolladora.")].filter(Boolean).join(" ")]);
   if (p.alquilerTemporal) faq.push([t("¿Se puede alquilar por Airbnb?"), t(p.alquilerTemporal === "Sí" ? "Sí, el proyecto permite el alquiler temporal. También se puede alquilar a largo plazo." : "No, el proyecto no permite el alquiler temporal. Sí se puede alquilar a largo plazo.")]);
   for (const [q, r] of [["¿Puedo comprar sin viajar a Paraguay?", "Sí. Compras con tu pasaporte, sin pisar el país: los documentos de la desarrolladora se firman por DocuSign. Solo para la escritura final tienes que venir o dar un poder a un representante. Te acompañamos en cada paso."],
     ["¿Qué gastos hay además del precio?", "Escribanía, impuestos y registro. Te damos la cifra estimada de tu unidad antes de reservar."]]) faq.push([t(q), t(r)]);
@@ -183,7 +183,7 @@ function ficha(p, todos, actualizado, lang) {
 ${pres ? `<div class="fFijo" id="f-fijo"><div><p><b>${esc(nom)}</b><span>${P ? t("desde {0}", money(P)) : esc(LUG)}</span></p><a class="fBtn" href="${pres}">${verPres}</a></div></div>` : ""}`;
 
   const zc = z || p.ciudad, titulo = t(`{0}: ${casa(p) ? "casas" : "departamentos"} en {1}${P ? " desde {2}" : ""} | EReal PY`, nom, zc, money(P));
-  const desc = `${nom}, ${LUG}: ${[P ? t("desde {0}", money(P)) : "", en != null && cu ? t("{0} % de entrada y {1} cuotas", en, cu) : "", p.mesesFijos || !p.entrega ? "" : t("entrega {0}", String(p.entrega))].filter(Boolean).join(", ")}. ${t("Precios, rentabilidad estimada y ubicación.")}`;
+  const desc = `${nom}, ${LUG}: ${[P ? t("desde {0}", money(P)) : "", en != null && cu ? t("{0} % de entrada y {1} cuotas", en, cu) : "", p.mesesFijos || !p.entrega ? "" : t("entrega {0}", listo ? t("Inmediata").toLowerCase() : String(p.entrega))].filter(Boolean).join(", ")}. ${t("Precios, rentabilidad estimada y ubicación.")}`;
   const img = new URL(fotos[0], WEB).href, dir = { "@type": "PostalAddress", ...(p.direccion ? { streetAddress: p.direccion } : {}), addressLocality: p.ciudad === "Gran Asunción" ? p.zona : p.ciudad, addressCountry: "PY" };
   const org = { "@type": "RealEstateAgent", "@id": WEB + "/#empresa", name: "EReal PY", url: WEB + "/" };
   const cabeza = [

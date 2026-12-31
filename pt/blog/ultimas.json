@@ -1,5 +1,27 @@
 [
  {
+  "url": "/pt/blog/paraguai-imposto-imobiliario-2027-valor-fiscal",
+  "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.pt.jpg",
+  "titulo": "Paraguai: a base do imposto imobiliário sobe só 1,7% em 2027",
+  "entradilla": "O ajuste acompanha a inflação e vale a partir de 1º de janeiro. Explicamos o que sobe de verdade, o que isso representa em um apartamento de 60 m² e em que casos você pode pagar mais.",
+  "alt": "Vista de Assunção com torres residenciais entre casas e árvores",
+  "slug": "paraguai-imposto-imobiliario-2027-valor-fiscal",
+  "categoria": "Paraguai",
+  "fecha": "31 de dezembro de 2026",
+  "min": 3
+ },
+ {
+  "url": "/pt/blog/espanha-euribor-fecha-2026-financiamento-sobe",
+  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.pt.jpg",
+  "titulo": "A Euribor fecha 2026 em 3,33%, seu nível mais alto desde julho de 2024: quanto sobe o financiamento",
+  "entradilla": "Quem tem na Espanha um financiamento a juros variáveis de cerca de US$ 159.000 e o revisa com o dado de dezembro pagará cerca de US$ 96 a mais por mês. Isto é o que os analistas esperam para 2027.",
+  "alt": "Chaves de uma casa ao lado de notas de euro, moedas e uma calculadora",
+  "slug": "espanha-euribor-fecha-2026-financiamento-sobe",
+  "categoria": "Espanha",
+  "fecha": "31 de dezembro de 2026",
+  "min": 3
+ },
+ {
   "url": "/pt/blog/euro-dolar-pior-ano-desde-2015",
   "img": "/blog/img/euro-dolar-peor-ano-desde-2015.pt.jpg",
   "titulo": "O euro caminha para seu pior ano desde 2015: o que muda se você investe em dólares",
@@ -8,28 +30,6 @@
   "slug": "euro-dolar-pior-ano-desde-2015",
   "categoria": "Internacional",
   "fecha": "30 de dezembro de 2026",
-  "min": 2
- },
- {
-  "url": "/pt/blog/reino-unido-preco-imoveis-cai-2026",
-  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.pt.jpg",
-  "titulo": "Imóveis no Reino Unido fecham 2026 no vermelho após quatro meses de queda",
-  "entradilla": "O preço médio cai 0,1% em um ano, o pior dado desde janeiro de 2024. Londres e o sul recuam; o norte sobe com força.",
-  "alt": "Rua com casas geminadas de tijolo no Reino Unido",
-  "slug": "reino-unido-preco-imoveis-cai-2026",
-  "categoria": "Mercado imobiliário",
-  "fecha": "30 de dezembro de 2026",
-  "min": 2
- },
- {
-  "url": "/pt/blog/brasileiros-residencia-paraguai-recorde-2026",
-  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.pt.jpg",
-  "titulo": "Os brasileiros estão fugindo para o Paraguai? O que dizem os dados",
-  "entradilla": "O Paraguai concede mais residências a brasileiros do que nunca. Pesam os impostos, os estudos e a política, mas não há provas de uma fuga repentina.",
-  "alt": "Malas antigas amarradas no teto de um carro",
-  "slug": "brasileiros-residencia-paraguai-recorde-2026",
-  "categoria": "Paraguai",
-  "fecha": "29 de dezembro de 2026",
   "min": 2
  }
 ]

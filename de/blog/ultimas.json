@@ -1,5 +1,27 @@
 [
  {
+  "url": "/de/blog/paraguay-grundsteuer-2027-steuerwert",
+  "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.de.jpg",
+  "titulo": "Paraguay: Bemessungsgrundlage der Grundsteuer steigt 2027 nur um 1,7 %",
+  "entradilla": "Die Anpassung folgt der Inflation und gilt ab dem 1. Januar. Wir erklären, was wirklich steigt, was das für eine Wohnung mit 60 m² bedeutet und in welchen Fällen Sie mehr zahlen können.",
+  "alt": "Blick auf Asunción mit Wohntürmen zwischen Häusern und Bäumen",
+  "slug": "paraguay-grundsteuer-2027-steuerwert",
+  "categoria": "Paraguay",
+  "fecha": "31. Dezember 2026",
+  "min": 2
+ },
+ {
+  "url": "/de/blog/spanien-euribor-ende-2026-kreditrate-steigt",
+  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.de.jpg",
+  "titulo": "Euribor beendet 2026 bei 3,33 %, dem höchsten Stand seit Juli 2024: So stark steigt die Kreditrate",
+  "entradilla": "Wer in Spanien einen variabel verzinsten Immobilienkredit über rund 159.000 US$ hat und ihn mit dem Dezemberwert anpassen lässt, zahlt rund 96 US$ mehr im Monat. Das erwarten Analysten für 2027.",
+  "alt": "Hausschlüssel neben Euroscheinen, Münzen und einem Taschenrechner",
+  "slug": "spanien-euribor-ende-2026-kreditrate-steigt",
+  "categoria": "Spanien",
+  "fecha": "31. Dezember 2026",
+  "min": 2
+ },
+ {
   "url": "/de/blog/euro-dollar-schwaechstes-jahr-seit-2015",
   "img": "/blog/img/euro-dolar-peor-ano-desde-2015.de.jpg",
   "titulo": "Der Euro steuert auf sein schwächstes Jahr seit 2015 zu: Was sich ändert, wenn Sie in Dollar investieren",
@@ -8,28 +30,6 @@
   "slug": "euro-dollar-schwaechstes-jahr-seit-2015",
   "categoria": "International",
   "fecha": "30. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/immobilienpreise-grossbritannien-fallen-2026",
-  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.de.jpg",
-  "titulo": "Britische Immobilienpreise beenden 2026 nach vier Monaten Rückgang im Minus",
-  "entradilla": "Der Durchschnittspreis sinkt binnen eines Jahres um 0,1 %, der schlechteste Wert seit Januar 2024. London und der Süden geben nach, der Norden legt kräftig zu.",
-  "alt": "Straße mit Reihenhäusern aus Backstein im Vereinigten Königreich",
-  "slug": "immobilienpreise-grossbritannien-fallen-2026",
-  "categoria": "Immobilien",
-  "fecha": "30. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/brasilianer-paraguay-aufenthalt-rekord-2026",
-  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.de.jpg",
-  "titulo": "Fliehen die Brasilianer nach Paraguay? Was die Zahlen sagen",
-  "entradilla": "Paraguay erteilt Brasilianern so viele Aufenthaltsgenehmigungen wie nie. Steuern, Studium und Politik spielen eine Rolle, doch Belege für eine plötzliche Flucht gibt es nicht.",
-  "alt": "Alte Koffer, auf dem Dach eines Autos festgebunden",
-  "slug": "brasilianer-paraguay-aufenthalt-rekord-2026",
-  "categoria": "Paraguay",
-  "fecha": "29. Dezember 2026",
   "min": 2
  }
 ]

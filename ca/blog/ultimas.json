@@ -1,5 +1,27 @@
 [
  {
+  "url": "/ca/blog/paraguai-impost-immobiliari-2027-valor-fiscal",
+  "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.ca.jpg",
+  "titulo": "Paraguai: la base de l'impost immobiliari puja només un 1,7 % el 2027",
+  "entradilla": "L'ajust segueix la inflació i s'aplica des de l'1 de gener. T'expliquem què puja de debò, què suposa en un apartament de 60 m² i en quins casos pots pagar més.",
+  "alt": "Vista d'Asunción amb torres d'habitatges entre cases i arbres",
+  "slug": "paraguai-impost-immobiliari-2027-valor-fiscal",
+  "categoria": "Paraguai",
+  "fecha": "31 de desembre del 2026",
+  "min": 3
+ },
+ {
+  "url": "/ca/blog/espanya-euribor-tanca-2026-hipoteca-puja",
+  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.ca.jpg",
+  "titulo": "L'euríbor tanca el 2026 en el 3,33 %, el nivell més alt des del juliol del 2024: quant puja la hipoteca",
+  "entradilla": "Qui tingui una hipoteca variable d'uns US$ 159.000 i la revisi amb la dada de desembre pagarà uns US$ 96 més al mes. Això és el que esperen els analistes per al 2027.",
+  "alt": "Claus d'una casa al costat de bitllets d'euro, monedes i una calculadora",
+  "slug": "espanya-euribor-tanca-2026-hipoteca-puja",
+  "categoria": "Espanya",
+  "fecha": "31 de desembre del 2026",
+  "min": 3
+ },
+ {
   "url": "/ca/blog/euro-dolar-pitjor-any-des-del-2015",
   "img": "/blog/img/euro-dolar-peor-ano-desde-2015.ca.jpg",
   "titulo": "L'euro va camí del seu pitjor any des del 2015: què canvia si inverteixes en dòlars",
@@ -9,27 +31,5 @@
   "categoria": "Internacional",
   "fecha": "30 de desembre del 2026",
   "min": 2
- },
- {
-  "url": "/ca/blog/regne-unit-preu-habitatge-cau-2026",
-  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.ca.jpg",
-  "titulo": "L'habitatge al Regne Unit tanca el 2026 en negatiu després de quatre mesos de caigudes",
-  "entradilla": "El preu mitjà baixa un 0,1 % en un any, la pitjor dada des del gener del 2024. Londres i el sud cauen; el nord puja amb força.",
-  "alt": "Carrer amb cases adossades de maó al Regne Unit",
-  "slug": "regne-unit-preu-habitatge-cau-2026",
-  "categoria": "Real estate",
-  "fecha": "30 de desembre del 2026",
-  "min": 2
- },
- {
-  "url": "/ca/blog/brasilers-residencia-paraguai-record-2026",
-  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.ca.jpg",
-  "titulo": "Fugen els brasilers al Paraguai? El que diuen les dades",
-  "entradilla": "El Paraguai concedeix més residències a brasilers que mai. Hi pesen els impostos, els estudis i la política, però no hi ha proves d'una fugida sobtada.",
-  "alt": "Maletes antigues lligades al sostre d'un cotxe",
-  "slug": "brasilers-residencia-paraguai-record-2026",
-  "categoria": "Paraguai",
-  "fecha": "29 de desembre del 2026",
-  "min": 3
  }
 ]

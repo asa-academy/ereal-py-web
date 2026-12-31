@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/paraguay-impot-foncier-2027-valeur-fiscale",
+  "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.fr.jpg",
+  "titulo": "Paraguay : la base de l’impôt foncier n’augmente que de 1,7 % en 2027",
+  "entradilla": "L’ajustement suit l’inflation et s’applique dès le 1er janvier. Nous vous expliquons ce qui augmente vraiment, ce que cela représente pour un appartement de 60 m² et dans quels cas vous pouvez payer plus.",
+  "alt": "Vue d’Asunción avec des tours d’habitation entre les maisons et les arbres",
+  "slug": "paraguay-impot-foncier-2027-valeur-fiscale",
+  "categoria": "Paraguay",
+  "fecha": "31 décembre 2026",
+  "min": 3
+ },
+ {
+  "url": "/fr/blog/espagne-euribor-fin-2026-mensualite-credit-hausse",
+  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.fr.jpg",
+  "titulo": "L’Euribor termine 2026 à 3,33 %, son plus haut niveau depuis juillet 2024 : de combien augmente le crédit",
+  "entradilla": "En Espagne, un emprunteur à taux variable qui doit environ 159 000 US$ et dont le crédit est révisé avec le chiffre de décembre paiera environ 96 US$ de plus par mois. Voici ce que les analystes prévoient pour 2027.",
+  "alt": "Clés de maison à côté de billets en euros, de pièces et d’une calculatrice",
+  "slug": "espagne-euribor-fin-2026-mensualite-credit-hausse",
+  "categoria": "Espagne",
+  "fecha": "31 décembre 2026",
+  "min": 3
+ },
+ {
   "url": "/fr/blog/euro-dollar-pire-annee-depuis-2015",
   "img": "/blog/img/euro-dolar-peor-ano-desde-2015.fr.jpg",
   "titulo": "L’euro se dirige vers sa pire année depuis 2015 : ce qui change si vous investissez en dollars",
@@ -8,28 +30,6 @@
   "slug": "euro-dollar-pire-annee-depuis-2015",
   "categoria": "International",
   "fecha": "30 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/royaume-uni-prix-logement-baisse-2026",
-  "img": "/blog/img/reino-unido-precio-vivienda-cae-2026.fr.jpg",
-  "titulo": "Le logement au Royaume-Uni termine 2026 dans le rouge après quatre mois de baisse",
-  "entradilla": "Le prix moyen recule de 0,1 % en un an, le plus mauvais chiffre depuis janvier 2024. Londres et le sud baissent ; le nord monte nettement.",
-  "alt": "Rue bordée de maisons mitoyennes en brique au Royaume-Uni",
-  "slug": "royaume-uni-prix-logement-baisse-2026",
-  "categoria": "Immobilier",
-  "fecha": "30 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/bresiliens-paraguay-residence-record-2026",
-  "img": "/blog/img/brasilenos-residencia-paraguay-record-2026.fr.jpg",
-  "titulo": "Les Brésiliens fuient-ils au Paraguay ? Ce que disent les chiffres",
-  "entradilla": "Le Paraguay accorde plus de titres de résidence aux Brésiliens que jamais. Les impôts, les études et la politique comptent, mais rien ne prouve une fuite soudaine.",
-  "alt": "Vieilles valises attachées sur le toit d’une voiture",
-  "slug": "bresiliens-paraguay-residence-record-2026",
-  "categoria": "Paraguay",
-  "fecha": "29 décembre 2026",
   "min": 3
  }
 ]

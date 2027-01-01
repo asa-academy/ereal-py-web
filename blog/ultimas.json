@@ -1,5 +1,27 @@
 [
  {
+  "url": "/blog/paraguay-licitacion-planta-solar-chaco",
+  "img": "/blog/img/paraguay-licitacion-planta-solar-chaco.jpg",
+  "titulo": "Paraguay busca inversor para su primera gran planta solar: 140 MW en el Chaco y 28 años de contrato",
+  "entradilla": "La empresa eléctrica estatal comprará en dólares toda la energía de una central privada en Loma Plata. Las ofertas se reciben hasta el 10 de febrero.",
+  "alt": "Vista aérea de hileras de paneles solares en un campo",
+  "slug": "paraguay-licitacion-planta-solar-chaco",
+  "categoria": "Paraguay",
+  "fecha": "1 de enero de 2027",
+  "min": 2
+ },
+ {
+  "url": "/blog/espana-madrid-impuesto-compra-menores-40",
+  "img": "/blog/img/espana-madrid-impuesto-compra-menores-40.jpg",
+  "titulo": "Madrid baja del 6 % al 4 % el impuesto por comprar casa a los menores de 40 años",
+  "entradilla": "La rebaja se aplica desde el 1 de enero a la vivienda habitual de segunda mano de hasta unos US$ 476.000. Te contamos cuánto se ahorra y quién se queda fuera.",
+  "alt": "Edificios de viviendas con balcones en el centro de Madrid",
+  "slug": "espana-madrid-impuesto-compra-menores-40",
+  "categoria": "España",
+  "fecha": "1 de enero de 2027",
+  "min": 3
+ },
+ {
   "url": "/blog/paraguay-impuesto-inmobiliario-2027-valor-fiscal",
   "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.jpg",
   "titulo": "Paraguay: la base del impuesto inmobiliario sube solo un 1,7 % en 2027",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "31 de diciembre de 2026",
   "min": 3
- },
- {
-  "url": "/blog/espana-euribor-cierra-2026-hipoteca-sube",
-  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.jpg",
-  "titulo": "El euríbor cierra 2026 en el 3,33 %, su nivel más alto desde julio de 2024: cuánto sube la hipoteca",
-  "entradilla": "Quien tenga una hipoteca variable de unos US$ 159.000 y la revise con el dato de diciembre pagará unos US$ 96 más al mes. Esto es lo que esperan los analistas para 2027.",
-  "alt": "Llaves de una casa junto a billetes de euro, monedas y una calculadora",
-  "slug": "espana-euribor-cierra-2026-hipoteca-sube",
-  "categoria": "España",
-  "fecha": "31 de diciembre de 2026",
-  "min": 3
- },
- {
-  "url": "/blog/euro-dolar-peor-ano-desde-2015",
-  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.jpg",
-  "titulo": "El euro va camino de su peor año desde 2015: qué cambia si inviertes en dólares",
-  "entradilla": "Pierde cerca de un 9,5 % frente al dólar en 2026. Con los mismos euros, hoy compras menos dólares que en enero, y eso se nota al invertir fuera.",
-  "alt": "Billetes de euro y de dólar mezclados sobre una mesa",
-  "slug": "euro-dolar-peor-ano-desde-2015",
-  "categoria": "Internacional",
-  "fecha": "30 de diciembre de 2026",
-  "min": 2
  }
 ]

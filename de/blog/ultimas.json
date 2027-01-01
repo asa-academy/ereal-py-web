@@ -1,5 +1,27 @@
 [
  {
+  "url": "/de/blog/paraguay-ausschreibung-solarpark-chaco",
+  "img": "/blog/img/paraguay-licitacion-planta-solar-chaco.de.jpg",
+  "titulo": "Paraguay sucht Investor für seinen ersten großen Solarpark: 140 MW im Chaco und 28 Jahre Vertrag",
+  "entradilla": "Der staatliche Stromversorger kauft den gesamten Strom einer privaten Anlage in Loma Plata und zahlt in Dollar. Angebote sind bis zum 10. Februar möglich.",
+  "alt": "Luftaufnahme von Reihen von Solarmodulen auf einem Feld",
+  "slug": "paraguay-ausschreibung-solarpark-chaco",
+  "categoria": "Paraguay",
+  "fecha": "1. Januar 2027",
+  "min": 2
+ },
+ {
+  "url": "/de/blog/spanien-madrid-grunderwerbsteuer-unter-40",
+  "img": "/blog/img/espana-madrid-impuesto-compra-menores-40.de.jpg",
+  "titulo": "Madrid senkt die Steuer beim Hauskauf für unter 40-Jährige von 6 % auf 4 %",
+  "entradilla": "Die Senkung gilt seit dem 1. Januar für gebrauchte, selbst bewohnte Immobilien bis rund 476.000 US$. So viel sparen Käufer, und diese gehen leer aus.",
+  "alt": "Wohnhäuser mit Balkonen im Zentrum von Madrid",
+  "slug": "spanien-madrid-grunderwerbsteuer-unter-40",
+  "categoria": "Spanien",
+  "fecha": "1. Januar 2027",
+  "min": 3
+ },
+ {
   "url": "/de/blog/paraguay-grundsteuer-2027-steuerwert",
   "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.de.jpg",
   "titulo": "Paraguay: Bemessungsgrundlage der Grundsteuer steigt 2027 nur um 1,7 %",
@@ -8,28 +30,6 @@
   "slug": "paraguay-grundsteuer-2027-steuerwert",
   "categoria": "Paraguay",
   "fecha": "31. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/spanien-euribor-ende-2026-kreditrate-steigt",
-  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.de.jpg",
-  "titulo": "Euribor beendet 2026 bei 3,33 %, dem höchsten Stand seit Juli 2024: So stark steigt die Kreditrate",
-  "entradilla": "Wer in Spanien einen variabel verzinsten Immobilienkredit über rund 159.000 US$ hat und ihn mit dem Dezemberwert anpassen lässt, zahlt rund 96 US$ mehr im Monat. Das erwarten Analysten für 2027.",
-  "alt": "Hausschlüssel neben Euroscheinen, Münzen und einem Taschenrechner",
-  "slug": "spanien-euribor-ende-2026-kreditrate-steigt",
-  "categoria": "Spanien",
-  "fecha": "31. Dezember 2026",
-  "min": 2
- },
- {
-  "url": "/de/blog/euro-dollar-schwaechstes-jahr-seit-2015",
-  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.de.jpg",
-  "titulo": "Der Euro steuert auf sein schwächstes Jahr seit 2015 zu: Was sich ändert, wenn Sie in Dollar investieren",
-  "entradilla": "Er verliert 2026 rund 9,5 % gegenüber dem Dollar. Für dieselben Euro bekommen Sie heute weniger Dollar als im Januar, und das macht sich bei Investitionen im Ausland bemerkbar.",
-  "alt": "Euro- und Dollarscheine durcheinander auf einem Tisch",
-  "slug": "euro-dollar-schwaechstes-jahr-seit-2015",
-  "categoria": "International",
-  "fecha": "30. Dezember 2026",
   "min": 2
  }
 ]

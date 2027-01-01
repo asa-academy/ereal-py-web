@@ -1,5 +1,27 @@
 [
  {
+  "url": "/ca/blog/paraguai-licitacio-planta-solar-chaco",
+  "img": "/blog/img/paraguay-licitacion-planta-solar-chaco.ca.jpg",
+  "titulo": "El Paraguai busca inversor per a la seva primera gran planta solar: 140 MW al Chaco i 28 anys de contracte",
+  "entradilla": "L'empresa elèctrica estatal comprarà en dòlars tota l'energia d'una central privada a Loma Plata. Les ofertes es reben fins al 10 de febrer.",
+  "alt": "Vista aèria de fileres de panells solars en un camp",
+  "slug": "paraguai-licitacio-planta-solar-chaco",
+  "categoria": "Paraguai",
+  "fecha": "1 de gener del 2027",
+  "min": 2
+ },
+ {
+  "url": "/ca/blog/espanya-madrid-impost-compra-menors-40",
+  "img": "/blog/img/espana-madrid-impuesto-compra-menores-40.ca.jpg",
+  "titulo": "Madrid abaixa del 6 % al 4 % l'impost per comprar casa als menors de 40 anys",
+  "entradilla": "La rebaixa s'aplica des de l'1 de gener a l'habitatge habitual de segona mà de fins a uns US$ 476.000. T'expliquem quant s'estalvia i qui en queda fora.",
+  "alt": "Edificis d'habitatges amb balcons al centre de Madrid",
+  "slug": "espanya-madrid-impost-compra-menors-40",
+  "categoria": "Espanya",
+  "fecha": "1 de gener del 2027",
+  "min": 3
+ },
+ {
   "url": "/ca/blog/paraguai-impost-immobiliari-2027-valor-fiscal",
   "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.ca.jpg",
   "titulo": "Paraguai: la base de l'impost immobiliari puja només un 1,7 % el 2027",
@@ -9,27 +31,5 @@
   "categoria": "Paraguai",
   "fecha": "31 de desembre del 2026",
   "min": 3
- },
- {
-  "url": "/ca/blog/espanya-euribor-tanca-2026-hipoteca-puja",
-  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.ca.jpg",
-  "titulo": "L'euríbor tanca el 2026 en el 3,33 %, el nivell més alt des del juliol del 2024: quant puja la hipoteca",
-  "entradilla": "Qui tingui una hipoteca variable d'uns US$ 159.000 i la revisi amb la dada de desembre pagarà uns US$ 96 més al mes. Això és el que esperen els analistes per al 2027.",
-  "alt": "Claus d'una casa al costat de bitllets d'euro, monedes i una calculadora",
-  "slug": "espanya-euribor-tanca-2026-hipoteca-puja",
-  "categoria": "Espanya",
-  "fecha": "31 de desembre del 2026",
-  "min": 3
- },
- {
-  "url": "/ca/blog/euro-dolar-pitjor-any-des-del-2015",
-  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.ca.jpg",
-  "titulo": "L'euro va camí del seu pitjor any des del 2015: què canvia si inverteixes en dòlars",
-  "entradilla": "Perd prop d'un 9,5 % davant del dòlar el 2026. Amb els mateixos euros, avui compres menys dòlars que al gener, i això es nota en invertir fora.",
-  "alt": "Bitllets d'euro i de dòlar barrejats sobre una taula",
-  "slug": "euro-dolar-pitjor-any-des-del-2015",
-  "categoria": "Internacional",
-  "fecha": "30 de desembre del 2026",
-  "min": 2
  }
 ]

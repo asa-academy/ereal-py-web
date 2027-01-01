@@ -1,5 +1,27 @@
 [
  {
+  "url": "/fr/blog/paraguay-appel-offres-centrale-solaire-chaco",
+  "img": "/blog/img/paraguay-licitacion-planta-solar-chaco.fr.jpg",
+  "titulo": "Le Paraguay cherche un investisseur pour sa première grande centrale solaire : 140 MW dans le Chaco et 28 ans de contrat",
+  "entradilla": "La compagnie publique d’électricité achètera en dollars toute l’énergie d’une centrale privée à Loma Plata. Les offres sont reçues jusqu’au 10 février.",
+  "alt": "Vue aérienne de rangées de panneaux solaires dans un champ",
+  "slug": "paraguay-appel-offres-centrale-solaire-chaco",
+  "categoria": "Paraguay",
+  "fecha": "1 janvier 2027",
+  "min": 2
+ },
+ {
+  "url": "/fr/blog/espagne-madrid-impot-achat-logement-moins-40-ans",
+  "img": "/blog/img/espana-madrid-impuesto-compra-menores-40.fr.jpg",
+  "titulo": "Madrid baisse de 6 % à 4 % l’impôt sur l’achat d’un logement pour les moins de 40 ans",
+  "entradilla": "La baisse s’applique depuis le 1er janvier à la résidence principale dans l’ancien, jusqu’à environ 476 000 US$. Voici combien on économise et qui n’y a pas droit.",
+  "alt": "Immeubles d’habitation avec balcons dans le centre de Madrid",
+  "slug": "espagne-madrid-impot-achat-logement-moins-40-ans",
+  "categoria": "Espagne",
+  "fecha": "1 janvier 2027",
+  "min": 3
+ },
+ {
   "url": "/fr/blog/paraguay-impot-foncier-2027-valeur-fiscale",
   "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.fr.jpg",
   "titulo": "Paraguay : la base de l’impôt foncier n’augmente que de 1,7 % en 2027",
@@ -8,28 +30,6 @@
   "slug": "paraguay-impot-foncier-2027-valeur-fiscale",
   "categoria": "Paraguay",
   "fecha": "31 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/espagne-euribor-fin-2026-mensualite-credit-hausse",
-  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.fr.jpg",
-  "titulo": "L’Euribor termine 2026 à 3,33 %, son plus haut niveau depuis juillet 2024 : de combien augmente le crédit",
-  "entradilla": "En Espagne, un emprunteur à taux variable qui doit environ 159 000 US$ et dont le crédit est révisé avec le chiffre de décembre paiera environ 96 US$ de plus par mois. Voici ce que les analystes prévoient pour 2027.",
-  "alt": "Clés de maison à côté de billets en euros, de pièces et d’une calculatrice",
-  "slug": "espagne-euribor-fin-2026-mensualite-credit-hausse",
-  "categoria": "Espagne",
-  "fecha": "31 décembre 2026",
-  "min": 3
- },
- {
-  "url": "/fr/blog/euro-dollar-pire-annee-depuis-2015",
-  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.fr.jpg",
-  "titulo": "L’euro se dirige vers sa pire année depuis 2015 : ce qui change si vous investissez en dollars",
-  "entradilla": "Il perd près de 9,5 % face au dollar en 2026. Avec les mêmes euros, vous achetez aujourd’hui moins de dollars qu’en janvier, et cela se ressent quand on investit à l’étranger.",
-  "alt": "Billets en euros et en dollars mélangés sur une table",
-  "slug": "euro-dollar-pire-annee-depuis-2015",
-  "categoria": "International",
-  "fecha": "30 décembre 2026",
   "min": 3
  }
 ]

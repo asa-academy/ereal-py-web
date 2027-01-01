@@ -1,5 +1,27 @@
 [
  {
+  "url": "/pt/blog/paraguai-licitacao-usina-solar-chaco",
+  "img": "/blog/img/paraguay-licitacion-planta-solar-chaco.pt.jpg",
+  "titulo": "Paraguai busca investidor para sua primeira grande usina solar: 140 MW no Chaco e 28 anos de contrato",
+  "entradilla": "A empresa elétrica estatal comprará em dólares toda a energia de uma usina privada em Loma Plata. As propostas são recebidas até 10 de fevereiro.",
+  "alt": "Vista aérea de fileiras de painéis solares em um campo",
+  "slug": "paraguai-licitacao-usina-solar-chaco",
+  "categoria": "Paraguai",
+  "fecha": "1 de janeiro de 2027",
+  "min": 2
+ },
+ {
+  "url": "/pt/blog/espanha-madri-imposto-compra-menores-40",
+  "img": "/blog/img/espana-madrid-impuesto-compra-menores-40.pt.jpg",
+  "titulo": "Madri reduz de 6% para 4% o imposto na compra da casa para menores de 40 anos",
+  "entradilla": "A redução vale desde 1º de janeiro para a moradia habitual usada de até cerca de US$ 476.000. Contamos quanto se economiza e quem fica de fora.",
+  "alt": "Prédios residenciais com sacadas no centro de Madri",
+  "slug": "espanha-madri-imposto-compra-menores-40",
+  "categoria": "Espanha",
+  "fecha": "1 de janeiro de 2027",
+  "min": 3
+ },
+ {
   "url": "/pt/blog/paraguai-imposto-imobiliario-2027-valor-fiscal",
   "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.pt.jpg",
   "titulo": "Paraguai: a base do imposto imobiliário sobe só 1,7% em 2027",
@@ -9,27 +31,5 @@
   "categoria": "Paraguai",
   "fecha": "31 de dezembro de 2026",
   "min": 3
- },
- {
-  "url": "/pt/blog/espanha-euribor-fecha-2026-financiamento-sobe",
-  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.pt.jpg",
-  "titulo": "A Euribor fecha 2026 em 3,33%, seu nível mais alto desde julho de 2024: quanto sobe o financiamento",
-  "entradilla": "Quem tem na Espanha um financiamento a juros variáveis de cerca de US$ 159.000 e o revisa com o dado de dezembro pagará cerca de US$ 96 a mais por mês. Isto é o que os analistas esperam para 2027.",
-  "alt": "Chaves de uma casa ao lado de notas de euro, moedas e uma calculadora",
-  "slug": "espanha-euribor-fecha-2026-financiamento-sobe",
-  "categoria": "Espanha",
-  "fecha": "31 de dezembro de 2026",
-  "min": 3
- },
- {
-  "url": "/pt/blog/euro-dolar-pior-ano-desde-2015",
-  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.pt.jpg",
-  "titulo": "O euro caminha para seu pior ano desde 2015: o que muda se você investe em dólares",
-  "entradilla": "Perde cerca de 9,5% frente ao dólar em 2026. Com os mesmos euros, hoje você compra menos dólares do que em janeiro, e isso pesa ao investir no exterior.",
-  "alt": "Notas de euro e de dólar misturadas sobre uma mesa",
-  "slug": "euro-dolar-pior-ano-desde-2015",
-  "categoria": "Internacional",
-  "fecha": "30 de dezembro de 2026",
-  "min": 2
  }
 ]

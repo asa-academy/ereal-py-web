@@ -1,5 +1,27 @@
 [
  {
+  "url": "/en/blog/paraguay-tender-solar-plant-chaco",
+  "img": "/blog/img/paraguay-licitacion-planta-solar-chaco.en.jpg",
+  "titulo": "Paraguay seeks an investor for its first large solar plant: 140 MW in the Chaco and a 28-year contract",
+  "entradilla": "The state electricity company will buy, in dollars, all the power from a private plant in Loma Plata. Bids are accepted until 10 February.",
+  "alt": "Aerial view of rows of solar panels in a field",
+  "slug": "paraguay-tender-solar-plant-chaco",
+  "categoria": "Paraguay",
+  "fecha": "1 January 2027",
+  "min": 2
+ },
+ {
+  "url": "/en/blog/spain-madrid-home-purchase-tax-under-40s",
+  "img": "/blog/img/espana-madrid-impuesto-compra-menores-40.en.jpg",
+  "titulo": "Madrid cuts its home purchase tax from 6% to 4% for the under-40s",
+  "entradilla": "The cut applies from 1 January to second-hand main homes worth up to around US$ 476,000. Here is how much you save and who is left out.",
+  "alt": "Apartment buildings with balconies in central Madrid",
+  "slug": "spain-madrid-home-purchase-tax-under-40s",
+  "categoria": "Spain",
+  "fecha": "1 January 2027",
+  "min": 3
+ },
+ {
   "url": "/en/blog/paraguay-property-tax-2027-fiscal-value",
   "img": "/blog/img/paraguay-impuesto-inmobiliario-2027-valor-fiscal.en.jpg",
   "titulo": "Paraguay: the property tax base rises by just 1.7% in 2027",
@@ -9,27 +31,5 @@
   "categoria": "Paraguay",
   "fecha": "31 December 2026",
   "min": 3
- },
- {
-  "url": "/en/blog/spain-euribor-ends-2026-mortgage-rises",
-  "img": "/blog/img/espana-euribor-cierra-2026-hipoteca-sube.en.jpg",
-  "titulo": "Euribor ends 2026 at 3.33%, its highest level since July 2024: how much mortgages go up",
-  "entradilla": "Anyone in Spain with a variable-rate mortgage of around US$ 159,000 that is reviewed using December's figure will pay around US$ 96 more a month. This is what analysts expect for 2027.",
-  "alt": "House keys next to euro banknotes, coins and a calculator",
-  "slug": "spain-euribor-ends-2026-mortgage-rises",
-  "categoria": "Spain",
-  "fecha": "31 December 2026",
-  "min": 2
- },
- {
-  "url": "/en/blog/euro-dollar-worst-year-since-2015",
-  "img": "/blog/img/euro-dolar-peor-ano-desde-2015.en.jpg",
-  "titulo": "The euro is heading for its worst year since 2015: what changes if you invest in dollars",
-  "entradilla": "It has lost close to 9.5% against the dollar in 2026. The same euros buy fewer dollars today than in January, and that matters when you invest abroad.",
-  "alt": "Euro and dollar banknotes mixed together on a table",
-  "slug": "euro-dollar-worst-year-since-2015",
-  "categoria": "International",
-  "fecha": "30 December 2026",
-  "min": 2
  }
 ]
